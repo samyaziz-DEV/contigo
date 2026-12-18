@@ -2,17 +2,17 @@
   "name": "Contigo - رعاية الأسرة وكبار السن",
   "short_name": "Contigo",
   "description": "منصة رعاية كبار السن ومتابعة الأدوية والطوارئ",
-  "start_url": "/contigo/",
-  "scope": "/contigo/",
+  "start_url": "https://samyaziz-dev.github.io/contigo/",
+  "scope": "https://samyaziz-dev.github.io/contigo/",
   "display": "standalone",
   "background_color": "#f1f5f9",
   "theme_color": "#0f766e",
   "icons": [
     {
-      "src": "/contigo/icon.png",
+      "src": "https://samyaziz-dev.github.io/contigo/icon.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
