@@ -421,6 +421,7 @@
           recaptchaVerifier.clear();
           recaptchaVerifier = null;
         }
+        document.getElementById('recaptcha-container').innerHTML = '';
       } finally {
         sendBtn.disabled = false;
         sendBtn.textContent = 'إرسال رمز التحقق (OTP)';
