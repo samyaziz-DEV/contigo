@@ -1,873 +1,551 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تطبيق Contigo — النموذج التفاعلي (UI/UX Prototype)</title>
-    <!-- تحميل خط Cairo لوضوح القراءة باللغة العربية -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- تحميل Tailwind CSS للتصميم المتجاوب والعصري -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        cairo: ['Cairo', 'sans-serif'],
-                    },
-                    colors: {
-                        contigo: {
-                            teal: '#0F766E',
-                            tealDark: '#115E59',
-                            bg: '#F8FAFC',
-                            text: '#0F172A',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-            background: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
-            color: #0F172A;
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* إطار الهاتف الأنيق على الشاشات الكبيرة */
-        .phone-frame {
-            width: 100%;
-            max-width: 430px;
-            height: 100vh;
-            background-color: #F8FAFC;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
-        }
-
-        @media (min-width: 640px) {
-            .phone-frame {
-                height: 850px;
-                max-height: 92vh;
-                border-radius: 44px;
-                border: 10px solid #1e293b;
-                margin: 0 auto;
-            }
-        }
-
-        /* إخفاء شريط التمرير مع إبقاء التمرير فعالاً */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        /* تأثيرات حركية ناعمة للشاشات */
-        .screen {
-            display: none;
-            animation: fadeIn 0.25s ease-out;
-        }
-        .screen.active {
-            display: flex;
-            flex-direction: column;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* تأثير النبض لزر الطوارئ والمساعد الصوتي */
-        @keyframes pulse-ring {
-            0% { transform: scale(0.95); opacity: 0.8; }
-            50% { transform: scale(1.05); opacity: 1; }
-            100% { transform: scale(0.95); opacity: 0.8; }
-        }
-        .pulse-anim {
-            animation: pulse-ring 2s infinite ease-in-out;
-        }
-        @keyframes sound-wave {
-            0%, 100% { height: 10px; }
-            50% { height: 32px; }
-        }
-        .wave-bar {
-            width: 6px;
-            border-radius: 999px;
-            background-color: #7C3AED;
-            animation: sound-wave 1s infinite ease-in-out;
-        }
-        .wave-bar:nth-child(2) { animation-delay: 0.15s; }
-        .wave-bar:nth-child(3) { animation-delay: 0.3s; }
-        .wave-bar:nth-child(4) { animation-delay: 0.45s; }
-        .wave-bar:nth-child(5) { animation-delay: 0.6s; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#11786e" />
+  <title>Contigo — منصة رعاية كبار السن</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { font-family: Cairo, Inter, system-ui, sans-serif; color: #263445; background: #f4f7f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: #f4f7f8; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .app-shell { min-height: 100vh; padding-bottom: 92px; }
+    .topbar {
+      height: 76px; background: #fff; border-bottom: 1px solid #e6ebee;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 max(18px, calc((100% - 1280px)/2));
+      position: sticky; top: 0; z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; border: 0; background: none; color: #11786e; text-align: start; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 14px; background: #11786e; color: #fff; display: grid; place-items: center; font-size: 26px; }
+    .brand b { display: block; font-size: 20px; }
+    .brand small { display: block; color: #7b8792; font-size: 12px; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .pill, .language {
+      display: inline-flex; align-items: center; gap: 7px;
+      border: 1px solid #e2e9eb; background: #f8fbfb; border-radius: 999px;
+      padding: 8px 14px; color: #11786e; font-size: 13px; font-weight: 800;
+    }
+    .auth-wrap { max-width: 480px; margin: 40px auto; padding: 0 16px; }
+    .panel { background: #fff; border: 1px solid #e3e9ec; border-radius: 18px; padding: 24px; box-shadow: 0 4px 18px rgba(36, 53, 69, .05); margin-bottom: 18px; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; background: #f0f5f6; padding: 6px; border-radius: 12px; }
+    .auth-tabs button { border: 0; background: transparent; padding: 10px; border-radius: 9px; font-weight: 700; color: #5f6f7b; }
+    .auth-tabs button.active { background: #fff; color: #11786e; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
+    label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; margin: 12px 0; }
+    input, select, textarea { width: 100%; padding: 12px; border: 1px solid #d7e0e4; border-radius: 10px; background: #fbfcfc; font-size: 15px; }
+    .layout { max-width: 1280px; margin: 24px auto; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; padding: 0 18px; }
+    .sidebar { background: #fff; border: 1px solid #e6ebee; border-radius: 20px; padding: 18px; height: max-content; position: sticky; top: 96px; }
+    .profile { display: flex; align-items: center; gap: 12px; padding: 4px 4px 16px; border-bottom: 1px solid #edf0f2; margin-bottom: 14px; }
+    .avatar { width: 48px; height: 48px; border-radius: 16px; background: #e6f5f1; display: grid; place-items: center; font-size: 26px; }
+    .sidebar nav { display: grid; gap: 6px; }
+    .nav-item { border: 0; background: transparent; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; color: #64727e; text-align: start; font-weight: 700; font-size: 15px; }
+    .nav-item.active { background: #e9f5f2; color: #11786e; }
+    .code-badge { background: #e9f5f2; color: #11786e; border: 1px dashed #11786e; padding: 10px; border-radius: 12px; text-align: center; font-weight: 800; font-size: 16px; margin-top: 14px; letter-spacing: 1px; }
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .quick-card { border: 0; border-radius: 16px; min-height: 125px; padding: 18px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #fff; font-size: 16px; font-weight: 700; }
+    .quick-card span { font-size: 30px; }
+    .blue { background: #0789bd; } .green { background: #169b5b; } .orange { background: #ec711d; } .purple { background: #8244d9; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; padding: 12px 17px; font-weight: 700; text-decoration: none; font-size: 14px; }
+    .button.primary { background: #11786e; color: #fff; }
+    .button.green { background: #159c58; color: #fff; }
+    .button.danger { background: #d92727; color: #fff; }
+    .button.outline { background: #fff; border: 1px solid #cbd9dc; color: #11786e; }
+    .button.google { background: #fff; border: 1px solid #d7e0e4; color: #263445; width: 100%; padding: 12px; margin-top: 10px; }
+    .button.pale { background: #edf5f4; color: #11786e; }
+    .button.full { width: 100%; padding: 14px; font-size: 16px; }
+    .flex-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .grow { flex: 1; min-width: 0; }
+    .welcome { background: linear-gradient(110deg, #e8f7f3, #f4fbfa); border-color: #d6eee8; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .mood { border: 1px solid #dce5e8; background: #fff; border-radius: 12px; padding: 10px 15px; font-weight: 700; }
+    .mood.selected { border: 2px solid #168477; background: #f0faf7; color: #11786e; }
+    .list-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #edf0f2; flex-wrap: wrap; }
+    .list-row:last-child { border-bottom: 0; }
+    .contact-grid, .dashboard-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .contact-card { background: #fff; border: 1px solid #e3e9ec; border-radius: 17px; padding: 20px; text-align: center; }
+    .sos-alert-banner { background: #ffecec; border: 2px solid #d92727; color: #9c1818; padding: 16px; border-radius: 14px; margin-bottom: 18px; font-weight: 700; }
+    .sos-button { width: min(100%, 400px); min-height: 82px; border: 0; border-radius: 18px; background: #d92727; color: #fff; font-size: 20px; font-weight: 900; margin: 14px auto; display: block; }
+    .floating-sos { position: fixed; right: 24px; bottom: 22px; z-index: 8; border: 0; border-radius: 999px; background: #d92727; color: #fff; padding: 14px 22px; font-weight: 900; font-size: 15px; box-shadow: 0 8px 24px rgba(169,33,33,.3); }
+    .mobile-nav { display: none; }
+    .toast { position: fixed; top: 86px; left: 50%; transform: translateX(-50%); background: #1d2d3a; color: #fff; padding: 11px 20px; border-radius: 999px; font-weight: 700; font-size: 14px; z-index: 40; display: none; }
+    .toast.show { display: block; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(20,35,49,.55); display: none; place-items: center; padding: 18px; z-index: 30; }
+    .modal-backdrop.open { display: grid; }
+    .modal { width: min(100%, 440px); background: #fff; border-radius: 20px; padding: 24px; position: relative; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 210px 1fr; } .quick-grid { grid-template-columns: repeat(2, 1fr); } .contact-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 650px) {
+      .layout { display: block; padding: 0 14px; } .sidebar { display: none; } .contact-grid, .dashboard-grid { grid-template-columns: 1fr; }
+      .floating-sos { right: 50%; transform: translateX(50%); bottom: 72px; }
+      .mobile-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 9; background: #fff; border-top: 1px solid #e4eaed; display: flex; justify-content: space-around; padding: 8px 4px; }
+      .mobile-nav button { border: 0; background: none; color: #71808b; display: flex; flex-direction: column; align-items: center; font-size: 18px; flex: 1; }
+      .mobile-nav button small { font-size: 10px; } .mobile-nav button.active { color: #11786e; font-weight: 800; }
+    }
+  </style>
 </head>
-<body class="flex flex-col items-center justify-center sm:py-6 sm:px-4">
+<body>
+  <div class="toast" id="toast"></div>
+  <div id="root"></div>
 
-    <!-- شريط التنقل السريع للمعاينة (يظهر خارج الهاتف على الشاشات المتوسطة والكبيرة) -->
-    <div class="hidden sm:flex flex-wrap items-center justify-center gap-2 mb-4 max-w-4xl bg-white/80 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-sm border border-slate-200">
-        <span class="text-sm font-bold text-slate-600 ml-2">المعاينة السريعة للشاشات:</span>
-        <button onclick="navigateTo('home')" class="dev-nav-btn px-3 py-1.5 rounded-xl text-sm font-bold bg-teal-700 text-white transition" data-target="home">1. الرئيسية</button>
-        <button onclick="navigateTo('medication')" class="dev-nav-btn px-3 py-1.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-target="medication">2. الأدوية</button>
-        <button onclick="navigateTo('family')" class="dev-nav-btn px-3 py-1.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-target="family">3. العائلة</button>
-        <button onclick="navigateTo('sos')" class="dev-nav-btn px-3 py-1.5 rounded-xl text-sm font-bold bg-red-100 text-red-700 hover:bg-red-200 transition" data-target="sos">4. الطوارئ SOS</button>
-        <button onclick="navigateTo('care')" class="dev-nav-btn px-3 py-1.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-target="care">5. الرعاية والأنشطة</button>
-        <button onclick="navigateTo('dashboard')" class="dev-nav-btn px-3 py-1.5 rounded-xl text-sm font-bold bg-slate-800 text-white hover:bg-slate-700 transition" data-target="dashboard">6. لوحة تحكم العائلة</button>
-    </div>
+  <div class="modal-backdrop" id="modalBackdrop" onclick="window.closeModal()">
+    <form class="modal" onclick="event.stopPropagation()" onsubmit="window.handleModal(event)">
+      <h2 id="modalTitle" style="margin-top:0"></h2>
+      <div id="modalFields"></div>
+      <div class="flex-row" style="justify-content:flex-end;margin-top:16px">
+        <button type="button" class="button pale" onclick="window.closeModal()">إلغاء</button>
+        <button type="submit" class="button primary">حفظ</button>
+      </div>
+    </form>
+  </div>
 
-    <!-- إطار الهاتف الرئيسي -->
-    <main class="phone-frame" id="app-container">
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, collection, addDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        <!-- شريط الحالة العلوي (سماعة الهاتف في الديسكتوب) -->
-        <div class="hidden sm:flex justify-center pt-2.5 pb-1 bg-white shrink-0">
-            <div class="w-24 h-1.5 bg-slate-300 rounded-full"></div>
-        </div>
+    const firebaseConfig = {
+      apiKey: "AIzaSyC3KkPXbLgCId_y14BIveAx42S7531-Tzc",
+      authDomain: "contigo-app1.firebaseapp.com",
+      projectId: "contigo-app1",
+      storageBucket: "contigo-app1.firebasestorage.app",
+      messagingSenderId: "327228052608",
+      appId: "1:327228052608:web:52a65872e8b49d42ae4265",
+      measurementId: "G-LK391GC1DH"
+    };
 
-        <!-- الهيدر الداخلي للتطبيق (يتغير حسب الشاشة) -->
-        <header id="app-header" class="bg-white border-b-2 border-slate-100 px-4 py-3 flex items-center justify-between shrink-0 z-10">
-            <button id="back-btn" onclick="navigateTo('home')" class="hidden items-center gap-1.5 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 font-extrabold px-3.5 py-2 rounded-xl text-lg transition">
-                <span>→</span>
-                <span>الرئيسية</span>
-            </button>
-            <div id="brand-logo" class="flex items-center gap-2">
-                <span class="w-9 h-9 rounded-xl bg-teal-700 text-white flex items-center justify-center text-xl font-black shadow-sm">C</span>
-                <span class="text-2xl font-black text-teal-800 tracking-tight">Contigo</span>
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let state = {
+      authMode: 'login',
+      user: null,
+      profile: null,
+      familyCode: localStorage.getItem('contigo-family-code') || '',
+      role: localStorage.getItem('contigo-role') || 'senior',
+      familyData: null,
+      meds: [],
+      contacts: [],
+      page: 'home',
+      coords: null,
+      gpsStatus: '',
+      modalType: ''
+    };
+
+    let unsubs = [];
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function genFamilyCode() {
+      return 'FAM-' + Math.floor(1000 + Math.random() * 9000);
+    }
+
+    function clearListeners() {
+      unsubs.forEach(fn => fn());
+      unsubs = [];
+    }
+
+    function subscribeFamily(code) {
+      clearListeners();
+      if (!code) return;
+      const famRef = doc(db, 'families', code);
+      unsubs.push(onSnapshot(famRef, (snap) => {
+        if (snap.exists()) {
+          state.familyData = snap.data();
+          render();
+        }
+      }));
+      unsubs.push(onSnapshot(query(collection(db, 'families', code, 'meds'), orderBy('time')), (snap) => {
+        state.meds = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        render();
+      }));
+      unsubs.push(onSnapshot(collection(db, 'families', code, 'contacts'), (snap) => {
+        state.contacts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        render();
+      }));
+    }
+
+    async function ensureUserFamily(user, fallbackName, seniorName) {
+      const uRef = doc(db, 'users', user.uid);
+      const uSnap = await getDoc(uRef);
+      if (uSnap.exists()) return uSnap.data();
+      const familyCode = genFamilyCode();
+      const name = user.displayName || fallbackName || 'مسؤول الأسرة';
+      const profile = { name, email: user.email, role: 'admin', familyCode };
+      await setDoc(uRef, profile);
+      await setDoc(doc(db, 'families', familyCode), {
+        familyCode,
+        seniorName: seniorName || 'كبير السن',
+        mood: '',
+        blood: 'O+',
+        conditions: 'ضغط الدم',
+        emergencyPhone: '112',
+        sosActive: false,
+        sosCoords: null,
+        sosTime: null,
+        createdAt: Date.now()
+      });
+      await addDoc(collection(db, 'families', familyCode, 'meds'), { name: 'Enalapril 10mg', time: '14:00', taken: false });
+      await addDoc(collection(db, 'families', familyCode, 'contacts'), { name, relation: 'مسؤول الأسرة', phone: '+34600000000', emoji: '👨' });
+      toast(`تم إنشاء أسرتك! كود الأسرة: ${familyCode}`);
+      return profile;
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      state.user = user;
+      if (user) {
+        const uDoc = await getDoc(doc(db, 'users', user.uid));
+        if (uDoc.exists()) {
+          state.profile = uDoc.data();
+          state.familyCode = state.profile.familyCode;
+          state.role = state.profile.role || 'admin';
+          localStorage.setItem('contigo-family-code', state.familyCode);
+          localStorage.setItem('contigo-role', state.role);
+          subscribeFamily(state.familyCode);
+        }
+      } else if (state.familyCode && state.role === 'senior') {
+        subscribeFamily(state.familyCode);
+      } else {
+        clearListeners();
+      }
+      render();
+    });
+
+    window.setAuthMode = (m) => { state.authMode = m; render(); };
+
+    window.loginWithGoogle = async () => {
+      try {
+        const provider = new GoogleAuthProvider();
+        const res = await signInWithPopup(auth, provider);
+        const profile = await ensureUserFamily(res.user);
+        state.profile = profile;
+        state.familyCode = profile.familyCode;
+        state.role = profile.role || 'admin';
+        localStorage.setItem('contigo-family-code', state.familyCode);
+        localStorage.setItem('contigo-role', state.role);
+        subscribeFamily(state.familyCode);
+        toast('تم تسجيل الدخول بحساب جوجل بنجاح!');
+        render();
+      } catch (err) {
+        toast('خطأ في الدخول بجوجل: ' + err.message);
+      }
+    };
+
+    window.handleLogin = async (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      try {
+        await signInWithEmailAndPassword(auth, f.get('email'), f.get('password'));
+        toast('تم تسجيل الدخول بنجاح!');
+      } catch (err) {
+        toast('خطأ في الدخول: ' + err.message);
+      }
+    };
+
+    window.handleRegister = async (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const email = f.get('email');
+      const pass = f.get('password');
+      const name = f.get('name');
+      const seniorName = f.get('seniorName');
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        const profile = await ensureUserFamily(cred.user, name, seniorName);
+        state.profile = profile;
+        state.familyCode = profile.familyCode;
+        state.role = 'admin';
+        localStorage.setItem('contigo-family-code', state.familyCode);
+        localStorage.setItem('contigo-role', state.role);
+        subscribeFamily(state.familyCode);
+        render();
+      } catch (err) {
+        toast('خطأ في التسجيل: ' + err.message);
+      }
+    };
+
+    window.joinAsSenior = async (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const code = f.get('code').trim().toUpperCase();
+      const snap = await getDoc(doc(db, 'families', code));
+      if (!snap.exists()) return toast('كود الأسرة غير صحيح، تأكد من الكود من الأدمن');
+      state.familyCode = code;
+      state.role = 'senior';
+      localStorage.setItem('contigo-family-code', code);
+      localStorage.setItem('contigo-role', 'senior');
+      subscribeFamily(code);
+      toast('تم ربط جهاز المسن بالأسرة بنجاح!');
+      render();
+    };
+
+    window.logout = async () => {
+      clearListeners();
+      localStorage.removeItem('contigo-family-code');
+      localStorage.removeItem('contigo-role');
+      state.familyCode = '';
+      state.familyData = null;
+      state.meds = [];
+      state.contacts = [];
+      if (auth.currentUser) await signOut(auth);
+      render();
+    };
+
+    window.go = (p) => { state.page = p; render(); };
+
+    window.setMood = async (m) => {
+      await updateDoc(doc(db, 'families', state.familyCode), { mood: m });
+      toast('تم حفظ الحالة وإرسالها للوحة العائلة');
+    };
+
+    window.markTaken = async (id) => {
+      await updateDoc(doc(db, 'families', state.familyCode, 'meds', id), { taken: true });
+      toast('تم تسجيل تناول الدواء وتحديث لوحة العائلة');
+    };
+
+    window.delMed = async (id) => {
+      await deleteDoc(doc(db, 'families', state.familyCode, 'meds', id));
+    };
+
+    window.delContact = async (id) => {
+      await deleteDoc(doc(db, 'families', state.familyCode, 'contacts', id));
+    };
+
+    window.speak = (txt) => {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = 'ar-EG';
+      window.speechSynthesis.speak(u);
+    };
+
+    window.triggerSOS = () => {
+      state.gpsStatus = 'جاري تحديد موقعك الحقيقي...';
+      render();
+      navigator.geolocation?.getCurrentPosition(
+        async (pos) => {
+          const coords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          state.coords = coords;
+          state.gpsStatus = `${coords.lat.toFixed(6)}, ${coords.lng.toFixed(6)}`;
+          await updateDoc(doc(db, 'families', state.familyCode), {
+            sosActive: true, sosCoords: coords, sosTime: new Date().toLocaleTimeString()
+          });
+          toast('🚨 تم إرسال إشارة الطوارئ والموقع للأسرة!');
+        },
+        () => { state.gpsStatus = 'يرجى السماح بالوصول إلى الموقع (Location)'; render(); },
+        { enableHighAccuracy: true }
+      );
+    };
+
+    window.clearSOS = async () => {
+      await updateDoc(doc(db, 'families', state.familyCode), { sosActive: false });
+      toast('تم إلغاء حالة الطوارئ');
+    };
+
+    window.openModal = (type) => {
+      state.modalType = type;
+      const tEl = document.getElementById('modalTitle');
+      const fEl = document.getElementById('modalFields');
+      if (type === 'med') {
+        tEl.textContent = 'إضافة دواء جديد';
+        fEl.innerHTML = `<label>اسم الدواء<input name="name" required placeholder="Enalapril 10mg"></label>
+                         <label>الميعاد<input name="time" type="time" required value="14:00"></label>`;
+      } else {
+        tEl.textContent = 'إضافة جهة اتصال';
+        fEl.innerHTML = `<label>الاسم<input name="name" required></label>
+                         <label>صلة القرابة<input name="relation" required placeholder="الابن / الطبيب"></label>
+                         <label>رقم الهاتف<input name="phone" type="tel" required placeholder="+34..."></label>`;
+      }
+      document.getElementById('modalBackdrop').classList.add('open');
+    };
+
+    window.closeModal = () => document.getElementById('modalBackdrop').classList.remove('open');
+
+    window.handleModal = async (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      if (state.modalType === 'med') {
+        await addDoc(collection(db, 'families', state.familyCode, 'meds'), { name: f.get('name'), time: f.get('time'), taken: false });
+      } else {
+        await addDoc(collection(db, 'families', state.familyCode, 'contacts'), { name: f.get('name'), relation: f.get('relation'), phone: f.get('phone'), emoji: '👤' });
+      }
+      window.closeModal();
+      toast('تم الحفظ والمزامنة مع الأسرة!');
+    };
+
+    function render() {
+      const root = document.getElementById('root');
+      if (!state.familyCode) {
+        root.innerHTML = `
+          <div class="auth-wrap">
+            <div style="text-align:center;margin-bottom:20px">
+              <div class="brand-mark" style="margin:0 auto 10px;width:58px;height:58px;font-size:32px">♡</div>
+              <h1 style="margin:0;color:#11786e">Contigo</h1>
+              <p style="color:#647380;margin:6px 0">نظام رعاية كبار السن — بيانات مستقلة لكل أسرة</p>
             </div>
-            <div class="flex items-center gap-2">
-                <!-- زر التبديل السريع للوحة العائلة من داخل التطبيق -->
-                <button id="switch-to-family-btn" onclick="navigateTo('dashboard')" title="لوحة تحكم العائلة" class="bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold px-3 py-2 rounded-xl transition">
-                    تطبيق الأبناء
-                </button>
+            <div class="panel">
+              <div class="auth-tabs">
+                <button class="${state.authMode==='login'?'active':''}" onclick="setAuthMode('login')">دخول الأدمن / الأبناء</button>
+                <button class="${state.authMode==='register'?'active':''}" onclick="setAuthMode('register')">إنشاء أسرة جديدة</button>
+              </div>
+              ${state.authMode === 'login' ? `
+                <form onsubmit="handleLogin(event)">
+                  <label>البريد الإلكتروني<input name="email" type="email" required></label>
+                  <label>كلمة المرور<input name="password" type="password" required></label>
+                  <button class="button primary full" type="submit">دخول لوحة التحكم</button>
+                </form>
+              ` : `
+                <form onsubmit="handleRegister(event)">
+                  <label>اسم مسؤول الأسرة (الأدمن)<input name="name" required placeholder="مثال: ماركوس"></label>
+                  <label>اسم كبير السن<input name="seniorName" required placeholder="مثال: كارلوس"></label>
+                  <label>البريد الإلكتروني<input name="email" type="email" required></label>
+                  <label>كلمة المرور<input name="password" type="password" required minlength="6"></label>
+                  <button class="button primary full" type="submit">إنشاء حساب وتوليد كود الأسرة</button>
+                </form>
+              `}
+              <button class="button google" type="button" onclick="loginWithGoogle()">🌐 المتابعة باستخدام حساب Google</button>
             </div>
-        </header>
-
-        <!-- منطقة المحتوى القابلة للتمرير -->
-        <div class="flex-1 overflow-y-auto no-scrollbar p-4 pb-6 bg-slate-50" id="screen-scroll-area">
-
-            <!-- ========================================== -->
-            <!-- 1. الشاشة الرئيسية المبسطة (Home)          -->
-            <!-- ========================================== -->
-            <section id="screen-home" class="screen active gap-4">
-                <!-- بطاقة الترحيب وتسجيل الحالة المزاجية -->
-                <div class="bg-teal-700 text-white rounded-3xl p-5 shadow-md">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <h1 class="text-2xl font-black leading-snug">أهلاً كارلوس،</h1>
-                            <p class="text-xl font-semibold text-teal-100 mt-0.5">كيف حالك اليوم؟</p>
-                        </div>
-                        <button onclick="speakText('أهلاً كارلوس، كيف حالك اليوم؟ اختر أحد الأزرار الكبيرة بالأسفل')" aria-label="قراءة الشاشة صوتياً" class="bg-white/20 hover:bg-white/30 active:scale-95 p-3 rounded-2xl text-2xl transition">
-                            🔊
-                        </button>
-                    </div>
-                    <!-- أزرار الحالة اليومية -->
-                    <div class="grid grid-cols-3 gap-2.5 mt-4">
-                        <button onclick="setMood('بخير 😊', this)" class="mood-btn bg-white text-teal-900 font-extrabold py-3 px-2 rounded-2xl text-base shadow-sm border-2 border-transparent active:scale-95 transition flex flex-col items-center gap-1">
-                            <span class="text-2xl">😊</span>
-                            <span>بخير</span>
-                        </button>
-                        <button onclick="setMood('متعب 😴', this)" class="mood-btn bg-teal-600/70 hover:bg-teal-600 text-white font-bold py-3 px-2 rounded-2xl text-base border-2 border-teal-400/50 active:scale-95 transition flex flex-col items-center gap-1">
-                            <span class="text-2xl">😴</span>
-                            <span>متعب</span>
-                        </button>
-                        <button onclick="setMood('أحتاج مساعدة 🙋', this)" class="mood-btn bg-teal-600/70 hover:bg-teal-600 text-white font-bold py-3 px-2 rounded-2xl text-base border-2 border-teal-400/50 active:scale-95 transition flex flex-col items-center gap-1">
-                            <span class="text-2xl">🙋</span>
-                            <span class="text-sm">أحتاج مساعدة</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- شبكة الأزرار الضخمة 2x2 -->
-                <div class="grid grid-cols-2 gap-3.5 mt-1">
-                    <!-- 1. الأدوية -->
-                    <button onclick="navigateTo('medication')" class="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white rounded-3xl p-5 shadow-md flex flex-col items-center justify-center text-center gap-3 min-h-[168px] transition border-b-4 border-blue-800 relative">
-                        <span id="home-med-badge" class="absolute top-3 left-3 bg-amber-400 text-slate-900 text-xs font-black px-2.5 py-1 rounded-full shadow">موعد الآن</span>
-                        <span class="text-5xl">💊</span>
-                        <span class="text-xl font-black leading-tight">أدويتي ومواعيد العلاج</span>
-                    </button>
-
-                    <!-- 2. العائلة -->
-                    <button onclick="navigateTo('family')" class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white rounded-3xl p-5 shadow-md flex flex-col items-center justify-center text-center gap-3 min-h-[168px] transition border-b-4 border-emerald-800">
-                        <span class="text-5xl">👨‍👩‍👧</span>
-                        <span class="text-xl font-black leading-tight">الاتصال السريع بالعائلة</span>
-                    </button>
-
-                    <!-- 3. الرعاية والتمريض -->
-                    <button onclick="navigateTo('care')" class="bg-orange-500 hover:bg-orange-600 active:scale-95 text-white rounded-3xl p-5 shadow-md flex flex-col items-center justify-center text-center gap-3 min-h-[168px] transition border-b-4 border-orange-700">
-                        <span class="text-5xl">🩺</span>
-                        <span class="text-xl font-black leading-tight">خدمات الرعاية والتمريض</span>
-                    </button>
-
-                    <!-- 4. المساعد الصوتي -->
-                    <button onclick="openVoiceAssistant()" class="bg-purple-600 hover:bg-purple-700 active:scale-95 text-white rounded-3xl p-5 shadow-md flex flex-col items-center justify-center text-center gap-3 min-h-[168px] transition border-b-4 border-purple-800">
-                        <span class="text-5xl">🎙️</span>
-                        <span class="text-xl font-black leading-tight">تحدث مع المساعد الصوتي</span>
-                    </button>
-                </div>
-
-                <!-- تلميح بسيط أسفل الشبكة -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-3.5 text-center shadow-sm">
-                    <p class="text-base font-bold text-slate-600">اضغط على أي زر كبير بالأعلى أو تحدث مباشرة</p>
-                </div>
-            </section>
-
-            <!-- ========================================== -->
-            <!-- 2. شاشة تنبيهات الأدوية الذكية             -->
-            <!-- ========================================== -->
-            <section id="screen-medication" class="screen gap-4">
-                <div class="flex items-center justify-between bg-blue-50 border-2 border-blue-200 rounded-2xl px-4 py-3">
-                    <div class="flex items-center gap-2">
-                        <span class="text-3xl">💊</span>
-                        <h2 class="text-2xl font-black text-blue-900">موعد الدواء الحالي</h2>
-                    </div>
-                    <button onclick="speakText('موعد الدواء: الساعة الثانية ظهراً. دواء الضغط إينالابريل 10 ملليجرام بعد الأكل')" class="bg-blue-600 text-white p-2.5 rounded-xl text-xl active:scale-95 transition">🔊</button>
-                </div>
-
-                <!-- بطاقة الدواء الواحد فقط لمنع التشتت -->
-                <div class="bg-white rounded-3xl p-5 shadow-md border-2 border-blue-100 flex flex-col items-center text-center gap-4">
-                    <div class="bg-amber-100 text-amber-900 font-black px-4 py-1.5 rounded-full text-lg">
-                        ⏰ الساعة 2:00 ظهراً
-                    </div>
-
-                    <div>
-                        <h3 class="text-3xl font-black text-slate-900">دواء الضغط</h3>
-                        <p class="text-xl font-bold text-blue-700 mt-1" dir="ltr">Enalapril 10mg</p>
-                        <p class="text-lg font-bold text-slate-600 mt-1">حبة واحدة بعد الأكل</p>
-                    </div>
-
-                    <!-- رسم توضيحي واضح للعلبة وشكل الحبة (SVG) -->
-                    <div class="w-full bg-slate-50 rounded-2xl p-4 border-2 border-dashed border-slate-300 flex items-center justify-center gap-5">
-                        <svg width="110" height="82" viewBox="0 0 110 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="صورة علبة الدواء">
-                            <rect x="6" y="10" width="98" height="62" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="4"/>
-                            <rect x="6" y="10" width="24" height="62" rx="8" fill="#0284C7"/>
-                            <rect x="40" y="24" width="52" height="10" rx="5" fill="#0F172A"/>
-                            <rect x="40" y="42" width="38" height="8" rx="4" fill="#0284C7" opacity="0.6"/>
-                            <rect x="40" y="56" width="26" height="6" rx="3" fill="#64748B" opacity="0.5"/>
-                        </svg>
-                        <div class="flex flex-col items-center gap-1">
-                            <div class="w-16 h-16 rounded-full bg-white border-4 border-blue-500 shadow-inner flex items-center justify-center">
-                                <div class="w-10 h-1 bg-blue-300 rounded-full rotate-45"></div>
-                            </div>
-                            <span class="text-sm font-extrabold text-slate-600">حبة دائرية بيضاء</span>
-                        </div>
-                    </div>
-
-                    <!-- حالة الدواء (تتغير عند التأكيد) -->
-                    <div id="med-status-banner" class="hidden w-full bg-emerald-100 border-2 border-emerald-500 text-emerald-900 rounded-2xl p-3 font-black text-xl">
-                        ✅ تم تأكيد تناول الدواء اليوم وإشعار العائلة!
-                    </div>
-                </div>
-
-                <!-- زر التأكيد الأخضر الضخم -->
-                <button id="confirm-med-btn" onclick="confirmMedication()" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black text-2xl py-5 px-4 rounded-3xl shadow-lg border-b-4 border-emerald-800 transition flex items-center justify-center gap-2">
-                    <span>✅</span>
-                    <span>نعم، تناولت الدواء الآن</span>
-                </button>
-
-                <!-- زر التذكير الصوتي -->
-                <button onclick="snoozeMedication()" class="w-full bg-white hover:bg-slate-100 active:scale-95 text-slate-800 font-extrabold text-xl py-4 px-4 rounded-2xl shadow-sm border-2 border-slate-300 transition flex items-center justify-center gap-2">
-                    <span>🔊</span>
-                    <span>تذكير صوتي بعد 15 دقيقة</span>
-                </button>
-
-                <!-- ملاحظة آلية الذكاء الاصطناعي -->
-                <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-4 text-base font-bold text-blue-950 leading-relaxed flex items-start gap-2.5">
-                    <span class="text-2xl shrink-0">🤖</span>
-                    <p>آلية الذكاء الاصطناعي: في حال عدم تأكيد تناول الدواء خلال 30 دقيقة، يرسل النظام تنبيهاً تلقائياً لهاتف الابن أو مقدم الرعاية.</p>
-                </div>
-            </section>
-
-            <!-- ========================================== -->
-            <!-- 3. شاشة الاتصال المباشر بالعائلة           -->
-            <!-- ========================================== -->
-            <section id="screen-family" class="screen gap-4">
-                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl px-4 py-3 flex items-center gap-2">
-                    <span class="text-3xl">👨‍👩‍👧</span>
-                    <h2 class="text-2xl font-black text-emerald-900">الاتصال المباشر بالعائلة</h2>
-                </div>
-                <p class="text-lg font-bold text-slate-600 text-center">اضغط على الصورة للاتصال مباشرة دون أرقام</p>
-
-                <!-- بطاقة الابن ماركوس -->
-                <button onclick="startCall('الابن: ماركوس', 'فيديو', '👨‍💼', '#2563EB')" class="w-full bg-white hover:bg-blue-50 active:scale-98 border-2 border-slate-200 hover:border-blue-400 rounded-3xl p-4 shadow-md transition flex items-center gap-4 text-right">
-                    <div class="w-24 h-24 rounded-2xl bg-blue-100 border-4 border-blue-500 flex items-center justify-center text-5xl shrink-0 shadow-sm">
-                        👨‍💼
-                    </div>
-                    <div class="flex-1">
-                        <h3 class="text-2xl font-black text-slate-900">الابن: ماركوس</h3>
-                        <p class="text-lg font-bold text-blue-700 mt-1">اضغط للاتصال فيديو فوراً</p>
-                    </div>
-                    <div class="bg-blue-600 text-white w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow shrink-0">
-                        📹
-                    </div>
-                </button>
-
-                <!-- بطاقة الابنة إيلينا -->
-                <button onclick="startCall('الابنة: إيلينا', 'صوتية', '👩', '#059669')" class="w-full bg-white hover:bg-emerald-50 active:scale-98 border-2 border-slate-200 hover:border-emerald-400 rounded-3xl p-4 shadow-md transition flex items-center gap-4 text-right">
-                    <div class="w-24 h-24 rounded-2xl bg-emerald-100 border-4 border-emerald-500 flex items-center justify-center text-5xl shrink-0 shadow-sm">
-                        👩
-                    </div>
-                    <div class="flex-1">
-                        <h3 class="text-2xl font-black text-slate-900">الابنة: إيلينا</h3>
-                        <p class="text-lg font-bold text-emerald-700 mt-1">اضغط للاتصال صوتياً فوراً</p>
-                    </div>
-                    <div class="bg-emerald-600 text-white w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow shrink-0">
-                        📞
-                    </div>
-                </button>
-
-                <!-- بطاقة الطبيب المعالج -->
-                <button onclick="startCall('د. خافيير (مركز الصحة)', 'استشارة طبية', '👨‍⚕️', '#0F766E')" class="w-full bg-white hover:bg-teal-50 active:scale-98 border-2 border-slate-200 hover:border-teal-400 rounded-3xl p-4 shadow-md transition flex items-center gap-4 text-right">
-                    <div class="w-24 h-24 rounded-2xl bg-teal-100 border-4 border-teal-600 flex items-center justify-center text-5xl shrink-0 shadow-sm">
-                        👨‍⚕️
-                    </div>
-                    <div class="flex-1">
-                        <h3 class="text-2xl font-black text-slate-900">د. خافيير</h3>
-                        <p class="text-lg font-bold text-teal-700 mt-1">استشارة طبية سريعة</p>
-                    </div>
-                    <div class="bg-teal-700 text-white w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow shrink-0">
-                        🩺
-                    </div>
-                </button>
-
-                <!-- جهات اتصال إضافية يضيفها الأبناء من لوحة التحكم -->
-                <div id="extra-contacts-container" class="flex flex-col gap-3"></div>
-            </section>
-
-            <!-- ========================================== -->
-            <!-- 4. شاشة الطوارئ الجغرافية (SOS)            -->
-            <!-- ========================================== -->
-            <section id="screen-sos" class="screen gap-4">
-                <div class="bg-red-600 text-white rounded-3xl p-5 text-center shadow-lg pulse-anim">
-                    <span class="text-5xl block mb-2">🚨</span>
-                    <h2 class="text-3xl font-black">جاري إرسال طلب الاستغاثة...</h2>
-                    <p class="text-lg font-bold text-red-100 mt-1">ابقَ هادئاً، المساعدة في الطريق إليك</p>
-                </div>
-
-                <!-- شارة الموقع GPS -->
-                <div class="bg-white border-2 border-red-200 rounded-2xl p-4 flex items-center gap-3 shadow-sm">
-                    <span class="text-4xl">📍</span>
-                    <div>
-                        <p class="text-sm font-bold text-slate-500">الموقع الجغرافي النشط</p>
-                        <p class="text-xl font-black text-slate-900">تم تحديد موقعك في برشلونة عبر GPS</p>
-                    </div>
-                </div>
-
-                <!-- البطاقة الطبية المرسلة تلقائياً -->
-                <div class="bg-red-50 border-2 border-red-300 rounded-3xl p-5 space-y-3">
-                    <h3 class="text-xl font-black text-red-900 flex items-center gap-2">
-                        <span>📋</span>
-                        <span>البطاقة الطبية المرسلة تلقائياً:</span>
-                    </h3>
-                    <div class="grid grid-cols-2 gap-3">
-                        <div class="bg-white rounded-2xl p-3 text-center border border-red-100">
-                            <p class="text-sm font-bold text-slate-500">فصيلة الدم</p>
-                            <p class="text-2xl font-black text-red-700" dir="ltr">O+</p>
-                        </div>
-                        <div class="bg-white rounded-2xl p-3 text-center border border-red-100">
-                            <p class="text-sm font-bold text-slate-500">الحالة الصحية</p>
-                            <p class="text-xl font-black text-slate-900">ضغط الدم</p>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-2xl p-3 border border-red-100">
-                        <p class="text-sm font-bold text-slate-500">جهات الاتصال التي تم إشعارها:</p>
-                        <p class="text-lg font-black text-slate-900 mt-0.5">ماركوس (الابن) + مركز الرعاية</p>
-                    </div>
-                </div>
-
-                <!-- زر إلغاء التنبيه بعد تنازلي 5 ثوانٍ -->
-                <button id="cancel-sos-btn" onclick="cancelSOS()" class="w-full bg-slate-800 hover:bg-slate-900 active:scale-95 text-white font-black text-2xl py-5 px-4 rounded-3xl shadow-lg transition">
-                    إلغاء التنبيه (<span id="sos-countdown">5</span> ثوانٍ)
-                </button>
-            </section>
-
-            <!-- ========================================== -->
-            <!-- 5. الرعاية والأنشطة الإدراكية              -->
-            <!-- ========================================== -->
-            <section id="screen-care" class="screen gap-4">
-                <div class="bg-teal-700 text-white rounded-2xl px-4 py-3.5 flex items-center gap-2 shadow-sm">
-                    <span class="text-3xl">🩺</span>
-                    <h2 class="text-2xl font-black">الرعاية والأنشطة الإدراكية</h2>
-                </div>
-
-                <!-- 1. طلب مرافق أو ممرض منزلي -->
-                <button onclick="openInfoModal('طلب مرافق منزلي', 'تم إرسال طلبك لمركز الرعاية في برشلونة. سيتواصل معك أحد الممرضين المعتمدين خلال 15 دقيقة لتأكيد الموعد.', '🏥')" class="w-full bg-amber-50 hover:bg-amber-100 active:scale-98 border-2 border-amber-300 rounded-3xl p-5 shadow-sm text-center transition">
-                    <span class="text-4xl block mb-2">🏥</span>
-                    <h3 class="text-2xl font-black text-amber-950">طلب مرافق أو ممرض منزلي معتمد</h3>
-                    <p class="text-base font-bold text-amber-800 mt-1">خدمة آمنة وموثوقة في منزلك</p>
-                </button>
-
-                <!-- 2. تمارين تنشيط الذاكرة -->
-                <button onclick="openMemoryGame()" class="w-full bg-purple-50 hover:bg-purple-100 active:scale-98 border-2 border-purple-300 rounded-3xl p-5 shadow-sm text-center transition">
-                    <span class="text-4xl block mb-2">🧠</span>
-                    <h3 class="text-2xl font-black text-purple-950">تمارين تنشيط الذاكرة والتركيز</h3>
-                    <p class="text-base font-bold text-purple-800 mt-1">مصممة وفق معايير التربية الفكرية</p>
-                </button>
-
-                <!-- 3. نادي الدردشة الصوتية -->
-                <button onclick="openInfoModal('نادي الدردشة الصوتية لكبار السن', 'أنت الآن في غرفة الحي (برشلونة - إكسمبلي). يتواجد 4 مشاركين في الحديث الصوتي الآن. اضغط للمشاركة!', '🗣️')" class="w-full bg-sky-50 hover:bg-sky-100 active:scale-98 border-2 border-sky-300 rounded-3xl p-5 shadow-sm text-center transition">
-                    <span class="text-4xl block mb-2">🗣️</span>
-                    <h3 class="text-2xl font-black text-sky-950">نادي الدردشة الصوتية لكبار السن</h3>
-                    <p class="text-base font-bold text-sky-800 mt-1">مكافحة الوحدة والعزلة الاجتماعية</p>
-                </button>
-            </section>
-
-            <!-- ========================================== -->
-            <!-- 6. لوحة تحكم العائلة (تطبيق الأبناء)       -->
-            <!-- ========================================== -->
-            <section id="screen-dashboard" class="screen gap-4">
-                <div class="bg-slate-800 text-white rounded-3xl p-5 shadow-md">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <span class="text-xs font-bold bg-teal-500 text-white px-2.5 py-1 rounded-full">وضع المشرف / العائلة</span>
-                            <h2 class="text-2xl font-black mt-2">لوحة متابعة كارلوس</h2>
-                        </div>
-                        <span class="text-4xl">📱</span>
-                    </div>
-                </div>
-
-                <!-- بطاقة الحالة اليومية (متزامنة حياً) -->
-                <div class="bg-emerald-50 border-r-8 border-emerald-600 rounded-2xl p-4 shadow-sm space-y-2">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-xl font-black text-emerald-950">📊 الحالة اليومية</h3>
-                        <span id="dash-mood-badge" class="bg-white text-emerald-800 font-black px-3 py-1 rounded-xl text-sm border border-emerald-200">بخير 😊</span>
-                    </div>
-                    <p class="text-lg font-bold text-emerald-900">مستقرة ونشطة (آخر تفاعل: 09:15 ص)</p>
-                    <div class="bg-white rounded-xl p-3 border border-emerald-200 flex items-center justify-between">
-                        <span class="font-bold text-slate-700">حالة أدوية اليوم:</span>
-                        <span id="dash-med-status" class="font-black text-amber-600">بانتظار التأكيد ⏳</span>
-                    </div>
-                </div>
-
-                <!-- تنبيه الذكاء الاصطناعي الوقائي -->
-                <div class="bg-blue-50 border-r-8 border-blue-600 rounded-2xl p-4 shadow-sm space-y-1">
-                    <h3 class="text-xl font-black text-blue-950">🤖 تنبيه الذكاء الاصطناعي الوقائي</h3>
-                    <p class="text-lg font-bold text-blue-900">معدل الحركة والتفاعل طبيعي هذا الأسبوع. لا توجد مؤشرات غير معتادة.</p>
-                </div>
-
-                <!-- زر إدارة الأدوية والأرقام عن بُعد -->
-                <button onclick="openRemoteConfigModal()" class="w-full bg-teal-700 hover:bg-teal-800 active:scale-95 text-white font-black text-xl py-4 px-4 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
-                    <span>⚙️</span>
-                    <span>إدارة مواعيد الأدوية والأرقام عن بُعد</span>
-                </button>
-
-                <!-- قائمة الإضافات عن بُعد -->
-                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-                    <h4 class="text-lg font-black text-slate-800 mb-2">الإضافات المجدولة لكارلوس:</h4>
-                    <ul id="dash-items-list" class="space-y-2 text-base font-bold text-slate-700">
-                        <li class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl">
-                            <span>💊 دواء الضغط (Enalapril 10mg)</span>
-                            <span class="text-xs text-slate-500">2:00 م</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <button onclick="navigateTo('home')" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 rounded-2xl text-lg transition">
-                    العودة لشاشة كارلوس (كبير السن)
-                </button>
-            </section>
-
-        </div>
-
-        <!-- شريط الطوارئ الثابت (SOS) في أسفل جميع شاشات كبير السن -->
-        <footer id="sos-footer" class="p-3 bg-white border-t-2 border-slate-200 shrink-0">
-            <button onclick="navigateTo('sos')" class="w-full bg-red-600 hover:bg-red-700 active:scale-95 text-white font-black text-2xl py-4 rounded-2xl shadow-lg border-b-4 border-red-800 flex items-center justify-center gap-3 transition">
-                <span class="bg-white text-red-600 px-2 py-0.5 rounded-lg text-lg font-black">SOS</span>
-                <span>زر الطوارئ السريع</span>
-            </button>
-        </footer>
-
-        <!-- ========================================== -->
-        <!-- النوافذ المنبثقة التفاعلية (Modals)         -->
-        <!-- ========================================== -->
-
-        <!-- 1. نافذة المساعد الصوتي -->
-        <div id="voice-modal" class="hidden absolute inset-0 bg-slate-900/75 backdrop-blur-sm z-50 flex items-center justify-center p-5">
-            <div class="bg-white w-full rounded-3xl p-6 text-center shadow-2xl space-y-5">
-                <div class="flex justify-center items-center gap-1.5 h-10">
-                    <div class="wave-bar"></div>
-                    <div class="wave-bar"></div>
-                    <div class="wave-bar"></div>
-                    <div class="wave-bar"></div>
-                    <div class="wave-bar"></div>
-                </div>
-                <h3 class="text-2xl font-black text-purple-900">المساعد الصوتي Contigo</h3>
-                <p id="voice-status-text" class="text-xl font-bold text-slate-700">أنا أستمع إليك الآن... كيف أساعدك؟</p>
-                <div class="grid grid-cols-1 gap-2.5 text-right">
-                    <button onclick="voiceCommand('med')" class="bg-purple-50 hover:bg-purple-100 text-purple-900 font-bold text-lg p-3 rounded-2xl border border-purple-200 transition">
-                        "ما هو موعد دوائي القادم؟"
-                    </button>
-                    <button onclick="voiceCommand('call')" class="bg-purple-50 hover:bg-purple-100 text-purple-900 font-bold text-lg p-3 rounded-2xl border border-purple-200 transition">
-                        "اتصل بابني ماركوس"
-                    </button>
-                    <button onclick="voiceCommand('sos')" class="bg-red-50 hover:bg-red-100 text-red-800 font-bold text-lg p-3 rounded-2xl border border-red-200 transition">
-                        "Contigo، أحتاج مساعدة!"
-                    </button>
-                </div>
-                <button onclick="closeVoiceAssistant()" class="w-full bg-slate-800 text-white font-black text-xl py-3.5 rounded-2xl">
-                    إغلاق المساعد الصوتي
-                </button>
+            <div class="panel" style="border:2px dashed #11786e">
+              <h3 style="margin-top:0;color:#11786e">👴 دخول مباشر لجهاز المسن (بكود الأسرة)</h3>
+              <form onsubmit="joinAsSenior(event)">
+                <label>أدخل كود الأسرة (مثال: FAM-4821)<input name="code" required placeholder="FAM-XXXX"></label>
+                <button class="button green full" type="submit">دخول كـ المسن</button>
+              </form>
             </div>
-        </div>
+          </div>`;
+        return;
+      }
 
-        <!-- 2. نافذة محاكاة المكالمة -->
-        <div id="call-modal" class="hidden absolute inset-0 bg-slate-900 text-white z-50 flex flex-col items-center justify-between p-8 text-center">
-            <div class="mt-8 space-y-2">
-                <span id="call-type-badge" class="bg-white/20 px-4 py-1.5 rounded-full text-lg font-bold">مكالمة فيديو</span>
-                <h3 id="call-person-name" class="text-3xl font-black mt-4">الابن: ماركوس</h3>
-                <p class="text-xl text-emerald-300 font-bold animate-pulse">جاري الاتصال الآن...</p>
-            </div>
-            <div id="call-avatar" class="w-40 h-40 rounded-full bg-blue-600 flex items-center justify-center text-7xl border-4 border-white/40 shadow-2xl pulse-anim">
-                👨‍💼
-            </div>
-            <button onclick="endCall()" class="w-full bg-red-600 hover:bg-red-700 text-white font-black text-2xl py-5 rounded-3xl shadow-xl mb-4 flex items-center justify-center gap-3">
-                <span>📵</span>
-                <span>إنهاء المكالمة</span>
-            </button>
-        </div>
+      const fam = state.familyData || { seniorName: 'كارلوس', mood: '', sosActive: false, blood: 'O+', conditions: 'ضغط الدم' };
+      const takenCount = state.meds.filter(m => m.taken).length;
+      const pct = state.meds.length ? Math.round((takenCount / state.meds.length) * 100) : 100;
+      const mapUrl = fam.sosCoords ? `https://www.google.com/maps?q=${fam.sosCoords.lat},${fam.sosCoords.lng}` : '';
 
-        <!-- 3. نافذة المعلومات العامة -->
-        <div id="info-modal" class="hidden absolute inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-5">
-            <div class="bg-white w-full rounded-3xl p-6 text-center shadow-2xl space-y-4">
-                <span id="info-modal-icon" class="text-5xl block">✅</span>
-                <h3 id="info-modal-title" class="text-2xl font-black text-slate-900">عنوان</h3>
-                <p id="info-modal-desc" class="text-lg font-bold text-slate-600 leading-relaxed">وصف</p>
-                <button onclick="document.getElementById('info-modal').classList.add('hidden')" class="w-full bg-teal-700 text-white font-black text-xl py-3.5 rounded-2xl">
-                    حسناً، فهمت
-                </button>
-            </div>
-        </div>
+      const navItems = [
+        ['home', '🏠', 'الرئيسية'],
+        ['medication', '💊', 'أدويتي'],
+        ['family', '👨‍👩‍👧', 'عائلتي'],
+        ['dashboard', '📊', 'لوحة الأسرة'],
+        ['emergency', '🚨', 'طوارئ SOS']
+      ];
 
-        <!-- 4. نافذة لعبة تنشيط الذاكرة -->
-        <div id="memory-modal" class="hidden absolute inset-0 bg-slate-900/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-            <div class="bg-white w-full rounded-3xl p-5 text-center shadow-2xl space-y-4">
-                <h3 class="text-2xl font-black text-purple-900">🧠 لعبة مطابقة الأشكال</h3>
-                <p class="text-base font-bold text-slate-600">ابحث عن الصورتين المتشابهتين</p>
-                <div id="memory-grid" class="grid grid-cols-2 gap-3"></div>
-                <p id="memory-msg" class="text-lg font-black text-emerald-700 min-h-[28px]"></p>
-                <button onclick="document.getElementById('memory-modal').classList.add('hidden')" class="w-full bg-slate-800 text-white font-black text-xl py-3 rounded-2xl">
-                    إغلاق التمرين
-                </button>
-            </div>
-        </div>
+      let body = '';
+      if (fam.sosActive) {
+        body += `<div class="sos-alert-banner flex-row">
+          <div class="grow">🚨 تنبيه طوارئ نشط الآن (${fam.sosTime || ''}) — ${fam.seniorName} يطلب المساعدة!
+          ${mapUrl ? `<a class="button primary" style="margin-inline-start:10px" target="_blank" href="${mapUrl}">فتح الموقع على الخريطة</a>` : ''}</div>
+          <button class="button outline" onclick="clearSOS()">إلغاء التنبيه</button>
+        </div>`;
+      }
 
-        <!-- 5. نافذة الإدارة عن بُعد (لوحة العائلة) -->
-        <div id="remote-modal" class="hidden absolute inset-0 bg-slate-900/75 backdrop-blur-sm z-50 flex items-center justify-center p-5">
-            <div class="bg-white w-full rounded-3xl p-6 shadow-2xl space-y-4">
-                <h3 class="text-2xl font-black text-slate-900">➕ إضافة دواء أو رقم جديد</h3>
-                <div class="space-y-3">
-                    <div>
-                        <label class="block text-base font-bold text-slate-700 mb-1">النوع:</label>
-                        <select id="remote-type" class="w-full border-2 border-slate-300 rounded-xl p-3 text-lg font-bold">
-                            <option value="med">💊 دواء جديد</option>
-                            <option value="contact">📞 جهة اتصال جديدة</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-base font-bold text-slate-700 mb-1">الاسم:</label>
-                        <input id="remote-name" type="text" placeholder="مثال: فيتامين D أو الجارة صوفيا" class="w-full border-2 border-slate-300 rounded-xl p-3 text-lg font-bold">
-                    </div>
-                    <div>
-                        <label class="block text-base font-bold text-slate-700 mb-1">الوقت أو الوصف:</label>
-                        <input id="remote-detail" type="text" placeholder="مثال: 9:00 صباحاً" class="w-full border-2 border-slate-300 rounded-xl p-3 text-lg font-bold">
-                    </div>
+      if (state.page === 'home') {
+        body += `
+          <section class="panel welcome">
+            <div>
+              <h2>أهلاً يا ${fam.seniorName}! 😊</h2>
+              <p>عامل إيه النهارده؟</p>
+              <div class="flex-row">
+                ${[['كويس','😊'],['عادي','😐'],['محتاج مساعدة','😟']].map(([v,em]) => `<button class="mood ${fam.mood===v?'selected':''}" onclick="setMood('${v}')">${em} ${v}</button>`).join('')}
+              </div>
+            </div>
+            <div style="font-size:64px">💚</div>
+          </section>
+          <section class="quick-grid">
+            <button class="quick-card blue" onclick="go('medication')"><span>💊</span>أدويتي</button>
+            <button class="quick-card green" onclick="go('family')"><span>📞</span>عائلتي</button>
+            <button class="quick-card orange" onclick="speak('أهلاً بك يا ${fam.seniorName}، لديك ${state.meds.length - takenCount} أدوية متبقية اليوم')"><span>🔊</span>اسمع حالتي</button>
+            <button class="quick-card purple" onclick="go('dashboard')"><span>📊</span>لوحة الأسرة</button>
+          </section>`;
+      } else if (state.page === 'medication') {
+        body += `
+          <div class="flex-row" style="justify-content:space-between;margin-bottom:14px">
+            <h2 style="margin:0">جدول الأدوية (${pct}%)</h2>
+            <button class="button primary" onclick="openModal('med')">+ إضافة دواء</button>
+          </div>
+          <section class="panel">
+            ${state.meds.map(m => `
+              <div class="list-row">
+                <div style="font-size:26px">${m.taken ? '✅' : '💊'}</div>
+                <div class="grow"><b>${m.name}</b><small style="display:block;color:#71808b">🕒 ${m.time}</small></div>
+                ${!m.taken ? `<button class="button green" onclick="markTaken('${m.id}')">تم التناول</button>` : `<span style="color:#159c58;font-weight:800">مكتمل</span>`}
+                <button class="button pale" onclick="delMed('${m.id}')">حذف</button>
+              </div>`).join('') || '<p>لا توجد أدوية حالياً.</p>'}
+          </section>`;
+      } else if (state.page === 'family') {
+        body += `
+          <div class="flex-row" style="justify-content:space-between;margin-bottom:14px">
+            <h2 style="margin:0">جهات الاتصال المباشرة</h2>
+            <button class="button primary" onclick="openModal('contact')">+ إضافة شخص</button>
+          </div>
+          <div class="contact-grid">
+            ${state.contacts.map(c => `
+              <article class="contact-card">
+                <div style="font-size:40px">${c.emoji || '👤'}</div>
+                <h3 style="margin:8px 0 4px">${c.name}</h3>
+                <p style="margin:0 0 12px;color:#71808b">${c.relation}<br>${c.phone}</p>
+                <div class="flex-row" style="justify-content:center">
+                  <a class="button primary" href="tel:${c.phone}">📞 اتصال</a>
+                  <button class="button pale" onclick="delContact('${c.id}')">حذف</button>
                 </div>
-                <div class="flex gap-2.5 pt-2">
-                    <button onclick="saveRemoteItem()" class="flex-1 bg-teal-700 text-white font-black text-lg py-3 rounded-2xl">حفظ وإرسال لكارلوس</button>
-                    <button onclick="document.getElementById('remote-modal').classList.add('hidden')" class="bg-slate-200 text-slate-800 font-bold text-lg px-4 py-3 rounded-2xl">إلغاء</button>
-                </div>
+              </article>`).join('')}
+          </div>`;
+      } else if (state.page === 'dashboard') {
+        body += `
+          <div class="dashboard-grid">
+            <div class="panel"><span>حالة ${fam.seniorName}</span><h2 style="margin:6px 0">${fam.mood || 'لم يسجل بعد'}</h2></div>
+            <div class="panel"><span>الالتزام بالأدوية</span><h2 style="margin:6px 0">${pct}%</h2></div>
+            <div class="panel"><span>كود الأسرة (لمشاركة المسن)</span><h2 style="margin:6px 0;color:#11786e">${state.familyCode}</h2></div>
+          </div>
+          <section class="panel">
+            <h3 style="margin-top:0">إدارة الأسرة عن بُعد</h3>
+            <p>أي دواء أو جهة اتصال تضيفها هنا تظهر فوراً على جهاز المسن المربوط بكود: <b>${state.familyCode}</b></p>
+            <div class="flex-row">
+              <button class="button primary" onclick="openModal('med')">+ إضافة دواء</button>
+              <button class="button outline" onclick="openModal('contact')">+ إضافة جهة اتصال</button>
+              <button class="button danger" onclick="logout()">تسجيل خروج</button>
             </div>
-        </div>
+          </section>`;
+      } else if (state.page === 'emergency') {
+        body += `
+          <section class="panel" style="text-align:center;border-color:#f1c7c7">
+            <div style="font-size:50px">🚨</div>
+            <h2 style="color:#bb2424">الطوارئ الجغرافية (SOS)</h2>
+            <p>عند الضغط، سيتم إرسال موقعك الجغرافي الحقيقي فوراً إلى لوحة تحكم الأسرة (${state.familyCode})</p>
+            <button class="sos-button" onclick="triggerSOS()">إرسال نداء استغاثة الآن</button>
+            ${state.gpsStatus ? `<p><b>📍 GPS:</b> ${state.gpsStatus}</p>` : ''}
+            ${mapUrl ? `<a class="button primary" target="_blank" href="${mapUrl}">🗺️ فتح موقعي على Google Maps</a>` : ''}
+          </section>`;
+      }
 
-        <!-- رسالة تنبيه لطيفة (Toast) بدلاً من alert() -->
-        <div id="toast" class="hidden absolute bottom-24 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl text-base font-bold z-50 whitespace-nowrap">
-            تم التحديث!
-        </div>
-
-    </main>
-
-    <!-- الشيفرة البرمجية للتفاعل الكامل -->
-    <script>
-        let sosTimer = null;
-        let sosSeconds = 5;
-        let medTaken = false;
-        let currentMood = 'بخير 😊';
-
-        // دالة إظهار رسالة لطيفة
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            toast.textContent = msg;
-            toast.classList.remove('hidden');
-            setTimeout(() => toast.classList.add('hidden'), 2800);
-        }
-
-        // النطق الصوتي باللغة العربية باستخدام Web Speech API
-        function speakText(text) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'ar-SA';
-                utterance.rate = 0.92;
-                window.speechSynthesis.speak(utterance);
-            } else {
-                showToast('🔊 ' + text);
-            }
-        }
-
-        // التنقل بين الشاشات الست
-        function navigateTo(screenId) {
-            // إيقاف عداد الطوارئ إذا غادرنا شاشة SOS
-            if (sosTimer) {
-                clearInterval(sosTimer);
-                sosTimer = null;
-            }
-
-            // إخفاء جميع الشاشات وإظهار المطلوبة
-            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            const target = document.getElementById('screen-' + screenId);
-            if (target) target.classList.add('active');
-
-            // تحديث الهيدر وزر الرجوع وشريط الطوارئ
-            const backBtn = document.getElementById('back-btn');
-            const brandLogo = document.getElementById('brand-logo');
-            const sosFooter = document.getElementById('sos-footer');
-            const switchFamilyBtn = document.getElementById('switch-to-family-btn');
-
-            if (screenId === 'home') {
-                backBtn.classList.add('hidden');
-                backBtn.classList.remove('flex');
-                brandLogo.classList.remove('hidden');
-                switchFamilyBtn.classList.remove('hidden');
-                sosFooter.classList.remove('hidden');
-            } else if (screenId === 'dashboard') {
-                backBtn.classList.remove('hidden');
-                backBtn.classList.add('flex');
-                brandLogo.classList.add('hidden');
-                switchFamilyBtn.classList.add('hidden');
-                sosFooter.classList.add('hidden');
-            } else if (screenId === 'sos') {
-                backBtn.classList.remove('hidden');
-                backBtn.classList.add('flex');
-                brandLogo.classList.add('hidden');
-                switchFamilyBtn.classList.add('hidden');
-                sosFooter.classList.add('hidden');
-                startSOSCountdown();
-            } else {
-                backBtn.classList.remove('hidden');
-                backBtn.classList.add('flex');
-                brandLogo.classList.add('hidden');
-                switchFamilyBtn.classList.remove('hidden');
-                sosFooter.classList.remove('hidden');
-            }
-
-            // تحديث أزرار المعاينة السريعة في الأعلى
-            document.querySelectorAll('.dev-nav-btn').forEach(btn => {
-                if (btn.dataset.target === screenId) {
-                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-teal-600');
-                } else {
-                    btn.classList.remove('ring-2', 'ring-offset-2', 'ring-teal-600');
-                }
-            });
-
-            // تمرير المحتوى للأعلى
-            document.getElementById('screen-scroll-area').scrollTop = 0;
-        }
-
-        // تسجيل الحالة المزاجية ومزامنتها مع لوحة العائلة
-        function setMood(moodText, el) {
-            currentMood = moodText;
-            document.getElementById('dash-mood-badge').textContent = moodText;
-            document.querySelectorAll('.mood-btn').forEach(btn => {
-                btn.classList.remove('bg-white', 'text-teal-900');
-                btn.classList.add('bg-teal-600/70', 'text-white');
-            });
-            el.classList.remove('bg-teal-600/70', 'text-white');
-            el.classList.add('bg-white', 'text-teal-900');
-            showToast('تم تحديث حالتك اليومية: ' + moodText);
-        }
-
-        // تأكيد تناول الدواء ومزامنته مع لوحة العائلة
-        function confirmMedication() {
-            medTaken = true;
-            document.getElementById('med-status-banner').classList.remove('hidden');
-            const btn = document.getElementById('confirm-med-btn');
-            btn.classList.replace('bg-emerald-600', 'bg-slate-400');
-            btn.classList.replace('border-emerald-800', 'border-slate-500');
-            btn.innerHTML = '<span>✅</span><span>تم التأكيد بنجاح</span>';
-            btn.disabled = true;
-
-            document.getElementById('home-med-badge').textContent = 'تم ✅';
-            document.getElementById('home-med-badge').classList.replace('bg-amber-400', 'bg-emerald-300');
-            document.getElementById('dash-med-status').textContent = 'تم تناول 100% ✅';
-            document.getElementById('dash-med-status').classList.replace('text-amber-600', 'text-emerald-700');
-
-            speakText('أحسنت يا كارلوس! تم تسجيل تناول دواء الضغط وإشعار عائلتك');
-            showToast('✅ تم التأكيد وإشعار العائلة!');
-        }
-
-        function snoozeMedication() {
-            speakText('حسناً، سأذكرك بعد 15 دقيقة');
-            showToast('🔊 تم ضبط التذكير الصوتي بعد 15 دقيقة');
-        }
-
-        // نظام الطوارئ والعد التنازلي
-        function startSOSCountdown() {
-            sosSeconds = 5;
-            document.getElementById('sos-countdown').textContent = sosSeconds;
-            speakText('تم تفعيل الطوارئ. جاري إرسال موقعك في برشلونة إلى عائلتك');
-            sosTimer = setInterval(() => {
-                sosSeconds--;
-                if (sosSeconds > 0) {
-                    document.getElementById('sos-countdown').textContent = sosSeconds;
-                } else {
-                    clearInterval(sosTimer);
-                    sosTimer = null;
-                    document.getElementById('cancel-sos-btn').textContent = '✅ تم إرسال الاستغاثة بنجاح';
-                }
-            }, 1000);
-        }
-
-        function cancelSOS() {
-            if (sosTimer) clearInterval(sosTimer);
-            sosTimer = null;
-            showToast('تم إلغاء تنبيه الطوارئ بأمان');
-            navigateTo('home');
-        }
-
-        // المساعد الصوتي
-        function openVoiceAssistant() {
-            document.getElementById('voice-modal').classList.remove('hidden');
-            document.getElementById('voice-status-text').textContent = 'أنا أستمع إليك الآن... كيف أساعدك؟';
-            speakText('أنا أستمع إليك الآن، كيف أساعدك؟');
-        }
-
-        function closeVoiceAssistant() {
-            document.getElementById('voice-modal').classList.add('hidden');
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-        }
-
-        function voiceCommand(type) {
-            closeVoiceAssistant();
-            if (type === 'med') navigateTo('medication');
-            if (type === 'call') startCall('الابن: ماركوس', 'فيديو', '👨‍💼', '#2563EB');
-            if (type === 'sos') navigateTo('sos');
-        }
-
-        // محاكاة الاتصال
-        function startCall(name, type, emoji, color) {
-            document.getElementById('call-person-name').textContent = name;
-            document.getElementById('call-type-badge').textContent = type;
-            const avatar = document.getElementById('call-avatar');
-            avatar.textContent = emoji;
-            avatar.style.backgroundColor = color;
-            document.getElementById('call-modal').classList.remove('hidden');
-            speakText('جاري الاتصال بـ ' + name);
-        }
-
-        function endCall() {
-            document.getElementById('call-modal').classList.add('hidden');
-            showToast('تم إنهاء المكالمة');
-        }
-
-        // نافذة المعلومات العامة
-        function openInfoModal(title, desc, icon) {
-            document.getElementById('info-modal-title').textContent = title;
-            document.getElementById('info-modal-desc').textContent = desc;
-            document.getElementById('info-modal-icon').textContent = icon;
-            document.getElementById('info-modal').classList.remove('hidden');
-        }
-
-        // لعبة تنشيط الذاكرة المبسطة (مناسبة لكبار السن)
-        let flippedCards = [];
-        let matchedCount = 0;
-
-        function openMemoryGame() {
-            const icons = ['🍎', '🌻', '🍎', '🌻'].sort(() => Math.random() - 0.5);
-            const grid = document.getElementById('memory-grid');
-            grid.innerHTML = '';
-            document.getElementById('memory-msg').textContent = '';
-            flippedCards = [];
-            matchedCount = 0;
-
-            icons.forEach((icon) => {
-                const btn = document.createElement('button');
-                btn.className = 'h-24 rounded-2xl bg-purple-600 text-white text-4xl font-black shadow-md transition active:scale-95';
-                btn.textContent = '؟';
-                btn.dataset.icon = icon;
-                btn.onclick = () => flipCard(btn);
-                grid.appendChild(btn);
-            });
-            document.getElementById('memory-modal').classList.remove('hidden');
-        }
-
-        function flipCard(btn) {
-            if (flippedCards.length === 2 || btn.dataset.matched === 'true' || flippedCards.includes(btn)) return;
-            btn.textContent = btn.dataset.icon;
-            btn.classList.replace('bg-purple-600', 'bg-purple-100');
-            flippedCards.push(btn);
-
-            if (flippedCards.length === 2) {
-                if (flippedCards[0].dataset.icon === flippedCards[1].dataset.icon) {
-                    flippedCards.forEach(c => c.dataset.matched = 'true');
-                    matchedCount++;
-                    flippedCards = [];
-                    if (matchedCount === 2) {
-                        document.getElementById('memory-msg').textContent = '🎉 أحسنت! ذاكرتك ممتازة اليوم';
-                    }
-                } else {
-                    setTimeout(() => {
-                        flippedCards.forEach(c => {
-                            c.textContent = '؟';
-                            c.classList.replace('bg-purple-100', 'bg-purple-600');
-                        });
-                        flippedCards = [];
-                    }, 700);
-                }
-            }
-        }
-
-        // الإدارة عن بُعد من لوحة تحكم العائلة
-        function openRemoteConfigModal() {
-            document.getElementById('remote-modal').classList.remove('hidden');
-        }
-
-        function saveRemoteItem() {
-            const type = document.getElementById('remote-type').value;
-            const name = document.getElementById('remote-name').value.trim();
-            const detail = document.getElementById('remote-detail').value.trim() || 'جديد';
-            if (!name) {
-                showToast('الرجاء كتابة الاسم أولاً');
-                return;
-            }
-
-            const list = document.getElementById('dash-items-list');
-            const li = document.createElement('li');
-            li.className = 'flex items-center justify-between bg-teal-50 px-3 py-2 rounded-xl border border-teal-200';
-            li.innerHTML = `<span>${type === 'med' ? '💊' : '📞'} ${name}</span><span class="text-xs text-teal-800">${detail}</span>`;
-            list.appendChild(li);
-
-            if (type === 'contact') {
-                const container = document.getElementById('extra-contacts-container');
-                const btn = document.createElement('button');
-                btn.className = 'w-full bg-white hover:bg-teal-50 border-2 border-teal-300 rounded-3xl p-4 shadow-md flex items-center gap-4 text-right';
-                btn.onclick = () => startCall(name, 'مكالمة صوتية', '👤', '#0F766E');
-                btn.innerHTML = `<div class="w-20 h-20 rounded-2xl bg-teal-100 flex items-center justify-center text-4xl shrink-0">👤</div><div class="flex-1"><h3 class="text-xl font-black text-slate-900">${name}</h3><p class="text-base font-bold text-teal-700">${detail}</p></div><div class="bg-teal-600 text-white w-12 h-12 rounded-2xl flex items-center justify-center text-xl">📞</div>`;
-                container.appendChild(btn);
-            }
-
-            document.getElementById('remote-name').value = '';
-            document.getElementById('remote-detail').value = '';
-            document.getElementById('remote-modal').classList.add('hidden');
-            showToast('✅ تم الإرسال ومزامنته مع تطبيق كارلوس!');
-        }
-    </script>
+      root.innerHTML = `
+        <div class="app-shell">
+          <header class="topbar">
+            <button class="brand" onclick="go('home')"><span class="brand-mark">♡</span><span><b>Contigo</b><small>${state.familyCode}</small></span></button>
+            <div class="top-actions">
+              <span class="pill">🔑 ${state.familyCode}</span>
+              <button class="language" onclick="logout()">خروج</button>
+            </div>
+          </header>
+          <div class="layout">
+            <aside class="sidebar">
+              <div class="profile"><div class="avatar">${state.role==='admin'?'👨':'👴'}</div><div><b>${state.role==='admin'?'مسؤول الأسرة':fam.seniorName}</b><small>${state.familyCode}</small></div></div>
+              <nav>${navItems.map(([id,icon,label]) => `<button class="nav-item ${state.page===id?'active':''}" onclick="go('${id}')"><span>${icon}</span><span>${label}</span></button>`).join('')}</nav>
+              <div class="code-badge">${state.familyCode}</div>
+            </aside>
+            <main>${body}</main>
+          </div>
+          <footer class="mobile-nav">${navItems.map(([id,icon,label]) => `<button class="${state.page===id?'active':''}" onclick="go('${id}')">${icon}<small>${label}</small></button>`).join('')}</footer>
+          <button class="floating-sos" onclick="go('emergency')">🚨 طوارئ SOS</button>
+        </div>`;
+    }
+  </script>
 </body>
 </html>
