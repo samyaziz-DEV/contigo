@@ -57,7 +57,41 @@
       70% { box-shadow: 0 0 0 18px rgba(225, 29, 72, 0); }
       100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
     }
+    @keyframes wmFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes wmShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
     .anim-up { animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    /* ===== العلامة المائية الزجاجية المتحركة ===== */
+    .glass-watermark {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 18px; border-radius: 999px;
+      font-size: 12px; font-weight: 800; letter-spacing: 0.6px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: linear-gradient(110deg, rgba(255,255,255,0.45) 35%, rgba(20,184,166,0.22) 50%, rgba(255,255,255,0.45) 65%);
+      background-size: 200% 100%;
+      border: 1px solid rgba(15, 118, 110, 0.2);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      color: #0f766e;
+      user-select: none;
+      animation: wmFloat 3.5s ease-in-out infinite, wmShimmer 4.5s linear infinite;
+    }
+    .glass-watermark.light {
+      background: linear-gradient(110deg, rgba(255,255,255,0.14) 35%, rgba(255,255,255,0.34) 50%, rgba(255,255,255,0.14) 65%);
+      background-size: 200% 100%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+    .bottom-watermark-bar {
+      width: 100%; display: flex; justify-content: center;
+      padding: 18px 12px 26px; margin-top: auto;
+    }
 
     /* ===== الشاشة الترحيبية (Splash Screen) ===== */
     #splashScreen {
@@ -75,34 +109,16 @@
     }
     .splash-title { font-size: 32px; font-weight: 800; margin-top: 18px; letter-spacing: 0.5px; animation: fadeUp 0.7s 0.25s both; }
     .splash-sub { font-size: 14px; opacity: 0.9; margin-top: 6px; animation: fadeUp 0.7s 0.4s both; }
+    #splashScreen .glass-watermark { position: absolute; bottom: 28px; }
 
-    /* ===== العلامة المائية الزجاجية (Glassy Watermark) ===== */
-    .glass-watermark {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 7px 16px; border-radius: 999px;
-      font-size: 12px; font-weight: 700; letter-spacing: 0.4px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      background: rgba(255, 255, 255, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
-      color: #334155;
-      user-select: none;
-    }
-    .glass-watermark.light {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      color: #fff;
-    }
-    .watermark-center { display: flex; justify-content: center; margin-top: 14px; }
-    #splashScreen .glass-watermark { position: absolute; bottom: 28px; animation: fadeUp 0.7s 0.55s both; }
-
-    /* ===== شاشة الحظر عند رفض الصلاحيات ===== */
+    /* ===== شاشة الحظر عند رفض الموقع/الإشعارات ===== */
     .block-screen {
       position: fixed; inset: 0; z-index: 9500;
-      background: #f8fafc;
-      display: flex; align-items: center; justify-content: center; padding: 24px;
+      background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 20px;
     }
+    .block-top-lang { width: 100%; max-width: 1200px; display: flex; justify-content: flex-end; }
     .block-card {
       background: #fff; border: 1px solid var(--border); border-radius: 22px;
       padding: 28px; max-width: 420px; width: 100%; text-align: center;
@@ -157,7 +173,7 @@
     .notif-item small { display: block; color: var(--muted); margin-top: 4px; font-size: 11px; }
 
     /* ===== شاشات الدخول ===== */
-    .auth-wrap { max-width: 460px; margin: 32px auto; padding: 0 16px 40px; }
+    .auth-wrap { max-width: 460px; margin: 32px auto; padding: 0 16px 12px; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); margin-bottom: 18px;
@@ -246,10 +262,6 @@
     .grow { flex: 1; min-width: 0; }
     .list-item { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #f1f5f9; flex-wrap: wrap; }
     .list-item:last-child { border-bottom: 0; }
-    .role-tag { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
-    .role-senior { background: #dbeafe; color: #1d4ed8; }
-    .role-child { background: #fef3c7; color: #b45309; }
-    .type-tag { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; background: var(--primary-soft); color: var(--primary); }
     .health-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .health-pill { background: #f1f5f9; padding: 3px 9px; border-radius: 8px; font-size: 12px; color: #334155; font-weight: 600; }
 
@@ -301,15 +313,16 @@
     <div class="glass-watermark light">✨ Powered by Samy Aziz</div>
   </div>
 
-  <!-- شاشة حظر تظهر فقط إذا رفض المستخدم صلاحيات المتصفح -->
+  <!-- شاشة حظر تظهر فقط إذا رفض المستخدم الموقع أو الإشعارات -->
   <div id="blockScreen" class="block-screen hidden">
+    <div class="block-top-lang" id="blockLangWrap"></div>
     <div class="block-card anim-up">
       <div style="font-size:48px;margin-bottom:10px">🔒</div>
       <h2 id="blockTitle" style="color:var(--danger);margin-bottom:8px"></h2>
       <p id="blockDesc" style="color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:18px"></p>
-      <button class="btn btn-primary btn-full" onclick="location.reload()" id="blockRetryBtn"></button>
-      <div class="watermark-center"><div class="glass-watermark">✨ Powered by Samy Aziz</div></div>
+      <button class="btn btn-primary btn-full" onclick="window.retryPermissions()" id="blockRetryBtn"></button>
     </div>
+    <div class="bottom-watermark-bar"><div class="glass-watermark">✨ Powered by Samy Aziz</div></div>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -382,8 +395,9 @@
         verifyBtn: 'Ya verifiqué, entrar ahora', resendBtn: 'Reenviar enlace',
         sosTitle: 'Emergencia GPS (SOS)', sosBtn: 'Enviar alerta SOS ahora', sosClear: 'Cancelar alerta',
         blockTitle: 'Permisos obligatorios requeridos',
-        blockDesc: 'Contigo necesita acceso a la ubicación (GPS) y notificaciones para funcionar. Actívalos desde la configuración del navegador y recarga la página.',
-        blockRetry: 'Reintentar'
+        blockDesc: 'Contigo necesita acceso a la ubicación (GPS) y notificaciones para funcionar. Pulsa el botón o actívalos en el candado junto a la dirección.',
+        blockRetry: 'Activar / Reintentar',
+        camBtn: '📷 Probar Cámara y Micrófono'
       },
       ar: {
         dir: 'rtl', tagline: 'منصة رعاية الأسرة وكبار السن',
@@ -405,8 +419,9 @@
         verifyBtn: 'تم التأكيد، دخول الآن', resendBtn: 'إعادة إرسال الرابط',
         sosTitle: 'نداء الطوارئ (SOS)', sosBtn: 'إرسال نداء استغاثة الآن', sosClear: 'إلغاء التنبيه',
         blockTitle: 'الصلاحيات الأساسية مطلوبة',
-        blockDesc: 'لا يمكن تشغيل Contigo بدون السماح بالموقع الجغرافي (GPS) والإشعارات. يرجى تفعيلها من إعدادات المتصفح/الموبايل ثم إعادة المحاولة.',
-        blockRetry: 'إعادة المحاولة'
+        blockDesc: 'يحتاج Contigo إلى الموقع الجغرافي (GPS) والإشعارات ليعمل. اضغط الزر أو فعّلها من أيقونة القفل/الإعدادات بجانب الرابط.',
+        blockRetry: 'تفعيل / إعادة المحاولة',
+        camBtn: '📷 تجربة الكاميرا والميكروفون'
       },
       en: {
         dir: 'ltr', tagline: 'Family & senior care platform',
@@ -428,8 +443,9 @@
         verifyBtn: 'I verified, enter now', resendBtn: 'Resend link',
         sosTitle: 'GPS Emergency (SOS)', sosBtn: 'Send SOS alert now', sosClear: 'Clear alert',
         blockTitle: 'Required permissions missing',
-        blockDesc: 'Contigo requires Location (GPS) and Notifications to run. Enable them in your browser settings and reload.',
-        blockRetry: 'Retry'
+        blockDesc: 'Contigo requires Location (GPS) and Notifications to run. Tap the button or enable them in the browser address bar settings.',
+        blockRetry: 'Enable / Retry',
+        camBtn: '📷 Test Camera & Mic'
       },
       it: {
         dir: 'ltr', tagline: 'Piattaforma di assistenza familiare e anziani',
@@ -451,15 +467,16 @@
         verifyBtn: 'Verificato, entra ora', resendBtn: 'Reinvia link',
         sosTitle: 'Emergenza GPS (SOS)', sosBtn: 'Invia allerta SOS ora', sosClear: 'Annulla allerta',
         blockTitle: 'Permessi obbligatori richiesti',
-        blockDesc: 'Contigo richiede Posizione (GPS) e Notifiche per funzionare. Attivali nelle impostazioni del browser e ricarica.',
-        blockRetry: 'Riprova'
+        blockDesc: 'Contigo richiede Posizione (GPS) e Notifiche per funzionare. Premi il pulsante o attivali nelle impostazioni del browser.',
+        blockRetry: 'Attiva / Riprova',
+        camBtn: '📷 Testa Fotocamera e Mic'
       }
     };
 
     let state = {
-      lang: localStorage.getItem('contigo-lang') || 'es', // الإسباني هو الأساسي
-      authTab: 'login',   // login | register
-      memberSub: false,   // إظهار نموذج دخول أفراد الأسرة داخل تبويب تسجيل الدخول
+      lang: localStorage.getItem('contigo-lang') || 'es',
+      authTab: 'login',
+      memberSub: false,
       user: null,
       needsVerification: false,
       familyCode: localStorage.getItem('contigo-family-code') || '',
@@ -480,7 +497,24 @@
 
     const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) || I18N.es[k] || k;
 
-    // ===== طلب صلاحيات المتصفح الأصلية مباشرةً (بدون أي شاشة وسيطة) =====
+    function getLangSelectHTML() {
+      return `
+        <select class="lang-select" onchange="setLang(this.value)">
+          <option value="es" ${state.lang==='es'?'selected':''}>🇪🇸 Español</option>
+          <option value="ar" ${state.lang==='ar'?'selected':''}>🇪🇬 العربية</option>
+          <option value="en" ${state.lang==='en'?'selected':''}>🇬🇧 English</option>
+          <option value="it" ${state.lang==='it'?'selected':''}>🇮🇹 Italiano</option>
+        </select>`;
+    }
+
+    function updateBlockScreenTexts() {
+      document.getElementById('blockTitle').textContent = t('blockTitle');
+      document.getElementById('blockDesc').textContent = t('blockDesc');
+      document.getElementById('blockRetryBtn').textContent = t('blockRetry');
+      document.getElementById('blockLangWrap').innerHTML = getLangSelectHTML();
+    }
+
+    // ===== طلب الموقع والإشعارات فقط تلقائياً (الكاميرا والمايك من جوه التطبيق عند الاستخدام) =====
     async function enforceNativePermissions() {
       let locationDenied = false;
 
@@ -493,7 +527,7 @@
           navigator.geolocation.getCurrentPosition(
             () => resolve(),
             (err) => {
-              if (err && err.code === 1) locationDenied = true; // PERMISSION_DENIED
+              if (err && err.code === 1) locationDenied = true;
               resolve();
             },
             { timeout: 8000 }
@@ -501,29 +535,37 @@
         });
       }
 
+      if (locationDenied) {
+        updateBlockScreenTexts();
+        document.getElementById('blockScreen').classList.remove('hidden');
+      } else {
+        document.getElementById('blockScreen').classList.add('hidden');
+      }
+    }
+
+    window.retryPermissions = async () => {
+      await enforceNativePermissions();
+    };
+
+    // دالة طلب الكاميرا والمايك عند الاستخدام من داخل التطبيق فقط
+    window.requestMediaNow = async () => {
       if (navigator.mediaDevices?.getUserMedia) {
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
           stream.getTracks().forEach(tr => tr.stop());
-        } catch {}
+          toast('✅ OK');
+        } catch {
+          toast('❌ Camera/Mic');
+        }
       }
+    };
 
-      // إذا رفض المستخدم صلاحية الموقع الإجبارية، امنع التطبيق من العمل
-      if (locationDenied) {
-        document.getElementById('blockTitle').textContent = t('blockTitle');
-        document.getElementById('blockDesc').textContent = t('blockDesc');
-        document.getElementById('blockRetryBtn').textContent = t('blockRetry');
-        document.getElementById('blockScreen').classList.remove('hidden');
-      }
-    }
-
-    // إخفاء الشاشة الترحيبية ثم إطلاق صلاحيات المتصفح الأصلية
     window.addEventListener('load', () => {
       document.getElementById('splashTagline').textContent = t('tagline');
       setTimeout(() => {
         document.getElementById('splashScreen').classList.add('hide');
         enforceNativePermissions();
-      }, 1800);
+      }, 1700);
     });
 
     const TASK_ICONS = { med: '💊', appointment: '🩺', visit: '🏠', lab: '🧪', scan: '📋' };
@@ -631,6 +673,7 @@
       localStorage.setItem('contigo-lang', l);
       document.documentElement.lang = l;
       document.documentElement.dir = I18N[l].dir;
+      updateBlockScreenTexts();
       render();
     };
     window.setAuthTab = (tab) => { state.authTab = tab; state.memberSub = false; render(); };
@@ -851,16 +894,8 @@
       document.documentElement.dir = I18N[state.lang].dir;
       renderNotifs();
       const root = document.getElementById('root');
+      const langBar = getLangSelectHTML();
 
-      const langBar = `
-        <select class="lang-select" onchange="setLang(this.value)">
-          <option value="es" ${state.lang==='es'?'selected':''}>🇪🇸 Español</option>
-          <option value="ar" ${state.lang==='ar'?'selected':''}>🇪🇬 العربية</option>
-          <option value="en" ${state.lang==='en'?'selected':''}>🇬🇧 English</option>
-          <option value="it" ${state.lang==='it'?'selected':''}>🇮🇹 Italiano</option>
-        </select>`;
-
-      // 1. شاشة انتظار تأكيد الإيميل
       if (state.needsVerification) {
         root.innerHTML = `
           <header class="topbar">
@@ -876,12 +911,11 @@
               <button class="btn btn-soft btn-full" style="margin-top:10px" onclick="resendVerifyEmail()">${t('resendBtn')}</button>
               <button class="btn btn-outline btn-full" style="margin-top:10px" onclick="logout()">${t('logout')}</button>
             </div>
-            <div class="watermark-center"><div class="glass-watermark">✨ Powered by Samy Aziz</div></div>
-          </div>`;
+          </div>
+          <div class="bottom-watermark-bar"><div class="glass-watermark">✨ Powered by Samy Aziz</div></div>`;
         return;
       }
 
-      // 2. شاشة الدخول وإنشاء حساب جديد
       if (!state.familyCode) {
         root.innerHTML = `
           <header class="topbar">
@@ -922,12 +956,11 @@
                 </form>
               `}
             </div>
-            <div class="watermark-center"><div class="glass-watermark">✨ Powered by Samy Aziz</div></div>
-          </div>`;
+          </div>
+          <div class="bottom-watermark-bar"><div class="glass-watermark">✨ Powered by Samy Aziz</div></div>`;
         return;
       }
 
-      // 3. لوحة التحكم الرئيسية
       const fam = state.familyData || { mood: '', sosActive: false };
       const unreadCount = state.notifs.filter(n => !n.read).length;
       const doneCount = state.tasks.filter(tk => tk.taken).length;
@@ -1037,6 +1070,7 @@
             <div style="font-size:52px">🚨</div>
             <h2 style="color:var(--danger);margin:8px 0">${t('sosTitle')}</h2>
             <button class="sos-big" onclick="triggerSOS()">${t('sosBtn')}</button>
+            <button class="btn btn-soft" style="margin-top:10px" onclick="requestMediaNow()">${t('camBtn')}</button>
             ${state.gpsStatus ? `<p style="margin-top:10px"><b>📍 ${state.gpsStatus}</b></p>` : ''}
             ${mapUrl ? `<a class="btn btn-primary" style="margin-top:12px" target="_blank" href="${mapUrl}">Google Maps</a>` : ''}
           </div>`;
@@ -1059,10 +1093,10 @@
             </div>
             ${navItems.map(([id,icon,label]) => `<button class="nav-item ${state.page===id?'active':''}" onclick="go('${id}')"><span>${icon}</span><span>${label}</span></button>`).join('')}
             <div class="fam-code-pill">${state.familyCode}</div>
-            <div class="watermark-center"><div class="glass-watermark">✨ Powered by Samy Aziz</div></div>
           </aside>
           <main>${body}</main>
         </div>
+        <div class="bottom-watermark-bar"><div class="glass-watermark">✨ Powered by Samy Aziz</div></div>
         <footer class="mobile-nav">${navItems.map(([id,icon,label]) => `<button class="${state.page===id?'active':''}" onclick="go('${id}')">${icon}<small>${label}</small></button>`).join('')}</footer>
         <button class="floating-sos" onclick="go('emergency')">🚨 SOS</button>`;
     }
