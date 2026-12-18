@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#11786e" />
+  <title>Contigo — Prototipo UI/UX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      font-family: Inter, Cairo, system-ui, sans-serif;
+      color: #263445;
+      background: #f4f7f8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: #f4f7f8; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #f5a623; outline-offset: 3px; }
+    .app-shell { min-height: 100vh; padding-bottom: 86px; }
+    .topbar {
+      height: 76px; background: #fff; border-bottom: 1px solid #e6ebee;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 max(20px, calc((100% - 1280px)/2));
+      position: sticky; top: 0; z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; border: 0; background: none; color: #11786e; text-align: start; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 14px; background: #11786e; color: #fff; display: grid; place-items: center; font-size: 26px; }
+    .brand b { display: block; font-size: 20px; }
+    .brand small { display: block; color: #7b8792; font-size: 12px; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .demo-pill, .language, .date-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid #e2e9eb; background: #f8fbfb; border-radius: 999px;
+      padding: 9px 14px; color: #52616d; font-size: 13px; font-weight: 600;
+    }
+    .language { background: #fff; color: #11786e; font-weight: 700; }
+    .layout {
+      max-width: 1280px; margin: 26px auto;
+      display: grid; grid-template-columns: 255px minmax(0, 1fr);
+      gap: 26px; padding: 0 20px;
+    }
+    .sidebar {
+      background: #fff; border: 1px solid #e6ebee; border-radius: 20px;
+      padding: 18px; height: max-content; position: sticky; top: 96px;
+    }
+    .profile { display: flex; align-items: center; gap: 12px; padding: 4px 4px 18px; border-bottom: 1px solid #edf0f2; margin-bottom: 14px; }
+    .avatar { width: 48px; height: 48px; border-radius: 16px; background: #e6f5f1; display: grid; place-items: center; font-size: 26px; }
+    .profile b, .profile small { display: block; }
+    .profile small { color: #149477; font-size: 12px; margin-top: 3px; }
+    .sidebar nav { display: grid; gap: 6px; }
+    .nav-item {
+      border: 0; background: transparent; display: flex; align-items: center; gap: 12px;
+      padding: 12px; border-radius: 12px; color: #64727e; text-align: start; font-weight: 600; font-size: 15px;
+    }
+    .nav-item.active { background: #e9f5f2; color: #11786e; }
+    .nav-item .nav-icon { font-size: 18px; width: 22px; text-align: center; }
+    .side-note {
+      display: flex; gap: 10px; color: #6d7b86; font-size: 12px; line-height: 1.5;
+      margin-top: 22px; padding: 12px; background: #f7f9fa; border-radius: 12px;
+    }
+    .main-content { min-width: 0; }
+    .page-heading { display: flex; justify-content: space-between; align-items: end; margin: 4px 0 20px; }
+    .eyebrow { font-size: 12px; font-weight: 800; color: #168477; text-transform: uppercase; letter-spacing: .06em; }
+    .page-heading h1 { margin: 4px 0 0; font-size: 28px; color: #243545; }
+    .panel { background: #fff; border: 1px solid #e3e9ec; border-radius: 18px; padding: 24px; box-shadow: 0 4px 18px rgba(36, 53, 69, .04); margin-bottom: 18px; }
+    .welcome { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(110deg, #e8f7f3, #f4fbfa); border-color: #d6eee8; }
+    .welcome h2 { font-size: 26px; margin: 8px 0; }
+    .welcome p { color: #566572; margin: 0 0 16px; }
+    .welcome-art { font-size: 82px; padding: 0 28px; }
+    .mood-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .mood {
+      border: 1px solid #dce5e8; background: #fff; border-radius: 12px;
+      padding: 10px 15px; color: #3c4a56; font-weight: 700; display: flex; align-items: center; gap: 8px;
+    }
+    .mood.selected { border: 2px solid #168477; background: #f0faf7; }
+    .success-line { color: #168477; display: flex; align-items: center; gap: 6px; margin-top: 12px; font-weight: 700; font-size: 14px; }
+    .section-title { font-size: 18px; margin: 22px 0 12px; }
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+    .quick-card {
+      border: 0; border-radius: 16px; min-height: 132px; padding: 18px 12px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; color: #fff; font-size: 16px; font-weight: 700; box-shadow: 0 5px 14px rgba(36, 53, 69, .08);
+    }
+    .quick-card span { font-size: 30px; }
+    .quick-card.blue { background: #0789bd; }
+    .quick-card.green { background: #169b5b; }
+    .quick-card.orange { background: #ec711d; }
+    .quick-card.purple { background: #8244d9; }
+    .medicine-highlight { display: flex; align-items: center; gap: 16px; }
+    .round-icon { width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; font-size: 24px; flex-shrink: 0; }
+    .blue-icon { background: #e4f2fc; color: #087bb2; }
+    .green-icon { background: #e5f7ec; color: #16874d; }
+    .orange-icon { background: #fff0df; color: #d76b19; }
+    .purple-icon { background: #f1eaff; color: #7941c8; }
+    .grow { flex: 1; min-width: 0; }
+    .grow h3, .grow h2 { margin: 4px 0; }
+    .grow p { color: #647380; margin: 4px 0 0; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 0; border-radius: 12px; padding: 12px 18px; font-weight: 700; text-decoration: none; font-size: 15px;
+    }
+    .button.primary { background: #11786e; color: #fff; }
+    .button.confirm { background: #159c58; color: #fff; width: 100%; padding: 16px; font-size: 18px; margin-top: 16px; }
+    .button.confirm:disabled { opacity: .7; cursor: default; }
+    .button.outline { background: #fff; border: 1px solid #cbd9dc; color: #11786e; }
+    .button.pale { background: #edf5f4; color: #11786e; }
+    .medicine-top { display: flex; align-items: center; gap: 15px; }
+    .status-tag { background: #e7f7ed; color: #16834c; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+    .status-tag.pending { background: #fff3dd; color: #9a6309; }
+    .medicine-photo {
+      height: 140px; background: linear-gradient(135deg, #e8f6fc, #f7fbfd);
+      border: 2px dashed #9fc9dc; border-radius: 15px; margin-top: 18px;
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      color: #2f6982; font-size: 22px; font-weight: 800;
+    }
+    .info-strip { display: flex; gap: 12px; background: #fff8e8; border-radius: 12px; padding: 14px; margin-top: 16px; color: #8a5c14; font-size: 14px; line-height: 1.5; }
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin: 20px 0 12px; gap: 10px; }
+    .section-header h3 { margin: 0; }
+    .list-row { display: flex; align-items: center; gap: 13px; padding: 13px 0; border-bottom: 1px solid #edf0f2; }
+    .list-row:last-child { border-bottom: 0; }
+    .list-icon { width: 42px; height: 42px; background: #f0f6f7; border-radius: 13px; display: grid; place-items: center; font-size: 21px; flex-shrink: 0; }
+    .list-row small { display: block; color: #71808b; margin-top: 3px; }
+    .icon-btn { border: 0; background: #ffefef; color: #c43636; padding: 8px 12px; border-radius: 9px; font-weight: 700; }
+    .contact-grid, .service-grid, .dashboard-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .contact-card, .service-card { background: #fff; border: 1px solid #e3e9ec; border-radius: 17px; padding: 20px; text-align: center; }
+    .service-card { text-align: start; width: 100%; color: #273747; }
+    .contact-avatar { width: 76px; height: 76px; border-radius: 50%; background: #e9f6f2; display: grid; place-items: center; font-size: 38px; margin: 0 auto 12px; }
+    .contact-actions { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+    .remove-link { border: 0; background: none; color: #8b969f; font-size: 13px; margin-top: 12px; }
+    .center-panel { text-align: center; max-width: 720px; margin: 0 auto 18px; }
+    .memory-options { display: flex; justify-content: center; gap: 14px; margin: 22px 0; flex-wrap: wrap; }
+    .memory-options button { width: 78px; height: 78px; border: 2px solid #dce5e8; border-radius: 16px; background: #f7fafb; font-size: 38px; }
+    .voice-orb { width: 110px; height: 110px; border-radius: 50%; background: #e4f6f2; color: #11786e; display: grid; place-items: center; font-size: 46px; margin: 10px auto 20px; box-shadow: 0 0 0 14px #f2faf8; }
+    .voice-suggestions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .voice-suggestions button { border: 1px solid #dce5e8; background: #fff; border-radius: 12px; padding: 12px 16px; font-weight: 600; color: #3d4e5b; }
+    .stat-card { display: flex; flex-direction: column; gap: 8px; margin-bottom: 0; }
+    .stat-card span { font-size: 13px; color: #6c7b86; }
+    .stat-card b { font-size: 22px; }
+    .sos-symbol { width: 84px; height: 84px; border-radius: 24px; background: #ffebeb; color: #d92727; display: grid; place-items: center; font-size: 42px; margin: 0 auto 14px; }
+    .sos-button { width: min(100%, 400px); min-height: 84px; border: 0; border-radius: 18px; background: #d92727; color: #fff; font-size: 20px; font-weight: 900; margin: 16px auto; display: block; touch-action: none; }
+    .gps-line { background: #f3f7f8; padding: 12px; border-radius: 12px; color: #435360; font-size: 14px; font-weight: 600; margin-top: 12px; }
+    .warning-text { font-size: 13px; color: #a34c36; margin-top: 12px; }
+    .floating-sos {
+      position: fixed; right: 24px; bottom: 22px; z-index: 8; border: 0; border-radius: 999px;
+      background: #d92727; color: #fff; display: flex; align-items: center; gap: 9px;
+      padding: 14px 22px; font-weight: 900; font-size: 15px; box-shadow: 0 8px 24px rgba(169, 33, 33, .3);
+    }
+    .mobile-nav { display: none; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 35, 49, .55); display: none; place-items: center; padding: 18px; z-index: 30; }
+    .modal-backdrop.open { display: grid; }
+    .modal { width: min(100%, 440px); background: #fff; border-radius: 20px; padding: 24px; position: relative; box-shadow: 0 20px 60px rgba(20, 35, 49, .22); }
+    .modal h2 { margin: 0 0 18px; }
+    .modal label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; margin: 12px 0; }
+    .modal input { width: 100%; padding: 12px; border: 1px solid #d7e0e4; border-radius: 10px; background: #fbfcfc; font-size: 15px; }
+    .modal-close { position: absolute; top: 14px; inset-inline-end: 14px; border: 0; background: #f2f5f6; border-radius: 9px; padding: 7px 11px; font-weight: 800; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 210px 1fr; gap: 16px; }
+      .quick-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid, .service-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 650px) {
+      .app-shell { padding-bottom: 126px; }
+      .demo-pill { display: none; }
+      .layout { display: block; margin: 16px auto; padding: 0 14px; }
+      .sidebar { display: none; }
+      .welcome-art { font-size: 52px; padding: 0; }
+      .medicine-highlight { flex-wrap: wrap; }
+      .medicine-highlight .button { width: 100%; }
+      .contact-grid, .service-grid, .dashboard-grid { grid-template-columns: 1fr; }
+      .floating-sos { right: 50%; transform: translateX(50%); bottom: 72px; padding: 11px 20px; font-size: 13px; white-space: nowrap; }
+      .mobile-nav {
+        position: fixed; bottom: 0; left: 0; right: 0; z-index: 9;
+        background: #fff; border-top: 1px solid #e4eaed;
+        display: flex; justify-content: space-around; padding: 8px 4px;
+      }
+      .mobile-nav button { border: 0; background: none; color: #71808b; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 18px; flex: 1; }
+      .mobile-nav button small { font-size: 10px; }
+      .mobile-nav button.active { color: #11786e; font-weight: 800; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" onclick="go('home')">
+        <span class="brand-mark">♡</span>
+        <span><b id="brandName">Contigo</b><small id="brandTag">Siempre cerca de ti</small></span>
+      </button>
+      <div class="top-actions">
+        <span class="demo-pill" id="demoPill">🛡️ Demo</span>
+        <button class="language" id="langBtn" onclick="toggleLang()">🌐 العربية</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="profile">
+          <div class="avatar">👴</div>
+          <div><b>Carlos</b><small id="profileStatus">Activo</small></div>
+        </div>
+        <nav id="sideNav"></nav>
+        <div class="side-note"><span>🔒</span><span id="privacyNote"></span></div>
+      </aside>
+      <main class="main-content" id="main"></main>
+    </div>
+
+    <footer class="mobile-nav" id="mobileNav"></footer>
+    <button class="floating-sos" onclick="go('emergency')">🚨 <span id="sosFloatText">EMERGENCIA SOS</span></button>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()">
+    <form class="modal" onclick="event.stopPropagation()" onsubmit="handleModalSubmit(event)">
+      <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+      <h2 id="modalTitle"></h2>
+      <div id="modalFields"></div>
+      <div class="modal-actions">
+        <button type="button" class="button pale" id="modalCancel" onclick="closeModal()"></button>
+        <button type="submit" class="button primary" id="modalSave"></button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const translations = {
+      es: {
+        appName:'Contigo', tagline:'Siempre cerca de ti', home:'Inicio', medication:'Mi medicación',
+        family:'Mi familia', care:'Cuidados y comunidad', voice:'Asistente de voz', dashboard:'Panel familiar',
+        emergency:'EMERGENCIA SOS', greeting:'¡Hola, Carlos! 😊', how:'¿Cómo te sientes hoy?',
+        good:'Bien', regular:'Regular', bad:'Necesito ayuda', quick:'Accesos rápidos',
+        nextDose:'Próxima toma', medicineName:'Enalapril 10 mg', afterMeal:'Después de comer',
+        taken:'YA LA TOMÉ', takenMsg:'¡Muy bien! Hemos registrado tu toma.', pending:'Pendiente',
+        reminder:'Recordatorio de voz', reminderText:'Si no confirmas la toma en 30 minutos, esta demo mostrará un aviso para tu familiar.',
+        familyTitle:'Llamar a mi familia', tapCall:'Toca una tarjeta para llamar',
+        call:'Llamar', video:'Video', sosTitle:'¿Necesitas ayuda?',
+        sosText:'Mantén pulsado el botón durante 2 segundos para iniciar la alerta de demostración.',
+        hold:'MANTENER PARA SOS', cancel:'Cancelar alerta', sosSent:'Alerta de demostración activada',
+        gps:'Ubicación GPS', gpsPending:'Solicitando ubicación…', gpsReady:'Ubicación obtenida',
+        gpsDenied:'No se pudo obtener la ubicación. Revisa los permisos del navegador.',
+        sosNote:'Esta versión no envía alertas reales a emergencias ni a familiares.',
+        services:'Servicios de cuidado', careDesc:'Apoyo en casa, ejercicios y conexión con tu comunidad.',
+        caregiver:'Solicitar cuidador a domicilio', caregiverDesc:'Solicita información sobre apoyo en casa.',
+        memory:'Ejercicios de memoria', memoryDesc:'Pequeños ejercicios para activar la memoria.',
+        club:'Club de voz del barrio', available:'Disponible próximamente',
+        familyPanel:'Panel familiar', status:'Estado de hoy', active:'Activo',
+        medicationProgress:'Medicación', completed:'Completada', ai:'IA preventiva',
+        normal:'Rutina normal', addMed:'Añadir medicación', addContact:'Añadir contacto',
+        save:'Guardar', cancelBtn:'Cancelar', name:'Nombre', relation:'Relación',
+        phone:'Teléfono', doseTime:'Hora (HH:MM)', demo:'Versión demo',
+        privacy:'Los datos se guardan únicamente en este dispositivo.',
+        voicePrompt:'Hola. ¿En qué puedo ayudarte?', speak:'Escuchar',
+        moodSaved:'Estado de ánimo guardado', delete:'Eliminar', today:'Hoy',
+        notConfigured:'Configura este teléfono desde el panel familiar.',
+        memPrompt:'Elige el símbolo diferente:', memOk:'¡Muy bien! Respuesta correcta 👏',
+        memRetry:'Inténtalo otra vez', restart:'Reiniciar', otherLang:'العربية'
+      },
+      ar: {
+        appName:'كونتيجو', tagline:'دايمًا جنبك', home:'الرئيسية', medication:'أدويتي',
+        family:'عائلتي', care:'الرعاية والمجتمع', voice:'المساعد الصوتي', dashboard:'لوحة العائلة',
+        emergency:'طوارئ SOS', greeting:'أهلًا يا كارلوس! 😊', how:'عامل إيه النهارده؟',
+        good:'كويس', regular:'عادي', bad:'محتاج مساعدة', quick:'الخدمات الرئيسية',
+        nextDose:'ميعاد الدواء القادم', medicineName:'Enalapril 10 mg', afterMeal:'بعد الأكل',
+        taken:'أخدت الدواء', takenMsg:'تمام! سجلنا إنك أخدت الجرعة.', pending:'في الانتظار',
+        reminder:'التذكير الصوتي', reminderText:'لو مأكدتش تناول الدواء خلال 30 دقيقة، النسخة التجريبية هتعرض تنبيه لأحد أفراد العائلة.',
+        familyTitle:'الاتصال بالعائلة', tapCall:'اضغط على بطاقة الشخص للاتصال',
+        call:'اتصال', video:'فيديو', sosTitle:'محتاج مساعدة؟',
+        sosText:'اضغط باستمرار على الزر لمدة ثانيتين لتفعيل تنبيه تجريبي.',
+        hold:'اضغط مطولًا لطلب النجدة', cancel:'إلغاء التنبيه', sosSent:'تم تفعيل تنبيه تجريبي',
+        gps:'الموقع GPS', gpsPending:'جارٍ تحديد الموقع…', gpsReady:'تم تحديد الموقع',
+        gpsDenied:'تعذر تحديد الموقع. راجع أذونات المتصفح.',
+        sosNote:'النسخة دي لا ترسل بلاغات حقيقية للطوارئ أو للعائلة.',
+        services:'خدمات الرعاية', careDesc:'مساعدة في المنزل وتمارين وتواصل مع المجتمع.',
+        caregiver:'طلب مقدم رعاية للمنزل', caregiverDesc:'اطلب معلومات عن خدمات المساعدة المنزلية.',
+        memory:'تمارين الذاكرة', memoryDesc:'تمارين بسيطة لتنشيط الذاكرة.',
+        club:'نادي صوت الحي', available:'متاح قريبًا',
+        familyPanel:'لوحة تحكم العائلة', status:'حالة اليوم', active:'نشط',
+        medicationProgress:'الأدوية', completed:'مكتملة', ai:'المتابعة الذكية',
+        normal:'الروتين طبيعي', addMed:'إضافة دواء', addContact:'إضافة جهة اتصال',
+        save:'حفظ', cancelBtn:'إلغاء', name:'الاسم', relation:'صلة القرابة',
+        phone:'رقم الهاتف', doseTime:'الميعاد (HH:MM)', demo:'نسخة تجريبية',
+        privacy:'البيانات محفوظة على الجهاز ده فقط.',
+        voicePrompt:'أهلًا بيك. أقدر أساعدك في إيه؟', speak:'استمع',
+        moodSaved:'تم حفظ حالتك', delete:'حذف', today:'النهارده',
+        notConfigured:'أضف رقم الهاتف من لوحة العائلة.',
+        memPrompt:'اختار الشكل المختلف عن باقي الأشكال:', memOk:'ممتاز! إجابة صحيحة 👏',
+        memRetry:'حاول مرة تانية', restart:'إعادة التمرين', otherLang:'Español'
+      }
+    };
+
+    let state = {
+      lang: localStorage.getItem('contigo-lang') || 'ar',
+      page: 'home',
+      mood: localStorage.getItem('contigo-mood') || '',
+      taken: localStorage.getItem('contigo-taken') === 'yes',
+      contacts: JSON.parse(localStorage.getItem('contigo-contacts') || 'null') || [
+        { id: 1, name: 'Marta', relation: 'Hija / الابنة', phone: '', emoji: '👩' },
+        { id: 2, name: 'Javier', relation: 'Hijo / الابن', phone: '', emoji: '👨' },
+        { id: 3, name: 'Dr. Gómez', relation: 'Centro de salud / طبيب', phone: '', emoji: '🩺' }
+      ],
+      meds: JSON.parse(localStorage.getItem('contigo-meds') || 'null') || [
+        { id: 1, name: 'Enalapril 10 mg', time: '14:00' }
+      ],
+      sos: false,
+      gps: '',
+      memoryStep: 0,
+      modalType: ''
+    };
+
+    function t() { return translations[state.lang]; }
+    function saveState() {
+      localStorage.setItem('contigo-lang', state.lang);
+      localStorage.setItem('contigo-mood', state.mood);
+      localStorage.setItem('contigo-taken', state.taken ? 'yes' : 'no');
+      localStorage.setItem('contigo-contacts', JSON.stringify(state.contacts));
+      localStorage.setItem('contigo-meds', JSON.stringify(state.meds));
+    }
+    function toggleLang() {
+      state.lang = state.lang === 'es' ? 'ar' : 'es';
+      saveState(); render();
+    }
+    function go(p) {
+      state.page = p;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+    function setMood(m) { state.mood = m; saveState(); render(); }
+    function markTaken() { state.taken = true; saveState(); render(); }
+    function delMed(id) { state.meds = state.meds.filter(x => x.id !== id); saveState(); render(); }
+    function delContact(id) { state.contacts = state.contacts.filter(x => x.id !== id); saveState(); render(); }
+    function speakVoice() {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(t().voicePrompt);
+      u.lang = state.lang === 'ar' ? 'ar-EG' : 'es-ES';
+      window.speechSynthesis.speak(u);
+    }
+    function startSOS() {
+      state.sos = true;
+      state.gps = t().gpsPending;
+      render();
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          pos => { state.gps = `${t().gpsReady}: ${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`; render(); },
+          () => { state.gps = t().gpsDenied; render(); },
+          { enableHighAccuracy: true, timeout: 8000 }
+        );
+      } else {
+        state.gps = t().gpsDenied; render();
+      }
+    }
+    function stopSOS() { state.sos = false; render(); }
+
+    function openModal(type) {
+      state.modalType = type;
+      const tr = t();
+      document.getElementById('modalTitle').textContent = type === 'med' ? tr.addMed : tr.addContact;
+      document.getElementById('modalCancel').textContent = tr.cancelBtn;
+      document.getElementById('modalSave').textContent = tr.save;
+      document.getElementById('modalFields').innerHTML = type === 'med'
+        ? `<label>${tr.name}<input name="name" required placeholder="Enalapril 10 mg"></label>
+           <label>${tr.doseTime}<input name="time" type="time" required value="14:00"></label>`
+        : `<label>${tr.name}<input name="name" required></label>
+           <label>${tr.relation}<input name="relation"></label>
+           <label>${tr.phone}<input name="phone" type="tel" placeholder="+34..."></label>`;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+    function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+    function handleModalSubmit(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      if (state.modalType === 'med') {
+        state.meds.push({ id: Date.now(), name: f.get('name'), time: f.get('time') });
+        state.taken = false;
+      } else {
+        state.contacts.push({ id: Date.now(), name: f.get('name'), relation: f.get('relation'), phone: f.get('phone'), emoji: '👤' });
+      }
+      saveState(); closeModal(); render();
+    }
+
+    function render() {
+      const tr = t();
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('brandName').textContent = tr.appName;
+      document.getElementById('brandTag').textContent = tr.tagline;
+      document.getElementById('demoPill').textContent = `🛡️ ${tr.demo}`;
+      document.getElementById('langBtn').textContent = `🌐 ${tr.otherLang}`;
+      document.getElementById('profileStatus').textContent = tr.active;
+      document.getElementById('privacyNote').textContent = tr.privacy;
+      document.getElementById('sosFloatText').textContent = tr.emergency;
+
+      const navItems = [
+        ['home', '🏠', tr.home],
+        ['medication', '💊', tr.medication],
+        ['family', '👨‍👩‍👧', tr.family],
+        ['care', '🤝', tr.care],
+        ['voice', '🎙️', tr.voice],
+        ['dashboard', '📊', tr.dashboard]
+      ];
+      document.getElementById('sideNav').innerHTML = navItems.map(([id, icon, label]) =>
+        `<button class="nav-item ${state.page === id ? 'active' : ''}" onclick="go('${id}')"><span class="nav-icon">${icon}</span><span>${label}</span></button>`
+      ).join('');
+      document.getElementById('mobileNav').innerHTML = navItems.slice(0, 5).map(([id, icon, label]) =>
+        `<button class="${state.page === id ? 'active' : ''}" onclick="go('${id}')">${icon}<small>${label}</small></button>`
+      ).join('');
+
+      const title = (navItems.find(x => x[0] === state.page) || [0, 0, tr.emergency])[2];
+      let html = `<div class="page-heading"><div><span class="eyebrow">${tr.appName}</span><h1>${title}</h1></div><span class="date-chip">📅 ${tr.today}</span></div>`;
+
+      if (state.page === 'home') {
+        html += `
+          <section class="panel welcome">
+            <div>
+              <span class="eyebrow">${tr.today}</span>
+              <h2>${tr.greeting}</h2>
+              <p>${tr.how}</p>
+              <div class="mood-row">
+                ${[['good','😊'],['regular','😐'],['bad','😟']].map(([v,em]) => `<button class="mood ${state.mood===v?'selected':''}" onclick="setMood('${v}')">${em} ${tr[v]}</button>`).join('')}
+              </div>
+              ${state.mood ? `<div class="success-line">✓ ${tr.moodSaved}</div>` : ''}
+            </div>
+            <div class="welcome-art">💚</div>
+          </section>
+          <h3 class="section-title">${tr.quick}</h3>
+          <section class="quick-grid">
+            <button class="quick-card blue" onclick="go('medication')"><span>💊</span>${tr.medication}</button>
+            <button class="quick-card green" onclick="go('family')"><span>📞</span>${tr.family}</button>
+            <button class="quick-card orange" onclick="go('care')"><span>🤝</span>${tr.care}</button>
+            <button class="quick-card purple" onclick="go('voice')"><span>🎙️</span>${tr.voice}</button>
+          </section>
+          <section class="panel medicine-highlight">
+            <div class="round-icon blue-icon">💊</div>
+            <div class="grow">
+              <span class="eyebrow">${tr.nextDose}</span>
+              <h3>${state.meds[0]?.name || tr.medicineName}</h3>
+              <p>🕒 ${state.meds[0]?.time || '14:00'} · ${tr.afterMeal}</p>
+            </div>
+            <button class="button primary" onclick="go('medication')">${tr.medication}</button>
+          </section>`;
+      } else if (state.page === 'medication') {
+        html += `
+          <section class="panel">
+            <div class="medicine-top">
+              <div class="round-icon blue-icon">💊</div>
+              <div class="grow"><span class="eyebrow">${tr.nextDose}</span><h2>${state.meds[0]?.name || tr.medicineName}</h2><p>🕒 ${state.meds[0]?.time || '14:00'} · ${tr.afterMeal}</p></div>
+              <span class="status-tag ${state.taken ? '' : 'pending'}">${state.taken ? '✓ ' + tr.completed : tr.pending}</span>
+            </div>
+            <div class="medicine-photo">💊 <span>${state.meds[0]?.name || tr.medicineName}</span></div>
+            <button class="button confirm" onclick="markTaken()" ${state.taken ? 'disabled' : ''}>${state.taken ? '✓ ' + tr.completed : '✓ ' + tr.taken}</button>
+            ${state.taken ? `<p class="success-line">✓ ${tr.takenMsg}</p>` : ''}
+            <div class="info-strip">🔔 <div><b>${tr.reminder}</b><div>${tr.reminderText}</div></div></div>
+          </section>
+          <div class="section-header"><h3>${tr.medication}</h3><button class="button outline" onclick="openModal('med')">+ ${tr.addMed}</button></div>
+          <section class="panel">
+            ${state.meds.map(m => `<div class="list-row"><div class="list-icon">💊</div><div class="grow"><b>${m.name}</b><small>🕒 ${m.time}</small></div><button class="icon-btn" onclick="delMed(${m.id})">✕</button></div>`).join('')}
+          </section>`;
+      } else if (state.page === 'family') {
+        html += `
+          <section class="panel"><h2>${tr.familyTitle}</h2><p style="margin:0;color:#647380">${tr.tapCall}</p></section>
+          <div class="contact-grid">
+            ${state.contacts.map(c => `
+              <article class="contact-card">
+                <div class="contact-avatar">${c.emoji || '👤'}</div>
+                <h3>${c.name}</h3><p style="margin:0;color:#71808b">${c.relation}</p>
+                <div class="contact-actions">
+                  ${c.phone ? `<a class="button primary" href="tel:${c.phone}">📞 ${tr.call}</a>` : `<button class="button primary" onclick="alert('${tr.notConfigured}')">📞 ${tr.call}</button>`}
+                  <button class="button pale" onclick="alert('${tr.available}')">📹 ${tr.video}</button>
+                </div>
+                <button class="remove-link" onclick="delContact(${c.id})">${tr.delete}</button>
+              </article>`).join('')}
+          </div>
+          <button class="button outline" onclick="openModal('contact')">+ ${tr.addContact}</button>`;
+      } else if (state.page === 'care') {
+        html += `
+          <section class="panel"><h2>${tr.services}</h2><p style="margin:0;color:#647380">${tr.careDesc}</p></section>
+          <div class="service-grid">
+            <button class="service-card" onclick="alert('${tr.available}')"><div style="font-size:36px">🏠</div><h3>${tr.caregiver}</h3><p style="color:#71808b">${tr.caregiverDesc}</p></button>
+            <button class="service-card" onclick="go('memory')"><div style="font-size:36px">🧠</div><h3>${tr.memory}</h3><p style="color:#71808b">${tr.memoryDesc}</p></button>
+            <button class="service-card" onclick="alert('${tr.available}')"><div style="font-size:36px">💬</div><h3>${tr.club}</h3><p style="color:#71808b">${tr.available}</p></button>
+          </div>`;
+      } else if (state.page === 'memory') {
+        html += `
+          <section class="panel center-panel">
+            <div class="round-icon purple-icon" style="margin:0 auto 12px">🧠</div>
+            <h2>${tr.memory}</h2><p>${tr.memPrompt}</p>
+            <div class="memory-options">
+              ${['🍎','🍎','🍐','🍎'].map((v,i) => `<button onclick="state.memoryStep=${i===2?1:2};render()">${v}</button>`).join('')}
+            </div>
+            <p style="font-weight:700;color:${state.memoryStep===1?'#168477':'#b45309'}">${state.memoryStep===1?tr.memOk:(state.memoryStep===2?tr.memRetry:'')}</p>
+            <button class="button outline" onclick="state.memoryStep=0;render()">${tr.restart}</button>
+          </section>`;
+      } else if (state.page === 'voice') {
+        html += `
+          <section class="panel center-panel">
+            <div class="voice-orb">🎙️</div>
+            <h2>${tr.voicePrompt}</h2>
+            <button class="button primary" style="padding:16px 32px;font-size:18px" onclick="speakVoice()">🔊 ${tr.speak}</button>
+            <div class="voice-suggestions">
+              <button onclick="go('medication')">💊 ${tr.medication}</button>
+              <button onclick="go('family')">📞 ${tr.family}</button>
+              <button onclick="go('emergency')">🚨 ${tr.emergency}</button>
+            </div>
+          </section>`;
+      } else if (state.page === 'dashboard') {
+        html += `
+          <div class="dashboard-grid">
+            <div class="panel stat-card"><div class="round-icon green-icon">📈</div><span>${tr.status}</span><b>${tr.active}</b></div>
+            <div class="panel stat-card"><div class="round-icon blue-icon">💊</div><span>${tr.medicationProgress}</span><b>${state.taken ? '100%' : '0%'}</b></div>
+            <div class="panel stat-card"><div class="round-icon purple-icon">🤖</div><span>${tr.ai}</span><b>${tr.normal}</b></div>
+          </div>
+          <section class="panel">
+            <div class="section-header" style="margin-top:0"><h3>${tr.familyPanel}</h3><button class="button outline" onclick="openModal('med')">+ ${tr.addMed}</button></div>
+            <p style="color:#647380">${tr.reminderText}</p>
+            <div class="section-header"><h3>${tr.family}</h3><button class="button outline" onclick="openModal('contact')">+ ${tr.addContact}</button></div>
+            ${state.contacts.map(c => `<div class="list-row"><div class="list-icon">${c.emoji}</div><div class="grow"><b>${c.name}</b><small>${c.relation}</small></div></div>`).join('')}
+          </section>`;
+      } else if (state.page === 'emergency') {
+        html += `
+          <section class="panel center-panel" style="border-color:#f1c7c7">
+            <div class="sos-symbol">🚨</div>
+            <h2 style="color:#bb2424">${state.sos ? tr.sosSent : tr.sosTitle}</h2>
+            <p style="color:#647380">${tr.sosText}</p>
+            <button class="sos-button" onmousedown="startSOS()" ontouchstart="startSOS()">${state.sos ? tr.sosSent : tr.hold}</button>
+            ${state.sos ? `<button class="button outline" onclick="stopSOS()">${tr.cancel}</button>` : ''}
+            <div class="gps-line">📍 ${state.gps || tr.gps}</div>
+            <p class="warning-text">${tr.sosNote}</p>
+          </section>`;
+      }
+
+      document.getElementById('main').innerHTML = html;
+    }
+
+    render();
+  </script>
+</body>
+</html>
