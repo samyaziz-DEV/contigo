@@ -39,8 +39,13 @@
       padding: 14px 20px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
     header img {
       width: 44px;
@@ -52,6 +57,16 @@
     }
     header h1 { font-size: 20px; font-weight: 700; }
     header p { font-size: 12px; opacity: 0.9; }
+    .logout-mini {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
     main {
       flex: 1;
       padding: 20px;
@@ -101,7 +116,14 @@
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-secondary { background: #e2e8f0; color: var(--text); margin-top: 8px; }
     .btn-danger { background: var(--danger); margin-top: 10px; }
-    /* زر تسجيل الدخول بجوجل */
+    .btn-sos {
+      background: #dc2626;
+      color: #fff;
+      font-size: 18px;
+      padding: 18px;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.3);
+    }
     .divider {
       display: flex;
       align-items: center;
@@ -161,8 +183,30 @@
     }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .hidden { display: none !important; }
+    .med-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      background: var(--bg);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .med-item.done { opacity: 0.6; text-decoration: line-through; }
+    .med-actions { display: flex; gap: 6px; }
+    .med-actions button {
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn-check { background: var(--success); color: #fff; }
+    .btn-del { background: #fee2e2; color: var(--danger); }
     .status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-    .status-box { background: var(--bg); padding: 12px; border-radius: 10px; text-align: center; font-size: 13px; }
+    .status-box { background: var(--bg); padding: 10px; border-radius: 10px; text-align: center; font-size: 12px; }
     .status-box strong { display: block; margin-top: 4px; color: var(--primary); }
   </style>
 </head>
@@ -170,15 +214,18 @@
 
   <!-- الهيدر -->
   <header>
-    <img src="icon.png" alt="Contigo Logo" />
-    <div>
-      <h1>Contigo</h1>
-      <p>منصة رعاية كبار السن ومتابعة الأدوية والطوارئ</p>
+    <div class="header-brand">
+      <img src="icon.png" alt="Contigo Logo" />
+      <div>
+        <h1>Contigo</h1>
+        <p>منصة رعاية كبار السن ومتابعة الأدوية والطوارئ</p>
+      </div>
     </div>
+    <button id="headerLogoutBtn" class="logout-mini hidden" onclick="handleLogout()">خروج</button>
   </header>
 
   <main>
-    <!-- شاشة الدخول والتسجيل -->
+    <!-- 1. شاشة الدخول والتسجيل -->
     <div id="authSection">
       <div class="tabs">
         <button id="tabLogin" class="tab-btn active" onclick="switchTab('login')">تسجيل الدخول</button>
@@ -200,7 +247,7 @@
         <button id="loginBtn" class="btn" onclick="handleLogin()">دخول</button>
       </div>
 
-      <!-- نموذج تسجيل عائلة جديدة بالإيميل -->
+      <!-- نموذج تسجيل عائلة جديدة -->
       <div id="registerCard" class="card hidden">
         <h2>تكويد عائلة جديدة</h2>
         <div id="registerAlert" class="alert"></div>
@@ -224,7 +271,7 @@
         <button id="registerBtn" class="btn" onclick="handleRegister()">تسجيل وإرسال رابط التأكيد</button>
       </div>
 
-      <!-- قسم تسجيل الدخول بحساب Google (في الأسفل) -->
+      <!-- زر تسجيل الدخول بحساب Google -->
       <div class="card" style="padding: 16px 20px;">
         <div class="divider" style="margin-top: 0;">أو</div>
         <div id="googleAlert" class="alert"></div>
@@ -240,28 +287,46 @@
       </div>
     </div>
 
-    <!-- الشاشة الرئيسية بعد الدخول -->
-    <div id="dashboardSection" class="card hidden">
-      <h2 id="welcomeTitle">مرحباً بك في Contigo</h2>
-      <p id="userEmailInfo" style="font-size:13px;color:var(--muted);margin-bottom:12px;"></p>
-      <p style="font-size:14px;color:var(--muted);margin-bottom:12px;">حالة الصلاحيات على جهازك:</p>
-      <div class="status-grid">
-        <div class="status-box">الموقع (GPS)<strong id="statusLocation">--</strong></div>
-        <div class="status-box">الإشعارات<strong id="statusNotif">--</strong></div>
-        <div class="status-box">الكاميرا<strong id="statusCam">--</strong></div>
-        <div class="status-box">الميكروفون<strong id="statusMic">--</strong></div>
+    <!-- 2. شاشة التطبيق الرئيسية (بعد الدخول) -->
+    <div id="dashboardSection" class="hidden">
+      <!-- ترحيب وزر الطوارئ SOS -->
+      <div class="card">
+        <h2 id="welcomeTitle">مرحباً بك في Contigo</h2>
+        <p id="userEmailInfo" style="font-size:13px;color:var(--muted);margin-bottom:14px;"></p>
+        <div id="sosAlert" class="alert"></div>
+        <button class="btn btn-sos" onclick="triggerSOS()">🚨 طوارئ - إرسال موقعي الآن (SOS)</button>
       </div>
-      <button class="btn btn-secondary" style="margin-top:14px;" onclick="requestAllAppPermissions()">تفعيل/تحديث الصلاحيات</button>
-      <button class="btn btn-danger" onclick="handleLogout()">تسجيل الخروج</button>
+
+      <!-- مواعيد الأدوية -->
+      <div class="card">
+        <h2>💊 مواعيد الأدوية</h2>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <input type="text" id="medName" placeholder="اسم الدواء" style="flex:2;" />
+          <input type="time" id="medTime" style="flex:1;" />
+        </div>
+        <button class="btn" style="margin-bottom:14px;" onclick="addMedication()">+ إضافة دواء</button>
+        <div id="medList"></div>
+      </div>
+
+      <!-- حالة الصلاحيات -->
+      <div class="card">
+        <h2>⚙️ حالة الصلاحيات على جهازك</h2>
+        <div class="status-grid">
+          <div class="status-box">الموقع (GPS)<strong id="statusLocation">--</strong></div>
+          <div class="status-box">الإشعارات<strong id="statusNotif">--</strong></div>
+          <div class="status-box">الكاميرا<strong id="statusCam">--</strong></div>
+          <div class="status-box">الميكروفون<strong id="statusMic">--</strong></div>
+        </div>
+        <button class="btn btn-secondary" style="margin-top:12px;" onclick="requestAllAppPermissions()">تفعيل / تحديث الصلاحيات</button>
+      </div>
     </div>
   </main>
 
-  <!-- مكتبات Firebase (Compat SDK للعمل المباشر داخل GitHub Pages) -->
+  <!-- مكتبات Firebase -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 
   <script>
-    // بيانات مشروعك على Firebase
     const firebaseConfig = {
       apiKey: "AIzaSyC3KkPXbLgCId_y14BIveAx42S7531-Tzc",
       authDomain: "contigo-app1.firebaseapp.com",
@@ -272,19 +337,17 @@
       measurementId: "G-LK391GC1DH"
     };
 
-    // تهيئة Firebase
     firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth();
     auth.useDeviceLanguage();
 
-    // تسجيل الـ Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js').catch(err => console.log('SW error:', err));
       });
     }
 
-    // --- 1. إدارة الصلاحيات (عند الطلب من داخل التطبيق فقط) ---
+    // --- 1. إدارة الصلاحيات ---
     async function requestAllAppPermissions() {
       if ('Notification' in window) {
         try {
@@ -347,7 +410,7 @@
       el.className = 'alert ' + type;
     }
 
-    // --- 3. التحقق من بيانات تسجيل العائلة الجديدة ---
+    // --- 3. تسجيل عائلة جديدة ---
     function validateFamilyForm(name, email, phone, password) {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       const phoneRegex = /^(\+?\d{10,15}|01[0125]\d{8})$/;
@@ -371,7 +434,6 @@
       return true;
     }
 
-    // إنشاء حساب عائلة جديدة وإرسال رابط تأكيد على الإيميل
     async function handleRegister() {
       const name = document.getElementById('familyName').value.trim();
       const email = document.getElementById('regEmail').value.trim();
@@ -391,7 +453,7 @@
 
         const userData = { name, email, phone: rawPhone };
         localStorage.setItem('contigo_user', JSON.stringify(userData));
-        showAlert('registerAlert', 'تم إنشاء الحساب وإرسال رابط التأكيد إلى بريدك الإلكتروني بنجاح! يرجى مراجعة الـ Inbox أو الـ Spam.', 'success');
+        showDashboard(userData);
       } catch (error) {
         showAlert('registerAlert', 'حدث خطأ: ' + error.message, 'error');
       } finally {
@@ -400,7 +462,7 @@
       }
     }
 
-    // --- 4. تسجيل الدخول بالإيميل وكلمة المرور ---
+    // --- 4. تسجيل الدخول بالإيميل ---
     async function handleLogin() {
       const email = document.getElementById('loginEmail').value.trim();
       const password = document.getElementById('loginPassword').value;
@@ -428,7 +490,7 @@
       }
     }
 
-    // --- 5. تسجيل الدخول بحساب Google (جيميل) ---
+    // --- 5. تسجيل الدخول بجوجل ---
     async function handleGoogleLogin() {
       const btn = document.getElementById('googleLoginBtn');
       btn.disabled = true;
@@ -451,21 +513,96 @@
       }
     }
 
+    // --- 6. عرض لوحة التطبيق الرئيسية ---
     function showDashboard(user) {
       document.getElementById('authSection').classList.add('hidden');
       document.getElementById('dashboardSection').classList.remove('hidden');
+      document.getElementById('headerLogoutBtn').classList.remove('hidden');
       document.getElementById('welcomeTitle').textContent = `مرحباً، ${user.name}`;
       document.getElementById('userEmailInfo').textContent = user.email ? `البريد الإلكتروني: ${user.email}` : '';
       if ('Notification' in window) {
         updateStatus('statusNotif', Notification.permission === 'granted' ? 'مفعّل' : 'غير مفعّل');
       }
+      renderMedications();
     }
 
     function handleLogout() {
       auth.signOut().catch(() => {});
       localStorage.removeItem('contigo_user');
       document.getElementById('dashboardSection').classList.add('hidden');
+      document.getElementById('headerLogoutBtn').classList.add('hidden');
       document.getElementById('authSection').classList.remove('hidden');
+    }
+
+    // --- 7. زر الطوارئ SOS ---
+    function triggerSOS() {
+      if (!('geolocation' in navigator)) {
+        showAlert('sosAlert', 'متصفحك لا يدعم تحديد الموقع الجغرافي (GPS).', 'error');
+        return;
+      }
+      showAlert('sosAlert', 'جاري تحديد موقعك الجغرافي...', 'success');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+          const msg = encodeURIComponent(`🚨 نداء طوارئ من تطبيق Contigo! هذا هو موقعي الحالي:\n${mapsUrl}`);
+          window.open(`https://wa.me/?text=${msg}`, '_blank');
+          showAlert('sosAlert', 'تم تحديد موقعك وفتح رسالة الطوارئ لمشاركتها فوراً.', 'success');
+        },
+        () => {
+          showAlert('sosAlert', 'تعذر تحديد الموقع. يرجى تفعيل صلاحية GPS من الأسفل والمحاولة مجدداً.', 'error');
+        }
+      );
+    }
+
+    // --- 8. إدارة مواعيد الأدوية ---
+    function getMeds() {
+      return JSON.parse(localStorage.getItem('contigo_meds') || '[]');
+    }
+
+    function saveMeds(meds) {
+      localStorage.setItem('contigo_meds', JSON.stringify(meds));
+      renderMedications();
+    }
+
+    function addMedication() {
+      const name = document.getElementById('medName').value.trim();
+      const time = document.getElementById('medTime').value;
+      if (!name || !time) return;
+      const meds = getMeds();
+      meds.push({ id: Date.now(), name, time, done: false });
+      saveMeds(meds);
+      document.getElementById('medName').value = '';
+      document.getElementById('medTime').value = '';
+    }
+
+    function toggleMed(id) {
+      const meds = getMeds().map(m => m.id === id ? { ...m, done: !m.done } : m);
+      saveMeds(meds);
+    }
+
+    function deleteMed(id) {
+      const meds = getMeds().filter(m => m.id !== id);
+      saveMeds(meds);
+    }
+
+    function renderMedications() {
+      const list = document.getElementById('medList');
+      const meds = getMeds();
+      if (!meds.length) {
+        list.innerHTML = '<p style="font-size:13px;color:var(--muted);text-align:center;">لا توجد أدوية مضافة بعد.</p>';
+        return;
+      }
+      list.innerHTML = meds.map(m => `
+        <div class="med-item ${m.done ? 'done' : ''}">
+          <div><strong>${m.name}</strong> - <span dir="ltr">${m.time}</span></div>
+          <div class="med-actions">
+            <button class="btn-check" onclick="toggleMed(${m.id})">${m.done ? 'تراجع' : 'تم'}</button>
+            <button class="btn-del" onclick="deleteMed(${m.id})">حذف</button>
+          </div>
+        </div>
+      `).join('');
     }
   </script>
 </body>
