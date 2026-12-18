@@ -120,20 +120,6 @@
     .splash-sub { font-size: 14px; opacity: 0.9; margin-top: 6px; animation: fadeUp 0.7s 0.4s both; }
     #splashScreen .glass-watermark { position: absolute; bottom: 28px; }
 
-    /* ===== شاشة الحظر عند رفض الموقع/الإشعارات ===== */
-    .block-screen {
-      position: fixed; inset: 0; z-index: 9500;
-      background: var(--bg);
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      padding: 20px;
-    }
-    .block-top-lang { width: 100%; max-width: 1200px; display: flex; justify-content: flex-end; }
-    .block-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 22px;
-      padding: 28px; max-width: 420px; width: 100%; text-align: center;
-      box-shadow: var(--shadow);
-    }
-
     /* ===== الشريط العلوي ===== */
     .topbar {
       height: 74px; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
@@ -296,7 +282,6 @@
     .modal-bg.open { display: grid; }
     .modal { width: min(100%, 460px); max-height: 90vh; overflow-y: auto; background: #fff; border-radius: 22px; padding: 24px; box-shadow: 0 25px 50px rgba(0,0,0,0.25); }
     .mobile-nav { display: none; }
-    .hidden { display: none !important; }
 
     @media (max-width: 900px) { .layout { grid-template-columns: 220px 1fr; } .grid-4 { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 680px) {
@@ -320,18 +305,6 @@
     <div class="splash-title">Contigo</div>
     <div class="splash-sub" id="splashTagline">Plataforma de cuidado familiar y mayores</div>
     <div class="glass-watermark light">✨ Powered by Samy Aziz</div>
-  </div>
-
-  <!-- شاشة حظر تظهر فقط إذا رفض المستخدم الموقع أو الإشعارات -->
-  <div id="blockScreen" class="block-screen hidden">
-    <div class="block-top-lang" id="blockLangWrap"></div>
-    <div class="block-card anim-up">
-      <div style="font-size:48px;margin-bottom:10px">🔒</div>
-      <h2 id="blockTitle" style="color:var(--danger);margin-bottom:8px"></h2>
-      <p id="blockDesc" style="color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:18px"></p>
-      <button class="btn btn-primary btn-full" onclick="window.retryPermissions()" id="blockRetryBtn"></button>
-    </div>
-    <div class="bottom-watermark-bar"><div class="glass-watermark">✨ Powered by Samy Aziz</div></div>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -403,9 +376,6 @@
         verifyDesc: 'Hemos enviado un enlace de verificación a tu correo. Ábrelo y luego pulsa el botón para entrar.',
         verifyBtn: 'Ya verifiqué, entrar ahora', resendBtn: 'Reenviar enlace',
         sosTitle: 'Emergencia GPS (SOS)', sosBtn: 'Enviar alerta SOS ahora', sosClear: 'Cancelar alerta',
-        blockTitle: 'Permisos obligatorios requeridos',
-        blockDesc: 'Contigo necesita acceso a la ubicación (GPS) y notificaciones para funcionar. Pulsa el botón o actívalos en el candado junto a la dirección.',
-        blockRetry: 'Activar / Reintentar',
         camBtn: '📷 Probar Cámara y Micrófono'
       },
       ar: {
@@ -427,9 +397,6 @@
         verifyDesc: 'أرسلنا رابط تفعيل إلى بريدك. افتحه (أو مجلد Spam) ثم اضغط الزر بالأسفل للدخول فوراً.',
         verifyBtn: 'تم التأكيد، دخول الآن', resendBtn: 'إعادة إرسال الرابط',
         sosTitle: 'نداء الطوارئ (SOS)', sosBtn: 'إرسال نداء استغاثة الآن', sosClear: 'إلغاء التنبيه',
-        blockTitle: 'الصلاحيات الأساسية مطلوبة',
-        blockDesc: 'يحتاج Contigo إلى الموقع الجغرافي (GPS) والإشعارات ليعمل. اضغط الزر أو فعّلها من أيقونة القفل/الإعدادات بجانب الرابط.',
-        blockRetry: 'تفعيل / إعادة المحاولة',
         camBtn: '📷 تجربة الكاميرا والميكروفون'
       },
       en: {
@@ -451,9 +418,6 @@
         verifyDesc: 'We sent a verification link to your email. Click it, then press the button below to continue.',
         verifyBtn: 'I verified, enter now', resendBtn: 'Resend link',
         sosTitle: 'GPS Emergency (SOS)', sosBtn: 'Send SOS alert now', sosClear: 'Clear alert',
-        blockTitle: 'Required permissions missing',
-        blockDesc: 'Contigo requires Location (GPS) and Notifications to run. Tap the button or enable them in the browser address bar settings.',
-        blockRetry: 'Enable / Retry',
         camBtn: '📷 Test Camera & Mic'
       },
       it: {
@@ -475,9 +439,6 @@
         verifyDesc: 'Abbiamo inviato un link alla tua email. Aprilo e poi premi il pulsante qui sotto per entrare.',
         verifyBtn: 'Verificato, entra ora', resendBtn: 'Reinvia link',
         sosTitle: 'Emergenza GPS (SOS)', sosBtn: 'Invia allerta SOS ora', sosClear: 'Annulla allerta',
-        blockTitle: 'Permessi obbligatori richiesti',
-        blockDesc: 'Contigo richiede Posizione (GPS) e Notifiche per funzionare. Premi il pulsante o attivali nelle impostazioni del browser.',
-        blockRetry: 'Attiva / Riprova',
         camBtn: '📷 Testa Fotocamera e Mic'
       }
     };
@@ -516,58 +477,28 @@
         </select>`;
     }
 
-    function updateBlockScreenTexts() {
-      document.getElementById('blockTitle').textContent = t('blockTitle');
-      document.getElementById('blockDesc').textContent = t('blockDesc');
-      document.getElementById('blockRetryBtn').textContent = t('blockRetry');
-      document.getElementById('blockLangWrap').innerHTML = getLangSelectHTML();
-    }
+    // ===== طلب الصلاحيات (GPS + الإشعارات) عند أول ضغطة زر من المستخدم =====
+    let permsRequestedOnce = false;
 
-    // ===== فحص وطلب الصلاحيات (الموقع GPS والإشعارات) =====
-    async function enforceNativePermissions(fromButton = false) {
-      const retryBtn = document.getElementById('blockRetryBtn');
-      if (fromButton && retryBtn) {
-        retryBtn.disabled = true;
-        retryBtn.textContent = '⏳ ...';
-      }
-
-      let locationGranted = false;
-
-      if ('geolocation' in navigator) {
-        locationGranted = await new Promise((resolve) => {
-          navigator.geolocation.getCurrentPosition(
-            () => resolve(true),
-            () => resolve(false),
-            { enableHighAccuracy: false, timeout: 10000, maximumAge: 0 }
-          );
-        });
-      } else {
-        locationGranted = true;
-      }
+    async function requestCorePermissionsOnGesture() {
+      if (permsRequestedOnce) return;
+      permsRequestedOnce = true;
 
       if ('Notification' in window && Notification.permission === 'default') {
         try { await Notification.requestPermission(); } catch {}
       }
 
-      if (fromButton && retryBtn) {
-        retryBtn.disabled = false;
-        retryBtn.textContent = t('blockRetry');
-      }
-
-      if (locationGranted) {
-        document.getElementById('blockScreen').classList.add('hidden');
-      } else {
-        updateBlockScreenTexts();
-        document.getElementById('blockScreen').classList.remove('hidden');
-        if (fromButton) {
-          toast(state.lang === 'ar' ? 'تأكد من تشغيل GPS والسماح للمتصفح بالموقع' : 'Activa el GPS y permite la ubicación');
-        }
+      if ('geolocation' in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          () => {},
+          () => {},
+          { enableHighAccuracy: false, timeout: 8000 }
+        );
       }
     }
 
-    window.retryPermissions = async () => {
-      await enforceNativePermissions(true);
-    };
+    // ربط طلب الصلاحيات بأول لمسة/ضغطة زر للمستخدم في أي مكان بالتطبيق
+    document.addEventListener('pointerdown', requestCorePermissionsOnGesture, { once: true });
 
     // دالة طلب الكاميرا والمايك عند الاستخدام من داخل التطبيق فقط
     window.requestMediaNow = async () => {
@@ -582,12 +513,12 @@
       }
     };
 
+    // إخفاء الشاشة الترحيبية وفتح التطبيق مباشرةً بدون أي قفل
     window.addEventListener('load', () => {
       document.getElementById('splashTagline').textContent = t('tagline');
       setTimeout(() => {
         document.getElementById('splashScreen').classList.add('hide');
-        enforceNativePermissions(false);
-      }, 1700);
+      }, 1600);
     });
 
     const TASK_ICONS = { med: '💊', appointment: '🩺', visit: '🏠', lab: '🧪', scan: '📋' };
@@ -695,7 +626,6 @@
       localStorage.setItem('contigo-lang', l);
       document.documentElement.lang = l;
       document.documentElement.dir = I18N[l].dir;
-      updateBlockScreenTexts();
       render();
     };
     window.setAuthTab = (tab) => { state.authTab = tab; state.memberSub = false; render(); };
