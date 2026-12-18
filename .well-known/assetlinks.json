@@ -2,7 +2,7 @@
       "relation": ["delegate_permission/common.handle_all_urls"],
       "target": {
         "namespace": "android_app",
-        "package_name": "samyaziz_dev.contigo",
+        "package_name": "io.github.samyaziz_dev.twa",
         "sha256_cert_fingerprints": ["7E:A4:AE:A9:0C:A9:1D:01:A3:25:DA:1F:1E:01:56:43:3D:60:CB:66:68:7B:AB:14:29:5C:B0:53:87:5C:BD:FC"]
       }
     }]
