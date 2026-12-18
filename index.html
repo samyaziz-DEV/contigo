@@ -50,14 +50,8 @@
       background: #fff;
       padding: 2px;
     }
-    header h1 {
-      font-size: 20px;
-      font-weight: 700;
-    }
-    header p {
-      font-size: 12px;
-      opacity: 0.9;
-    }
+    header h1 { font-size: 20px; font-weight: 700; }
+    header p { font-size: 12px; opacity: 0.9; }
     main {
       flex: 1;
       padding: 20px;
@@ -72,14 +66,8 @@
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
       margin-bottom: 16px;
     }
-    .card h2 {
-      font-size: 18px;
-      color: var(--primary);
-      margin-bottom: 12px;
-    }
-    .form-group {
-      margin-bottom: 14px;
-    }
+    .card h2 { font-size: 18px; color: var(--primary); margin-bottom: 12px; }
+    .form-group { margin-bottom: 14px; }
     label {
       display: block;
       font-size: 14px;
@@ -96,9 +84,7 @@
       outline: none;
       transition: border-color 0.2s;
     }
-    input:focus {
-      border-color: var(--primary);
-    }
+    input:focus { border-color: var(--primary); }
     .btn {
       width: 100%;
       padding: 13px;
@@ -111,40 +97,21 @@
       color: #fff;
       transition: background 0.2s;
     }
-    .btn:hover {
-      background: var(--primary-dark);
-    }
-    .btn-secondary {
-      background: #e2e8f0;
-      color: var(--text);
-      margin-top: 8px;
-    }
-    .btn-danger {
-      background: var(--danger);
-      margin-top: 10px;
-    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); margin-top: 8px; }
+    .btn-danger { background: var(--danger); margin-top: 10px; }
     .alert {
       padding: 10px 12px;
       border-radius: 8px;
       font-size: 13px;
       margin-bottom: 12px;
       display: none;
+      line-height: 1.5;
     }
-    .alert.error {
-      background: #fee2e2;
-      color: var(--danger);
-      display: block;
-    }
-    .alert.success {
-      background: #dcfce7;
-      color: var(--success);
-      display: block;
-    }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .alert.error { background: #fee2e2; color: var(--danger); display: block; }
+    .alert.success { background: #dcfce7; color: var(--success); display: block; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
     .tab-btn {
       flex: 1;
       padding: 10px;
@@ -155,15 +122,8 @@
       cursor: pointer;
       color: var(--muted);
     }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .hidden {
-      display: none !important;
-    }
-    /* نافذة الصلاحيات */
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .hidden { display: none !important; }
     .perm-overlay {
       position: fixed;
       inset: 0;
@@ -183,22 +143,9 @@
       text-align: center;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
     }
-    .perm-modal img {
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
-      margin-bottom: 12px;
-    }
-    .perm-modal h3 {
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
-    .perm-modal p {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.6;
-      margin-bottom: 18px;
-    }
+    .perm-modal img { width: 64px; height: 64px; border-radius: 16px; margin-bottom: 12px; }
+    .perm-modal h3 { color: var(--primary); margin-bottom: 8px; }
+    .perm-modal p { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
     .perm-list {
       text-align: right;
       font-size: 13px;
@@ -209,27 +156,10 @@
       border-radius: 10px;
       list-style: none;
     }
-    .perm-list li {
-      margin-bottom: 6px;
-    }
-    .status-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .status-box {
-      background: var(--bg);
-      padding: 12px;
-      border-radius: 10px;
-      text-align: center;
-      font-size: 13px;
-    }
-    .status-box strong {
-      display: block;
-      margin-top: 4px;
-      color: var(--primary);
-    }
+    .perm-list li { margin-bottom: 6px; }
+    .status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .status-box { background: var(--bg); padding: 12px; border-radius: 10px; text-align: center; font-size: 13px; }
+    .status-box strong { display: block; margin-top: 4px; color: var(--primary); }
   </style>
 </head>
 <body>
@@ -250,7 +180,7 @@
     </div>
   </div>
 
-  <!-- الهيدر باللوجو الجديد -->
+  <!-- الهيدر -->
   <header>
     <img src="icon.png" alt="Contigo Logo" />
     <div>
@@ -260,7 +190,7 @@
   </header>
 
   <main>
-    <!-- شاشة الدخول والتسجيل (بدون دخول الأدمن) -->
+    <!-- شاشة الدخول والتسجيل -->
     <div id="authSection">
       <div class="tabs">
         <button id="tabLogin" class="tab-btn active" onclick="switchTab('login')">تسجيل الدخول</button>
@@ -278,7 +208,7 @@
         <button class="btn" onclick="handleLogin()">دخول</button>
       </div>
 
-      <!-- نموذج تسجيل عائلة جديدة مع التحقق و OTP -->
+      <!-- نموذج تسجيل عائلة جديدة مع OTP حقيقي -->
       <div id="registerCard" class="card hidden">
         <h2>تكويد عائلة جديدة</h2>
         <div id="registerAlert" class="alert"></div>
@@ -296,15 +226,17 @@
             <label for="regPhone">رقم الموبايل (مطلوب)</label>
             <input type="tel" id="regPhone" placeholder="010xxxxxxxx أو +2010xxxxxxxx" dir="ltr" />
           </div>
-          <button class="btn" onclick="sendOTP()">إرسال رمز التحقق (OTP)</button>
+          <!-- حاوية reCAPTCHA المطلوبة من Firebase -->
+          <div id="recaptcha-container"></div>
+          <button id="sendOtpBtn" class="btn" onclick="sendRealOTP()">إرسال رمز التحقق (OTP)</button>
         </div>
 
         <div id="regStep2" class="hidden">
           <div class="form-group">
-            <label for="otpInput">أدخل رمز التحقق (OTP) المكون من 6 أرقام</label>
+            <label for="otpInput">أدخل رمز التحقق (OTP) المرسل في رسالة SMS</label>
             <input type="text" id="otpInput" maxlength="6" placeholder="123456" dir="ltr" />
           </div>
-          <button class="btn" onclick="verifyOTPAndRegister()">تأكيد الكود وإنشاء الحساب</button>
+          <button id="verifyOtpBtn" class="btn" onclick="verifyRealOTP()">تأكيد الكود وإنشاء الحساب</button>
           <button class="btn btn-secondary" onclick="backToRegStep1()">تعديل البيانات</button>
         </div>
       </div>
@@ -325,7 +257,27 @@
     </div>
   </main>
 
+  <!-- مكتبات Firebase (Compat SDK للعمل المباشر داخل GitHub Pages) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
   <script>
+    // بيانات مشروعك على Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyC3KkPXbLgCId_y14BIveAx42S7531-Tzc",
+      authDomain: "contigo-app1.firebaseapp.com",
+      projectId: "contigo-app1",
+      storageBucket: "contigo-app1.firebasestorage.app",
+      messagingSenderId: "327228052608",
+      appId: "1:327228052608:web:52a65872e8b49d42ae4265",
+      measurementId: "G-LK391GC1DH"
+    };
+
+    // تهيئة Firebase
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    auth.useDeviceLanguage();
+
     // تسجيل الـ Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -335,7 +287,6 @@
 
     // --- 1. إدارة الصلاحيات ---
     async function requestAllAppPermissions() {
-      // الإشعارات
       if ('Notification' in window) {
         try {
           const perm = await Notification.requestPermission();
@@ -345,7 +296,6 @@
         }
       }
 
-      // الموقع (GPS)
       if ('geolocation' in navigator) {
         navigator.geolocation.getCurrentPosition(
           () => updateStatus('statusLocation', 'مفعّل'),
@@ -355,7 +305,6 @@
         updateStatus('statusLocation', 'غير مدعوم');
       }
 
-      // الكاميرا والمايكروفون
       if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
@@ -392,7 +341,7 @@
       }
     });
 
-    // --- 2. التبديل بين التبويبات ---
+    // --- 2. التبديل بين التبويبات والتنبيهات ---
     function switchTab(tab) {
       const isLogin = tab === 'login';
       document.getElementById('tabLogin').classList.toggle('active', isLogin);
@@ -407,13 +356,22 @@
       el.className = 'alert ' + type;
     }
 
-    // --- 3. التحقق من الإيميل ورقم الموبايل و OTP ---
-    let generatedOTP = null;
+    // --- 3. إرسال والتحقق من OTP الحقيقي عبر Firebase ---
+    let confirmationResult = null;
     let pendingFamily = null;
+    let recaptchaVerifier = null;
+
+    function formatPhoneNumber(phone) {
+      let cleaned = phone.replace(/\s+/g, '');
+      // تحويل الرقم المصري (010/011/012/015) إلى صيغة دولية +20 تلقائياً
+      if (/^01[0125]\d{8}$/.test(cleaned)) {
+        return '+2' + cleaned;
+      }
+      return cleaned;
+    }
 
     function validateFamilyForm(name, email, phone) {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      // يقبل أرقام مصرية (010/011/012/015) أو أرقام دولية تبدأ بـ +
       const phoneRegex = /^(\+?\d{10,15}|01[0125]\d{8})$/;
 
       if (!name || name.length < 3) {
@@ -431,20 +389,42 @@
       return true;
     }
 
-    function sendOTP() {
+    async function sendRealOTP() {
       const name = document.getElementById('familyName').value.trim();
       const email = document.getElementById('regEmail').value.trim();
-      const phone = document.getElementById('regPhone').value.trim();
+      const rawPhone = document.getElementById('regPhone').value.trim();
 
-      if (!validateFamilyForm(name, email, phone)) return;
+      if (!validateFamilyForm(name, email, rawPhone)) return;
 
-      // توليد OTP مكون من 6 أرقام (للتجربة المحلية لحين الربط مع Firebase Phone Auth)
-      generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
-      pendingFamily = { name, email, phone };
+      const phoneNumber = formatPhoneNumber(rawPhone);
+      const sendBtn = document.getElementById('sendOtpBtn');
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'جاري الإرسال...';
 
-      document.getElementById('regStep1').classList.add('hidden');
-      document.getElementById('regStep2').classList.remove('hidden');
-      showAlert('registerAlert', `تم إرسال رمز التحقق (تجريبي): ${generatedOTP}`, 'success');
+      try {
+        if (!recaptchaVerifier) {
+          recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
+            size: 'invisible'
+          });
+        }
+
+        confirmationResult = await auth.signInWithPhoneNumber(phoneNumber, recaptchaVerifier);
+        pendingFamily = { name, email, phone: phoneNumber };
+
+        document.getElementById('regStep1').classList.add('hidden');
+        document.getElementById('regStep2').classList.remove('hidden');
+        showAlert('registerAlert', `تم إرسال رمز التحقق (OTP) إلى الرقم ${phoneNumber}`, 'success');
+      } catch (error) {
+        console.error('Firebase OTP Error:', error);
+        showAlert('registerAlert', 'حدث خطأ أثناء الإرسال: ' + error.message, 'error');
+        if (recaptchaVerifier) {
+          recaptchaVerifier.clear();
+          recaptchaVerifier = null;
+        }
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'إرسال رمز التحقق (OTP)';
+      }
     }
 
     function backToRegStep1() {
@@ -453,14 +433,28 @@
       document.getElementById('registerAlert').className = 'alert';
     }
 
-    function verifyOTPAndRegister() {
-      const enteredOTP = document.getElementById('otpInput').value.trim();
-      if (enteredOTP !== generatedOTP) {
-        showAlert('registerAlert', 'رمز التحقق (OTP) غير صحيح، حاول مرة أخرى.', 'error');
+    async function verifyRealOTP() {
+      const code = document.getElementById('otpInput').value.trim();
+      if (!code || code.length < 6) {
+        showAlert('registerAlert', 'يرجى إدخال رمز التحقق المكون من 6 أرقام.', 'error');
         return;
       }
-      localStorage.setItem('contigo_user', JSON.stringify(pendingFamily));
-      showDashboard(pendingFamily);
+
+      const verifyBtn = document.getElementById('verifyOtpBtn');
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = 'جاري التحقق...';
+
+      try {
+        await confirmationResult.confirm(code);
+        localStorage.setItem('contigo_user', JSON.stringify(pendingFamily));
+        showDashboard(pendingFamily);
+      } catch (error) {
+        console.error('OTP Verify Error:', error);
+        showAlert('registerAlert', 'رمز التحقق غير صحيح أو منتهي الصلاحية.', 'error');
+      } finally {
+        verifyBtn.disabled = false;
+        verifyBtn.textContent = 'تأكيد الكود وإنشاء الحساب';
+      }
     }
 
     // --- 4. الدخول والخروج ---
@@ -485,6 +479,7 @@
     }
 
     function handleLogout() {
+      auth.signOut().catch(() => {});
       localStorage.removeItem('contigo_user');
       document.getElementById('dashboardSection').classList.add('hidden');
       document.getElementById('authSection').classList.remove('hidden');
