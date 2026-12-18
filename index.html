@@ -2,7 +2,7 @@
 <html lang="es" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f766e" />
   <title>Contigo — Cuidado familiar y mayores</title>
   <link rel="manifest" href="manifest.json" />
@@ -27,6 +27,13 @@
       --shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      overscroll-behavior-y: none; /* يمنع السحب لتحت وعمل Refresh */
+      overscroll-behavior: none;
+      touch-action: pan-y;         /* يمنع الزوم بصباعين مع السماح بالتمرير */
+      -webkit-user-select: none;
+      user-select: none;
+    }
     body {
       background: var(--bg);
       color: var(--text);
@@ -36,8 +43,10 @@
     }
     [dir="rtl"] body { font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif; }
     button, input, select, textarea { font: inherit; }
+    input, textarea { -webkit-user-select: text; user-select: text; }
     button { cursor: pointer; transition: transform 0.15s ease, background 0.2s ease; }
     button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
 
     /* ===== أنيميشن ===== */
     @keyframes fadeUp {
@@ -514,37 +523,50 @@
       document.getElementById('blockLangWrap').innerHTML = getLangSelectHTML();
     }
 
-    // ===== طلب الموقع والإشعارات فقط تلقائياً (الكاميرا والمايك من جوه التطبيق عند الاستخدام) =====
-    async function enforceNativePermissions() {
-      let locationDenied = false;
+    // ===== فحص وطلب الصلاحيات (الموقع GPS والإشعارات) =====
+    async function enforceNativePermissions(fromButton = false) {
+      const retryBtn = document.getElementById('blockRetryBtn');
+      if (fromButton && retryBtn) {
+        retryBtn.disabled = true;
+        retryBtn.textContent = '⏳ ...';
+      }
+
+      let locationGranted = false;
+
+      if ('geolocation' in navigator) {
+        locationGranted = await new Promise((resolve) => {
+          navigator.geolocation.getCurrentPosition(
+            () => resolve(true),
+            () => resolve(false),
+            { enableHighAccuracy: false, timeout: 10000, maximumAge: 0 }
+          );
+        });
+      } else {
+        locationGranted = true;
+      }
 
       if ('Notification' in window && Notification.permission === 'default') {
         try { await Notification.requestPermission(); } catch {}
       }
 
-      if ('geolocation' in navigator) {
-        await new Promise((resolve) => {
-          navigator.geolocation.getCurrentPosition(
-            () => resolve(),
-            (err) => {
-              if (err && err.code === 1) locationDenied = true;
-              resolve();
-            },
-            { timeout: 8000 }
-          );
-        });
+      if (fromButton && retryBtn) {
+        retryBtn.disabled = false;
+        retryBtn.textContent = t('blockRetry');
       }
 
-      if (locationDenied) {
+      if (locationGranted) {
+        document.getElementById('blockScreen').classList.add('hidden');
+      } else {
         updateBlockScreenTexts();
         document.getElementById('blockScreen').classList.remove('hidden');
-      } else {
-        document.getElementById('blockScreen').classList.add('hidden');
+        if (fromButton) {
+          toast(state.lang === 'ar' ? 'تأكد من تشغيل GPS والسماح للمتصفح بالموقع' : 'Activa el GPS y permite la ubicación');
+        }
       }
     }
 
     window.retryPermissions = async () => {
-      await enforceNativePermissions();
+      await enforceNativePermissions(true);
     };
 
     // دالة طلب الكاميرا والمايك عند الاستخدام من داخل التطبيق فقط
@@ -564,7 +586,7 @@
       document.getElementById('splashTagline').textContent = t('tagline');
       setTimeout(() => {
         document.getElementById('splashScreen').classList.add('hide');
-        enforceNativePermissions();
+        enforceNativePermissions(false);
       }, 1700);
     });
 
