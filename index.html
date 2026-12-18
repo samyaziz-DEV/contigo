@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="icon.png" />
   <style>
     :root {
       --primary: #0f766e;
@@ -592,7 +593,7 @@
       if (!state.familyCode) {
         root.innerHTML = `
           <header class="topbar">
-            <div class="brand"><div class="brand-mark">♡</div><div><b>Contigo</b><small>${t('tagline')}</small></div></div>
+            <div class="brand"><img src="icon.png" alt="Logo" style="width:44px;height:44px;border-radius:12px;object-fit:cover;" /><div><b>Contigo</b><small>${t('tagline')}</small></div></div>
             ${langBar}
           </header>
           <div class="auth-wrap">
@@ -697,7 +698,7 @@
 
       root.innerHTML = `
         <header class="topbar">
-          <button class="brand" onclick="go('home')"><div class="brand-mark">♡</div><div><b>Contigo</b><small>${state.familyCode}</small></div></button>
+          <button class="brand" onclick="go('home')"><img src="icon.png" alt="Logo" style="width:44px;height:44px;border-radius:12px;object-fit:cover;" /><div><b>Contigo</b><small>${state.familyCode}</small></div></button>
           <div class="top-actions">
             ${langBar}
             <button class="icon-btn" onclick="toggleNotifs()">🔔${unreadCount?`<span class="badge-dot">${unreadCount}</span>`:''}</button>
