@@ -327,6 +327,13 @@
     .health-pill { background: var(--primary-soft); color: var(--primary); padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; }
     [data-theme="dark"] .health-pill { color: #5eead4; }
 
+    .info-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; gap: 10px; flex-wrap: wrap;
+    }
+    .info-row:last-child { border-bottom: 0; }
+    .info-row span { color: var(--muted); font-weight: 700; }
+
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; text-align: center; }
     .cal-head { font-size: 11px; font-weight: 800; color: var(--muted); padding: 6px 0; }
     .cal-day {
@@ -414,9 +421,11 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth, GoogleAuthProvider, signInWithPopup,
-      setPersistence, browserSessionPersistence,
+      setPersistence, browserLocalPersistence,
       createUserWithEmailAndPassword, signInWithEmailAndPassword,
-      sendEmailVerification, sendPasswordResetEmail, signOut, onAuthStateChanged
+      sendEmailVerification, sendPasswordResetEmail,
+      updatePassword, verifyBeforeUpdateEmail,
+      signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore, doc, setDoc, getDoc, getDocs, updateDoc,
@@ -441,8 +450,8 @@
     const secondaryAuth = getAuth(secondaryApp);
     const messaging = getMessaging(app);
     auth.useDeviceLanguage();
-    // يحافظ على تسجيل الدخول أثناء الريفريش فقط، ويطلب الدخول من جديد عند إغلاق المتصفح/التطبيق
-    setPersistence(auth, browserSessionPersistence).catch(() => {});
+    // يحافظ على الجلسة شغالة حتى بعد إغلاق التطبيق أو المتصفح
+    setPersistence(auth, browserLocalPersistence).catch(() => {});
 
     const VAPID_KEY = "BF-RjsMQs1DWmp-edq7y3E2X-4aa3-P9bjOSMVZfiHDsU0Mvtt2U02I3HBKOnYThdMOFx3_SlxsCCcHOIYbScP8";
     const PUSH_WORKER_URL = "https://contigo-push.samyaziz456.workers.dev";
@@ -509,7 +518,8 @@
         googleBtn: 'Continuar con Google', forgotBtn: '¿Olvidaste tu contraseña o código familiar?',
         resetSent: 'Enlace de recuperación enviado a tu correo.',
         cancel: 'Cancelar', save: 'Guardar', logout: 'Cerrar sesión',
-        navHome: 'Inicio', navTasks: 'Cuidados y citas', navCal: 'Calendario', navMembers: 'Familia', navContacts: 'Contactos', navSos: 'SOS', navTrash: 'Papelera',
+        navHome: 'Inicio', navTasks: 'Cuidados y citas', navCal: 'Calendario', navMembers: 'Familia', navContacts: 'Contactos', navSos: 'SOS', navTrash: 'Papelera', navAccount: 'Mi cuenta',
+        roleLabel: 'Rol', newPass: 'Nueva contraseña', updatePass: 'Cambiar contraseña', newEmail: 'Nuevo correo electrónico', updateEmail: 'Cambiar correo',
         hello: 'Hola', howAreYou: '¿Cómo te sientes hoy?', good: 'Bien', ok: 'Normal', help: 'Necesito ayuda',
         helpNotePh: 'Escribe una nota opcional (qué necesitas)...', sendHelp: 'Enviar aviso',
         tasks: 'Cuidados', completed: 'Hechos', members: 'Familia', contacts: 'Contactos', notifs: 'Notificaciones',
@@ -539,7 +549,8 @@
         googleBtn: 'المتابعة بحساب Google', forgotBtn: 'نسيت كلمة المرور أو كود العائلة؟',
         resetSent: 'تم إرسال رابط استعادة كلمة المرور لبريدك.',
         cancel: 'إلغاء', save: 'حفظ', logout: 'تسجيل الخروج',
-        navHome: 'الرئيسية', navTasks: 'الرعاية والمواعيد', navCal: 'التقويم', navMembers: 'أفراد العائلة', navContacts: 'الاتصال', navSos: 'طوارئ SOS', navTrash: 'سلة المحذوفات',
+        navHome: 'الرئيسية', navTasks: 'الرعاية والمواعيد', navCal: 'التقويم', navMembers: 'أفراد العائلة', navContacts: 'الاتصال', navSos: 'طوارئ SOS', navTrash: 'سلة المحذوفات', navAccount: 'حسابي',
+        roleLabel: 'الصلاحية', newPass: 'كلمة المرور الجديدة', updatePass: 'تحديث كلمة المرور', newEmail: 'البريد الإلكتروني الجديد', updateEmail: 'تحديث البريد الإلكتروني',
         hello: 'أهلاً بك', howAreYou: 'كيف حالتك اليوم؟', good: 'بخير', ok: 'عادي', help: 'أحتاج مساعدة',
         helpNotePh: 'اكتب ملاحظة اختيارية (محتاج إيه؟)...', sendHelp: 'إرسال الحالة',
         tasks: 'المواعيد', completed: 'المكتمل', members: 'العائلة', contacts: 'الاتصال', notifs: 'الإشعارات',
@@ -569,7 +580,8 @@
         googleBtn: 'Continue with Google', forgotBtn: 'Forgot password or family code?',
         resetSent: 'Password reset link sent to your email.',
         cancel: 'Cancel', save: 'Save', logout: 'Log out',
-        navHome: 'Home', navTasks: 'Care & schedule', navCal: 'Calendar', navMembers: 'Family', navContacts: 'Contacts', navSos: 'SOS', navTrash: 'Trash',
+        navHome: 'Home', navTasks: 'Care & schedule', navCal: 'Calendar', navMembers: 'Family', navContacts: 'Contacts', navSos: 'SOS', navTrash: 'Trash', navAccount: 'My Account',
+        roleLabel: 'Role', newPass: 'New password', updatePass: 'Update password', newEmail: 'New email address', updateEmail: 'Update email',
         hello: 'Hello', howAreYou: 'How are you today?', good: 'Good', ok: 'Okay', help: 'Need help',
         helpNotePh: 'Optional note (what do you need?)...', sendHelp: 'Send update',
         tasks: 'Schedule', completed: 'Done', members: 'Family', contacts: 'Contacts', notifs: 'Notifications',
@@ -599,7 +611,8 @@
         googleBtn: 'Continua con Google', forgotBtn: 'Password o codice famiglia dimenticati?',
         resetSent: 'Link di recupero inviato alla tua email.',
         cancel: 'Annulla', save: 'Salva', logout: 'Esci',
-        navHome: 'Home', navTasks: 'Cure e appuntamenti', navCal: 'Calendario', navMembers: 'Famiglia', navContacts: 'Contatti', navSos: 'SOS', navTrash: 'Cestino',
+        navHome: 'Home', navTasks: 'Cure e appuntamenti', navCal: 'Calendario', navMembers: 'Famiglia', navContacts: 'Contatti', navSos: 'SOS', navTrash: 'Cestino', navAccount: 'Il mio account',
+        roleLabel: 'Ruolo', newPass: 'Nuova password', updatePass: 'Cambia password', newEmail: 'Nuova email', updateEmail: 'Cambia email',
         hello: 'Ciao', howAreYou: 'Come stai oggi?', good: 'Bene', ok: 'Normale', help: 'Ho bisogno di aiuto',
         helpNotePh: 'Nota facoltativa (di cosa hai bisogno?)...', sendHelp: 'Invia stato',
         tasks: 'Cure', completed: 'Fatti', members: 'Famiglia', contacts: 'Contatti', notifs: 'Notifiche',
@@ -630,10 +643,10 @@
       authTab: 'login',
       user: null,
       needsVerification: false,
-      familyCode: '',
-      role: 'admin',
-      memberName: '',
-      userEmail: '',
+      familyCode: localStorage.getItem('contigo-family-code') || '',
+      role: localStorage.getItem('contigo-role') || 'admin',
+      memberName: localStorage.getItem('contigo-member-name') || '',
+      userEmail: localStorage.getItem('contigo-email') || '',
       familyData: null,
       tasks: [],
       members: [],
@@ -765,7 +778,7 @@
     function toast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg; el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 3200);
+      setTimeout(() => el.classList.remove('show'), 3500);
     }
     function genFamilyCode() { return 'FAM-' + Math.floor(1000 + Math.random() * 9000); }
     function clearListeners() { unsubs.forEach(fn => fn()); unsubs = []; }
@@ -871,6 +884,10 @@
         state.role = profile.role || 'admin';
         state.memberName = profile.name || user.email;
         state.userEmail = user.email;
+        localStorage.setItem('contigo-family-code', state.familyCode);
+        localStorage.setItem('contigo-role', state.role);
+        localStorage.setItem('contigo-member-name', state.memberName);
+        localStorage.setItem('contigo-email', user.email);
         subscribeFamily(state.familyCode);
         registerFcmToken();
       } else {
@@ -962,6 +979,47 @@
       catch { toast('❌ تأكد من صحة البريد الإلكتروني'); }
     };
 
+    // ===== دوال صفحة «حسابي» (تغيير كلمة المرور أو البريد الإلكتروني) =====
+    window.handleChangePassword = async (e) => {
+      e.preventDefault();
+      const newPass = new FormData(e.target).get('newPass');
+      if (!newPass || newPass.length < 6) {
+        return toast('❌ كلمة المرور يجب أن تكون 6 أحرف أو أرقام على الأقل');
+      }
+      try {
+        await updatePassword(auth.currentUser, newPass);
+        e.target.reset();
+        toast('✅ تم تغيير كلمة المرور بنجاح');
+      } catch (err) {
+        if (err.code === 'auth/requires-recent-login') {
+          toast('🔒 للأمان: سجّل خروج ثم ادخل مرة أخرى لتغيير كلمة المرور');
+        } else {
+          toast('❌ تعذر تغيير كلمة المرور، حاول مجدداً');
+        }
+      }
+    };
+
+    window.handleChangeEmail = async (e) => {
+      e.preventDefault();
+      const newEmail = new FormData(e.target).get('newEmail').trim();
+      if (!newEmail) return;
+      try {
+        await verifyBeforeUpdateEmail(auth.currentUser, newEmail);
+        e.target.reset();
+        toast('📩 تم إرسال رابط التأكيد للبريد الجديد، افتحه لتفعيل التغيير');
+      } catch (err) {
+        if (err.code === 'auth/requires-recent-login') {
+          toast('🔒 للأمان: سجّل خروج ثم ادخل مرة أخرى لتغيير البريد الإلكتروني');
+        } else if (err.code === 'auth/email-already-in-use') {
+          toast('❌ هذا البريد الإلكتروني مستخدم بالفعل');
+        } else if (err.code === 'auth/invalid-email') {
+          toast('❌ صيغة البريد الإلكتروني غير صحيحة');
+        } else {
+          toast('❌ تعذر تحديث البريد الإلكتروني، حاول مجدداً');
+        }
+      }
+    };
+
     window.checkEmailVerified = async () => {
       if (!auth.currentUser) return;
       await auth.currentUser.reload();
@@ -984,6 +1042,8 @@
 
     window.logout = async () => {
       window.stopAlarmLoop(); clearListeners();
+      localStorage.removeItem('contigo-family-code'); localStorage.removeItem('contigo-role');
+      localStorage.removeItem('contigo-member-name'); localStorage.removeItem('contigo-email');
       state.familyCode = ''; state.familyData = null; state.tasks = [];
       state.members = []; state.contacts = []; state.trash = []; state.notifs = [];
       state.sidebarOpen = false; state.page = 'home';
@@ -1353,7 +1413,8 @@
         ...(state.role === 'admin' ? [['members', '👥', t('navMembers')]] : []),
         ['contacts', '📞', t('navContacts')],
         ['emergency', '🚨', t('navSos')],
-        ...(state.role === 'admin' ? [['trash', '🗑️', `${t('navTrash')} (${state.trash.length})`]] : [])
+        ...(state.role === 'admin' ? [['trash', '🗑️', `${t('navTrash')} (${state.trash.length})`]] : []),
+        ['account', '👤', t('navAccount')]
       ];
 
       let body = '';
@@ -1518,6 +1579,34 @@
                 <button class="btn btn-success" onclick="restoreFromTrash('${item.id}')">♻️ ${t('restore')}</button>
                 <button class="btn btn-danger" onclick="deleteForever('${item.id}')">${t('delForever')}</button>
               </div>`).join('') || `<p style="text-align:center;color:var(--muted)">${t('emptyTrash')}</p>`}
+          </div>`;
+      } else if (state.page === 'account') {
+        body += `
+          <h2 style="margin-bottom:12px">👤 ${t('navAccount')}</h2>
+          <div class="card anim-up">
+            <div class="info-row"><span>${t('nameLabel')}</span><b>${state.memberName}</b></div>
+            <div class="info-row"><span>${t('email')}</span><b dir="ltr">${state.userEmail}</b></div>
+            <div class="info-row"><span>${t('famCode')}</span><b style="color:var(--primary)" dir="ltr">${state.familyCode}</b></div>
+            <div class="info-row"><span>${t('roleLabel')}</span><b>${state.role}</b></div>
+          </div>
+          <div class="card anim-up">
+            <h3 style="margin-bottom:10px;color:var(--primary)">🔑 ${t('updatePass')}</h3>
+            <form onsubmit="handleChangePassword(event)">
+              <label>${t('newPass')}
+                <div class="pwd-wrap">
+                  <input id="newPassInp" name="newPass" type="password" required minlength="6" dir="ltr" />
+                  <button type="button" class="pwd-eye" onclick="togglePwd('newPassInp', this)">👁️</button>
+                </div>
+              </label>
+              <button class="btn btn-primary btn-full" type="submit">${t('updatePass')}</button>
+            </form>
+          </div>
+          <div class="card anim-up">
+            <h3 style="margin-bottom:10px;color:var(--primary)">📧 ${t('updateEmail')}</h3>
+            <form onsubmit="handleChangeEmail(event)">
+              <label>${t('newEmail')}<input name="newEmail" type="email" required dir="ltr" /></label>
+              <button class="btn btn-soft btn-full" type="submit">${t('updateEmail')}</button>
+            </form>
           </div>`;
       }
 
