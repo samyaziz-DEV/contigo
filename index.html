@@ -43,13 +43,13 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
-      overscroll-behavior: none;
-      touch-action: pan-y;
       -webkit-user-select: none;
       user-select: none;
       min-height: 100dvh;
       width: 100%;
       overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     body {
       background: var(--bg);
@@ -126,7 +126,8 @@
       width: 112px; height: 112px; border-radius: 28px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.28);
       background: #fff; padding: 6px;
-      animation: logoFloat 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+      object-fit: cover;
+      animation: logoFloat 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .splash-title { font-size: 34px; font-weight: 800; margin-top: 18px; letter-spacing: 0.5px; animation: fadeUp 0.6s 0.2s both; }
     .splash-sub { font-size: 15px; opacity: 0.95; margin-top: 8px; max-width: 340px; line-height: 1.5; animation: fadeUp 0.6s 0.35s both; }
@@ -387,7 +388,9 @@
     @media (max-width: 600px) {
       .grid-3 { grid-template-columns: 1fr; }
       .grid-2 { grid-template-columns: 1fr; }
-      .hero { flex-direction: column; align-items: flex-start; padding: 18px; }
+      .hero { flex-direction: column; align-items: flex-start; padding: 16px; }
+      .mood-btn { padding: 6px 11px; font-size: 12px; border-radius: 10px; }
+      .hero .row { gap: 6px; }
       .brand small { display: none; }
       .card { padding: 16px; }
       .stat-card h3 { font-size: 20px; }
@@ -450,7 +453,6 @@
     const secondaryAuth = getAuth(secondaryApp);
     const messaging = getMessaging(app);
     auth.useDeviceLanguage();
-    // يحافظ على الجلسة شغالة حتى بعد إغلاق التطبيق أو المتصفح
     setPersistence(auth, browserLocalPersistence).catch(() => {});
 
     const VAPID_KEY = "BF-RjsMQs1DWmp-edq7y3E2X-4aa3-P9bjOSMVZfiHDsU0Mvtt2U02I3HBKOnYThdMOFx3_SlxsCCcHOIYbScP8";
@@ -979,7 +981,6 @@
       catch { toast('❌ تأكد من صحة البريد الإلكتروني'); }
     };
 
-    // ===== دوال صفحة «حسابي» (تغيير كلمة المرور أو البريد الإلكتروني) =====
     window.handleChangePassword = async (e) => {
       e.preventDefault();
       const newPass = new FormData(e.target).get('newPass');
