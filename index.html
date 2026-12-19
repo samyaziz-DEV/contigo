@@ -503,7 +503,13 @@
         await fetch(PUSH_WORKER_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ tokens, title, body })
+          body: JSON.stringify({
+            topic: state.familyCode,
+            tokens,
+            title,
+            body,
+            page: title.includes('SOS') ? 'emergency' : 'tasks'
+          })
         });
       } catch (e) {
         console.warn("Push error:", e);
