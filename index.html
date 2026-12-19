@@ -411,6 +411,7 @@
   </div>
 
   <script type="module">
+    import { getMessaging, getToken, onMessage } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth, GoogleAuthProvider, signInWithPopup,
@@ -438,6 +439,36 @@
     const db = getFirestore(app);
     const secondaryApp = initializeApp(firebaseConfig, "secondary");
     const secondaryAuth = getAuth(secondaryApp);
+    const messaging = getMessaging(app);
+const VAPID_KEY = "BF-RjsMQs1DWmp-edq7y3E2X-4aa3-P9bjOSMVZfiHDsU0Mvtt2U02I3HBKOnYThdMOFx3_SlxsCCcHOIYbScP8";
+
+async function registerFcmToken() {
+  try {
+    if (!('Notification' in window) || !state.familyCode || !state.user) return;
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') return;
+    const reg = await navigator.serviceWorker.register('firebase-messaging-sw.js');
+    const token = await getToken(messaging, { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+    if (token) {
+      await setDoc(doc(db, 'families', state.familyCode, 'tokens', state.user.uid), {
+        token,
+        role: state.role,
+        name: state.memberName,
+        updatedAt: Date.now()
+      }, { merge: true });
+    }
+  } catch (err) {
+    console.warn('FCM Token error:', err);
+  }
+}
+
+onMessage(messaging, (payload) => {
+  const title = payload.notification?.title || 'Contigo';
+  const body = payload.notification?.body || '';
+  toast(`${title}: ${body}`);
+  if (state.role === 'admin') startAlarmLoop(true);
+  else playChimeTone(false);
+});
     auth.useDeviceLanguage();
     setPersistence(auth, browserLocalPersistence).catch(() => {});
 
@@ -818,6 +849,7 @@
         localStorage.setItem('contigo-member-name', state.memberName);
         localStorage.setItem('contigo-email', user.email);
         subscribeFamily(state.familyCode);
+registerFcmToken();
       } else {
         state.needsVerification = false;
         clearListeners();
