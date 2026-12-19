@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0f766e" />
   <title>Contigo — Cuidado que te acerca a quienes amas</title>
+  <link rel="preload" as="image" href="icon.png" fetchpriority="high" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon.png" />
   <link rel="icon" type="image/png" href="icon.png" />
@@ -67,7 +68,6 @@
     button:active { transform: scale(0.96); }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    /* خلفية اللوجو مالية الشاشة بالكامل (cover) بشفافية ناعمة */
     body::before {
       content: "";
       position: fixed;
@@ -115,7 +115,6 @@
       padding: 14px 12px calc(18px + var(--safe-bottom)); margin-top: auto;
     }
 
-    /* ===== Splash Screen ===== */
     #splashScreen {
       position: fixed; inset: 0; z-index: 10000;
       background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #14b8a6 100%);
@@ -133,7 +132,6 @@
     .splash-sub { font-size: 15px; opacity: 0.95; margin-top: 8px; max-width: 340px; line-height: 1.5; animation: fadeUp 0.6s 0.35s both; }
     #splashScreen .glass-watermark { position: absolute; bottom: calc(26px + var(--safe-bottom)); }
 
-    /* ===== Topbar ===== */
     .topbar {
       min-height: calc(68px + var(--safe-top));
       padding: calc(8px + var(--safe-top)) 14px 8px;
@@ -170,7 +168,6 @@
       display: grid; place-items: center; border: 2px solid #fff;
     }
 
-    /* ===== Sidebar ===== */
     .drawer-backdrop {
       position: fixed; inset: 0; background: rgba(15,23,42,0.45);
       backdrop-filter: blur(4px); z-index: 65; display: none;
@@ -207,7 +204,6 @@
     [data-theme="dark"] .fam-code-pill { color: #5eead4; }
     .sidebar-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); }
 
-    /* ===== الإشعارات ===== */
     .notif-dropdown {
       position: fixed; top: calc(74px + var(--safe-top)); inset-inline-end: 12px;
       width: min(360px, calc(100vw - 24px));
@@ -225,7 +221,6 @@
     .notif-item.read { color: var(--muted); font-weight: 400; }
     .notif-item small { display: block; color: var(--muted); margin-top: 4px; font-size: 11px; }
 
-    /* ===== Containers, Cards & Forms ===== */
     .main-container { max-width: 1140px; width: 100%; margin: 16px auto 0; padding: 0 14px 86px; flex: 1; }
     .auth-wrap { max-width: 440px; width: 100%; margin: 20px auto 0; padding: 0 14px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
     .card {
@@ -258,6 +253,13 @@
     }
     input:focus, select:focus, textarea:focus { border-color: var(--primary-light); }
 
+    .pwd-wrap { position: relative; display: flex; align-items: center; }
+    .pwd-wrap input { padding-right: 42px; }
+    .pwd-eye {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      background: none; border: 0; font-size: 17px; padding: 4px 6px; opacity: 0.78;
+    }
+
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       border: 0; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 700; text-decoration: none;
@@ -279,7 +281,6 @@
     }
     [data-theme="dark"] .link-toggle { color: #5eead4; }
 
-    /* ===== Hero & Grids ===== */
     .hero {
       background: linear-gradient(135deg, rgba(15,118,110,0.86), rgba(20,184,166,0.72));
       backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
@@ -326,7 +327,6 @@
     .health-pill { background: var(--primary-soft); color: var(--primary); padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; }
     [data-theme="dark"] .health-pill { color: #5eead4; }
 
-    /* ===== Calendar ===== */
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; text-align: center; }
     .cal-head { font-size: 11px; font-weight: 800; color: var(--muted); padding: 6px 0; }
     .cal-day {
@@ -389,7 +389,7 @@
 </head>
 <body>
   <div id="splashScreen">
-    <img class="splash-logo" src="icon.png" alt="Contigo Logo" />
+    <img class="splash-logo" src="icon.png" alt="Contigo Logo" loading="eager" fetchpriority="high" decoding="sync" />
     <div class="splash-title">Contigo</div>
     <div class="splash-sub" id="splashTagline">Cuidado que te acerca a quienes amas, siempre</div>
     <div class="glass-watermark light">✨ Powered by Samy Aziz</div>
@@ -411,11 +411,10 @@
   </div>
 
   <script type="module">
-    import { getMessaging, getToken, onMessage } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth, GoogleAuthProvider, signInWithPopup,
-      setPersistence, browserLocalPersistence,
+      setPersistence, browserSessionPersistence,
       createUserWithEmailAndPassword, signInWithEmailAndPassword,
       sendEmailVerification, sendPasswordResetEmail, signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -423,6 +422,7 @@
       getFirestore, doc, setDoc, getDoc, getDocs, updateDoc,
       deleteDoc, collection, addDoc, onSnapshot, query, orderBy, limit
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getMessaging, getToken, onMessage } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyC3KkPXbLgCId_y14BIveAx42S7531-Tzc",
@@ -440,42 +440,64 @@
     const secondaryApp = initializeApp(firebaseConfig, "secondary");
     const secondaryAuth = getAuth(secondaryApp);
     const messaging = getMessaging(app);
-const VAPID_KEY = "BF-RjsMQs1DWmp-edq7y3E2X-4aa3-P9bjOSMVZfiHDsU0Mvtt2U02I3HBKOnYThdMOFx3_SlxsCCcHOIYbScP8";
-
-async function registerFcmToken() {
-  try {
-    if (!('Notification' in window) || !state.familyCode || !state.user) return;
-    const perm = await Notification.requestPermission();
-    if (perm !== 'granted') return;
-    const reg = await navigator.serviceWorker.register('firebase-messaging-sw.js');
-    const token = await getToken(messaging, { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
-    if (token) {
-      await setDoc(doc(db, 'families', state.familyCode, 'tokens', state.user.uid), {
-        token,
-        role: state.role,
-        name: state.memberName,
-        updatedAt: Date.now()
-      }, { merge: true });
-    }
-  } catch (err) {
-    console.warn('FCM Token error:', err);
-  }
-}
-
-onMessage(messaging, (payload) => {
-  const title = payload.notification?.title || 'Contigo';
-  const body = payload.notification?.body || '';
-  toast(`${title}: ${body}`);
-  if (state.role === 'admin') startAlarmLoop(true);
-  else playChimeTone(false);
-});
     auth.useDeviceLanguage();
-    setPersistence(auth, browserLocalPersistence).catch(() => {});
+    // يحافظ على تسجيل الدخول أثناء الريفريش فقط، ويطلب الدخول من جديد عند إغلاق المتصفح/التطبيق
+    setPersistence(auth, browserSessionPersistence).catch(() => {});
+
+    const VAPID_KEY = "BF-RjsMQs1DWmp-edq7y3E2X-4aa3-P9bjOSMVZfiHDsU0Mvtt2U02I3HBKOnYThdMOFx3_SlxsCCcHOIYbScP8";
+    const PUSH_WORKER_URL = "https://contigo-push.samyaziz456.workers.dev";
 
     let swReg = null;
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').then(r => { swReg = r; }).catch(() => {});
+      navigator.serviceWorker.register('firebase-messaging-sw.js').then(r => { swReg = r; }).catch(() => {});
     }
+
+    async function registerFcmToken() {
+      try {
+        if (!('Notification' in window) || !state.familyCode || !state.user) return;
+        const perm = await Notification.requestPermission();
+        if (perm !== 'granted') return;
+        const reg = await navigator.serviceWorker.register('firebase-messaging-sw.js');
+        swReg = reg;
+        const token = await getToken(messaging, { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+        if (token) {
+          await setDoc(doc(db, 'families', state.familyCode, 'tokens', state.user.uid), {
+            token, role: state.role, name: state.memberName, updatedAt: Date.now()
+          }, { merge: true });
+        }
+      } catch (err) {
+        console.warn('FCM Token error:', err);
+      }
+    }
+
+    async function sendBackgroundPush(title, body, targetRole = 'all') {
+      try {
+        if (!state.familyCode || !PUSH_WORKER_URL) return;
+        const snap = await getDocs(collection(db, 'families', state.familyCode, 'tokens'));
+        const tokens = snap.docs
+          .map(d => ({ uid: d.id, ...d.data() }))
+          .filter(t => t.uid !== state.user?.uid)
+          .filter(t => targetRole === 'all' || t.role === targetRole)
+          .map(t => t.token)
+          .filter(Boolean);
+        if (!tokens.length) return;
+        await fetch(PUSH_WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ tokens, title, body })
+        });
+      } catch (e) {
+        console.warn("Push error:", e);
+      }
+    }
+
+    onMessage(messaging, (payload) => {
+      const title = payload.notification?.title || 'Contigo';
+      const body = payload.notification?.body || '';
+      toast(`${title}: ${body}`);
+      if (state.role === 'admin') startAlarmLoop(true);
+      else playChimeTone(false);
+    });
 
     const I18N = {
       es: {
@@ -496,7 +518,7 @@ onMessage(messaging, (payload) => {
         addMember: '+ Añadir miembro', editMember: 'Editar miembro',
         addContact: '+ Añadir contacto', assignTo: 'Asignado a', allFamily: 'Toda la familia',
         repeatDaily: 'Repetir diariamente', dailyBadge: 'Diario',
-        del: 'Borrar', edit: 'Editar', done: 'Hecho', markDone: 'Hecho',
+        done: 'Hecho', markDone: 'Hecho',
         restore: 'Restaurar', delForever: 'Borrar definitivo', emptyTrash: 'La papelera está vacía',
         confirmDel: '¿Estás seguro de mover este elemento a la papelera?',
         confirmDelForever: '¿Borrar definitivamente? No se podrá recuperar.',
@@ -526,7 +548,7 @@ onMessage(messaging, (payload) => {
         addMember: '+ إضافة فرد جديد', editMember: 'تعديل بيانات الفرد',
         addContact: '+ إضافة جهة اتصال', assignTo: 'مخصص لـ', allFamily: 'كل العائلة',
         repeatDaily: 'يتكرر يومياً', dailyBadge: 'يومي',
-        del: 'حذف', edit: 'تعديل', done: 'مكتمل', markDone: 'تم',
+        done: 'مكتمل', markDone: 'تم',
         restore: 'استرجاع', delForever: 'حذف نهائي', emptyTrash: 'سلة المحذوفات فارغة',
         confirmDel: 'هل أنت متأكد من نقل هذا العنصر إلى سلة المحذوفات؟',
         confirmDelForever: 'هل أنت متأكد من الحذف النهائي؟ لا يمكن استرجاعه بعد ذلك.',
@@ -556,7 +578,7 @@ onMessage(messaging, (payload) => {
         addMember: '+ Add member', editMember: 'Edit member',
         addContact: '+ Add contact', assignTo: 'Assigned to', allFamily: 'All family',
         repeatDaily: 'Repeat daily', dailyBadge: 'Daily',
-        del: 'Delete', edit: 'Edit', done: 'Done', markDone: 'Done',
+        done: 'Done', markDone: 'Done',
         restore: 'Restore', delForever: 'Delete forever', emptyTrash: 'Trash is empty',
         confirmDel: 'Move this item to Trash?',
         confirmDelForever: 'Permanently delete this item?',
@@ -586,7 +608,7 @@ onMessage(messaging, (payload) => {
         addMember: '+ Aggiungi membro', editMember: 'Modifica membro',
         addContact: '+ Aggiungi contatto', assignTo: 'Assegnato a', allFamily: 'Tutta la famiglia',
         repeatDaily: 'Ripeti ogni giorno', dailyBadge: 'Ogni giorno',
-        del: 'Elimina', edit: 'Modifica', done: 'Fatto', markDone: 'Fatto',
+        done: 'Fatto', markDone: 'Fatto',
         restore: 'Ripristina', delForever: 'Elimina per sempre', emptyTrash: 'Il cestino è vuoto',
         confirmDel: 'Spostare questo elemento nel cestino?',
         confirmDelForever: 'Eliminare definitivamente?',
@@ -608,10 +630,10 @@ onMessage(messaging, (payload) => {
       authTab: 'login',
       user: null,
       needsVerification: false,
-      familyCode: localStorage.getItem('contigo-family-code') || '',
-      role: localStorage.getItem('contigo-role') || 'admin',
-      memberName: localStorage.getItem('contigo-member-name') || '',
-      userEmail: localStorage.getItem('contigo-email') || '',
+      familyCode: '',
+      role: 'admin',
+      memberName: '',
+      userEmail: '',
       familyData: null,
       tasks: [],
       members: [],
@@ -636,7 +658,6 @@ onMessage(messaging, (payload) => {
 
     const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) || I18N.es[k] || k;
 
-    // ===== صوت تنبيه أشيك (Chime للـ Help + نداء متزن للـ SOS) =====
     function unlockAudioContext() {
       try {
         if (!alarmCtx) alarmCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -681,7 +702,14 @@ onMessage(messaging, (payload) => {
       render();
     };
 
-    // فحص التذكير قبل الميعاد بساعة + التكرار اليومي
+    window.togglePwd = (inputId, btn) => {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const isHidden = inp.type === 'password';
+      inp.type = isHidden ? 'text' : 'password';
+      btn.textContent = isHidden ? '🙈' : '👁️';
+    };
+
     setInterval(async () => {
       if (!state.familyCode || !state.tasks.length) return;
       const now = new Date();
@@ -768,7 +796,6 @@ onMessage(messaging, (payload) => {
           return n.targetMember === 'all' || n.targetMember === state.memberName;
         }
         if (state.role === 'admin') return n.fromRole !== 'admin';
-        // فرد العائلة يستقبل كل ردود الأدمن (أنا في طريقي) وأي إشعار موجه له أو للجميع
         if (n.isAck && n.fromRole === 'admin') return true;
         if (n.fromName === state.memberName) return false;
         return n.targetMember === 'all' || n.targetMember === state.memberName;
@@ -844,20 +871,17 @@ onMessage(messaging, (payload) => {
         state.role = profile.role || 'admin';
         state.memberName = profile.name || user.email;
         state.userEmail = user.email;
-        localStorage.setItem('contigo-family-code', state.familyCode);
-        localStorage.setItem('contigo-role', state.role);
-        localStorage.setItem('contigo-member-name', state.memberName);
-        localStorage.setItem('contigo-email', user.email);
         subscribeFamily(state.familyCode);
-registerFcmToken();
+        registerFcmToken();
       } else {
         state.needsVerification = false;
+        state.familyCode = '';
+        state.page = 'home';
         clearListeners();
       }
       render();
     });
 
-    // ===== Actions =====
     window.setLang = (l) => {
       state.lang = l; localStorage.setItem('contigo-lang', l);
       document.documentElement.lang = l; document.documentElement.dir = I18N[l].dir; render();
@@ -873,16 +897,18 @@ registerFcmToken();
     window.toggleNotifs = () => { state.notifOpen = !state.notifOpen; renderNotifs(); };
 
     window.loginWithGoogle = async () => {
-      try { await signInWithPopup(auth, new GoogleAuthProvider()); }
-      catch { toast('❌ تعذّر تسجيل الدخول بحساب Google، حاول مجدداً'); }
+      try {
+        state.page = 'home';
+        await signInWithPopup(auth, new GoogleAuthProvider());
+      } catch { toast('❌ تعذّر تسجيل الدخول بحساب Google، حاول مجدداً'); }
     };
 
     window.handleUnifiedLogin = async (e) => {
       e.preventDefault();
       const f = new FormData(e.target);
+      const code = f.get('code').trim().toUpperCase();
       const email = f.get('email').trim();
       const pass = f.get('password');
-      const code = f.get('code').trim().toUpperCase();
       try {
         const cred = await signInWithEmailAndPassword(auth, email, pass);
         const uSnap = await getDoc(doc(db, 'users', cred.user.uid));
@@ -899,6 +925,7 @@ registerFcmToken();
           }
           await setDoc(doc(db, 'users', cred.user.uid), { name: found.name, email, role: found.role, familyCode: code });
         }
+        state.page = 'home';
         if (!cred.user.emailVerified) {
           await sendEmailVerification(cred.user);
           state.needsVerification = true; render();
@@ -906,15 +933,8 @@ registerFcmToken();
       } catch (err) {
         if (err.code === 'auth/too-many-requests') {
           toast('⏳ تم حظر المحاولات مؤقتاً لكثرة الأخطاء، انتظر قليلاً ثم حاول');
-        } else if (
-          err.code === 'auth/invalid-credential' ||
-          err.code === 'auth/wrong-password' ||
-          err.code === 'auth/user-not-found' ||
-          err.code === 'auth/invalid-email'
-        ) {
-          toast('❌ بيانات الدخول غير صحيحة (الإيميل أو كلمة المرور خطأ)');
         } else {
-          toast('❌ حدث خطأ في تسجيل الدخول، تأكد من صحة البيانات');
+          toast('❌ بيانات الدخول غير صحيحة (كود العائلة أو الإيميل أو كلمة المرور خطأ)');
         }
       }
     };
@@ -926,6 +946,7 @@ registerFcmToken();
         const cred = await createUserWithEmailAndPassword(auth, f.get('email').trim(), f.get('password'));
         await ensureUserFamily(cred.user, f.get('name'));
         await sendEmailVerification(cred.user);
+        state.page = 'home';
         state.needsVerification = true; render();
       } catch (err) {
         if (err.code === 'auth/email-already-in-use') toast('❌ هذا البريد الإلكتروني مسجل بالفعل');
@@ -949,7 +970,11 @@ registerFcmToken();
         const uSnap = await getDoc(doc(db, 'users', auth.currentUser.uid));
         const profile = uSnap.exists() ? uSnap.data() : await ensureUserFamily(auth.currentUser);
         state.familyCode = profile.familyCode; state.role = profile.role || 'admin';
-        state.memberName = profile.name; subscribeFamily(state.familyCode); render();
+        state.memberName = profile.name;
+        state.page = 'home';
+        subscribeFamily(state.familyCode);
+        registerFcmToken();
+        render();
       } else toast('⏳ لم يتم تأكيد البريد الإلكتروني بعد، افحص بريدك');
     };
     window.resendVerifyEmail = async () => {
@@ -959,10 +984,9 @@ registerFcmToken();
 
     window.logout = async () => {
       window.stopAlarmLoop(); clearListeners();
-      localStorage.removeItem('contigo-family-code'); localStorage.removeItem('contigo-role');
-      localStorage.removeItem('contigo-member-name'); localStorage.removeItem('contigo-email');
       state.familyCode = ''; state.familyData = null; state.tasks = [];
-      state.members = []; state.contacts = []; state.trash = []; state.notifs = []; state.sidebarOpen = false;
+      state.members = []; state.contacts = []; state.trash = []; state.notifs = [];
+      state.sidebarOpen = false; state.page = 'home';
       if (auth.currentUser) await signOut(auth);
       render();
     };
@@ -970,6 +994,9 @@ registerFcmToken();
     window.sendMood = async (m, note = '') => {
       state.helpNoteOpen = false;
       await pushNotif(`💬 ${state.memberName}: ${m}${note ? ' — ' + note : ''}`, 'all', m === t('help'));
+      if (m === t('help')) {
+        sendBackgroundPush('🆘 أحتاج مساعدة', `${state.memberName}: ${note || m}`, 'admin');
+      }
       toast(m); render();
     };
     window.openHelpNote = () => { state.helpNoteOpen = true; render(); };
@@ -994,6 +1021,7 @@ registerFcmToken();
             sosActive: true, sosAck: false, sosCoords: coords, sosTime: new Date().toLocaleTimeString(), sosBy: state.memberName
           });
           await pushNotif(`🚨 SOS — ${state.memberName} (${state.gpsStatus})`, 'all', true);
+          sendBackgroundPush('🚨 SOS طوارئ!', `${state.memberName} (${state.gpsStatus})`, 'admin');
           toast('🚨 SOS!');
         },
         () => { state.gpsStatus = 'GPS Error'; render(); },
@@ -1012,6 +1040,7 @@ registerFcmToken();
         targetMember: 'all', isSos: false, isAck: true, read: false, createdAt: Date.now(),
         timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
+      sendBackgroundPush('✅ رد المسؤول', `${state.memberName}: ${t('sosAckBtn')}`, 'all');
       toast('✅ تم إرسال إشعار بأنك في الطريق');
     };
 
@@ -1080,7 +1109,7 @@ registerFcmToken();
         fields.innerHTML = `
           <label>${t('nameLabel')}<input name="name" value="${existing.name||''}" required /></label>
           <label>${t('email')}<input name="email" type="email" value="${existing.email||''}" required dir="ltr" /></label>
-          ${!editId ? `<label>${t('password')}<input name="password" type="password" required minlength="6" placeholder="6 أحرف أو أرقام على الأقل" dir="ltr" /></label>` : ''}
+          ${!editId ? `<label>${t('password')}<div class="pwd-wrap"><input id="memPwd" name="password" type="password" required minlength="6" placeholder="6 أحرف أو أرقام على الأقل" dir="ltr" /><button type="button" class="pwd-eye" onclick="togglePwd('memPwd', this)">👁️</button></div></label>` : ''}
           <label>Rol / الدور<select name="role"><option value="senior" ${existing.role==='senior'?'selected':''}>👴 Senior / مسن</option><option value="child" ${existing.role==='child'?'selected':''}>🧒 Family / مرافق</option></select></label>
           <div class="grid-2">
             <label>Edad / السن<input name="age" type="number" value="${existing.age||''}" /></label>
@@ -1250,7 +1279,7 @@ registerFcmToken();
       if (state.needsVerification) {
         root.innerHTML = `
           <header class="topbar">
-            <div class="brand"><img src="icon.png" alt="Contigo" /><div><b>Contigo</b><small>${t('tagline')}</small></div></div>
+            <div class="brand"><img src="icon.png" alt="Contigo" loading="eager" fetchpriority="high" /><div><b>Contigo</b><small>${t('tagline')}</small></div></div>
             <div class="top-actions">${themeBtn}${langBar}</div>
           </header>
           <div class="auth-wrap anim-up">
@@ -1270,7 +1299,7 @@ registerFcmToken();
       if (!state.familyCode) {
         root.innerHTML = `
           <header class="topbar">
-            <div class="brand"><img src="icon.png" alt="Contigo" /><div><b>Contigo</b><small>${t('tagline')}</small></div></div>
+            <div class="brand"><img src="icon.png" alt="Contigo" loading="eager" fetchpriority="high" /><div><b>Contigo</b><small>${t('tagline')}</small></div></div>
             <div class="top-actions">${themeBtn}${langBar}</div>
           </header>
           <div class="auth-wrap anim-up">
@@ -1281,9 +1310,14 @@ registerFcmToken();
               </div>
               ${state.authTab === 'login' ? `
                 <form onsubmit="handleUnifiedLogin(event)">
-                  <label>${t('email')}<input name="email" type="email" required dir="ltr" /></label>
-                  <label>${t('password')}<input name="password" type="password" required dir="ltr" /></label>
                   <label>${t('famCode')}<input name="code" required placeholder="FAM-XXXX" dir="ltr" /></label>
+                  <label>${t('email')}<input name="email" type="email" required dir="ltr" /></label>
+                  <label>${t('password')}
+                    <div class="pwd-wrap">
+                      <input id="loginPwd" name="password" type="password" required dir="ltr" />
+                      <button type="button" class="pwd-eye" onclick="togglePwd('loginPwd', this)">👁️</button>
+                    </div>
+                  </label>
                   <button class="btn btn-primary btn-full" type="submit">${t('signIn')}</button>
                 </form>
                 <button class="btn btn-outline btn-full" style="margin-top:10px" onclick="loginWithGoogle()">🌐 ${t('googleBtn')}</button>
@@ -1292,7 +1326,12 @@ registerFcmToken();
                 <form onsubmit="handleRegister(event)">
                   <label>${t('adminName')}<input name="name" required /></label>
                   <label>${t('email')}<input name="email" type="email" required dir="ltr" /></label>
-                  <label>${t('password')}<input name="password" type="password" required minlength="6" dir="ltr" /></label>
+                  <label>${t('password')}
+                    <div class="pwd-wrap">
+                      <input id="regPwd" name="password" type="password" required minlength="6" dir="ltr" />
+                      <button type="button" class="pwd-eye" onclick="togglePwd('regPwd', this)">👁️</button>
+                    </div>
+                  </label>
                   <button class="btn btn-primary btn-full" type="submit">${t('createBtn')}</button>
                 </form>
               `}
@@ -1307,7 +1346,6 @@ registerFcmToken();
       const doneCount = state.tasks.filter(tk => tk.taken).length;
       const mapUrl = fam.sosCoords ? `https://www.google.com/maps?q=${fam.sosCoords.lat},${fam.sosCoords.lng}` : '';
 
-      // إخفاء «أفراد العائلة» و«سلة المحذوفات» عن المستخدم العادي تماماً
       const navItems = [
         ['home', '🏠', t('navHome')],
         ['tasks', '💊', t('navTasks')],
@@ -1487,7 +1525,7 @@ registerFcmToken();
         <header class="topbar">
           <div class="row" style="flex-wrap:nowrap;min-width:0">
             <button class="icon-btn" onclick="toggleSidebar()">☰</button>
-            <button class="brand" onclick="go('home')"><img src="icon.png" alt="Contigo" /><div><b>Contigo</b><small>${state.familyCode}</small></div></button>
+            <button class="brand" onclick="go('home')"><img src="icon.png" alt="Contigo" loading="eager" fetchpriority="high" /><div><b>Contigo</b><small>${state.familyCode}</small></div></button>
           </div>
           <div class="top-actions">
             ${themeBtn}
