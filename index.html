@@ -93,7 +93,6 @@
     @keyframes wmShimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
     .anim-up { animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-    /* ===== العلامة المائية ===== */
     .glass-watermark {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       padding: 8px 20px; border-radius: 999px;
@@ -389,7 +388,6 @@
   </style>
 </head>
 <body>
-  <!-- Splash Screen -->
   <div id="splashScreen">
     <img class="splash-logo" src="icon.png" alt="Contigo Logo" />
     <div class="splash-title">Contigo</div>
@@ -401,7 +399,6 @@
   <div id="notifDropdown" class="notif-dropdown"></div>
   <div id="root"></div>
 
-  <!-- Modal -->
   <div class="modal-bg" id="modalBg" onclick="window.closeModal()">
     <form class="modal" onclick="event.stopPropagation()" onsubmit="window.handleModal(event)">
       <h3 id="modalTitle" style="margin-bottom:10px;color:var(--primary)"></h3>
@@ -449,7 +446,6 @@
       navigator.serviceWorker.register('sw.js').then(r => { swReg = r; }).catch(() => {});
     }
 
-    // ===== اللغات الـ 4 =====
     const I18N = {
       es: {
         dir: 'ltr',
@@ -478,7 +474,7 @@
         verifyDesc: 'Hemos enviado un enlace de verificación a tu correo. Ábrelo y pulsa el botón para entrar.',
         verifyBtn: 'Ya verifiqué, entrar ahora', resendBtn: 'Reenviar enlace',
         sosTitle: 'Emergencia GPS (SOS)', sosBtn: 'Enviar alerta SOS ahora',
-        sosStopAlarm: 'Silenciar alarma y atender', sosAckBtn: 'Voy en camino / Enterado',
+        sosStopAlarm: 'Silenciar alerta', sosAckBtn: 'Voy en camino / Enterado',
         medicalId: 'Ficha Médica de Emergencia (Medical ID)', editMedical: 'Editar Ficha Médica'
       },
       ar: {
@@ -508,7 +504,7 @@
         verifyDesc: 'أرسلنا رابط تفعيل إلى بريدك. افتحه (أو مجلد Spam) ثم اضغط الزر بالأسفل للدخول فوراً.',
         verifyBtn: 'تم التأكيد، دخول الآن', resendBtn: 'إعادة إرسال الرابط',
         sosTitle: 'نداء الطوارئ (SOS)', sosBtn: 'إرسال نداء استغاثة الآن',
-        sosStopAlarm: 'إيقاف صوت الإنذار الآن', sosAckBtn: 'أنا في طريقي / شفت التنبيه',
+        sosStopAlarm: 'كتم الصوت (تم الاستلام)', sosAckBtn: 'أنا في طريقي / شفت التنبيه',
         medicalId: 'بطاقة البيانات الطبية للطوارئ (Medical ID)', editMedical: '✏️ تعديل البيانات الطبية'
       },
       en: {
@@ -538,7 +534,7 @@
         verifyDesc: 'We sent a verification link to your email. Click it, then press the button below to continue.',
         verifyBtn: 'I verified, enter now', resendBtn: 'Resend link',
         sosTitle: 'GPS Emergency (SOS)', sosBtn: 'Send SOS alert now',
-        sosStopAlarm: 'Stop alarm & check', sosAckBtn: 'On my way / Seen',
+        sosStopAlarm: 'Mute alert', sosAckBtn: 'On my way / Seen',
         medicalId: 'Emergency Medical ID', editMedical: 'Edit Medical ID'
       },
       it: {
@@ -568,7 +564,7 @@
         verifyDesc: 'Abbiamo inviato un link alla tua email. Aprilo e premi il pulsante per entrare.',
         verifyBtn: 'Verificato, entra ora', resendBtn: 'Reinvia link',
         sosTitle: 'Emergenza GPS (SOS)', sosBtn: 'Invia allerta SOS ora',
-        sosStopAlarm: 'Ferma allarme', sosAckBtn: 'Sto arrivando / Visto',
+        sosStopAlarm: 'Silenzia avviso', sosAckBtn: 'Sto arrivando / Visto',
         medicalId: 'Scheda Medica di Emergenza (Medical ID)', editMedical: 'Modifica Scheda Medica'
       }
     };
@@ -605,29 +601,53 @@
     let lastNotifId = null;
     let alarmCtx = null;
     let alarmInterval = null;
+    let isAlarmMuted = false;
 
     const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) || I18N.es[k] || k;
 
-    function startAlarmLoop() {
-      if (alarmInterval) return;
-      const playBeep = () => {
-        try {
-          if (!alarmCtx) alarmCtx = new (window.AudioContext || window.webkitAudioContext)();
+    // ===== صوت تنبيه أشيك (Chime للـ Help + نداء متزن للـ SOS) =====
+    function unlockAudioContext() {
+      try {
+        if (!alarmCtx) alarmCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (alarmCtx.state === 'suspended') alarmCtx.resume();
+      } catch {}
+    }
+    document.addEventListener('pointerdown', unlockAudioContext, { passive: true });
+
+    function playChimeTone(isEmergency = true) {
+      try {
+        unlockAudioContext();
+        if (!alarmCtx || isAlarmMuted) return;
+        const now = alarmCtx.currentTime;
+        const freqs = isEmergency ? [523.25, 659.25, 783.99] : [440, 554.37];
+        freqs.forEach((f, idx) => {
           const osc = alarmCtx.createOscillator();
           const gain = alarmCtx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(880, alarmCtx.currentTime);
-          gain.gain.setValueAtTime(0.18, alarmCtx.currentTime);
-          osc.connect(gain); gain.connect(alarmCtx.destination);
-          osc.start(); osc.stop(alarmCtx.currentTime + 0.45);
-        } catch {}
-      };
-      playBeep();
-      alarmInterval = setInterval(playBeep, 900);
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.14);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.14 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.48);
+          osc.connect(gain);
+          gain.connect(alarmCtx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.5);
+        });
+      } catch {}
     }
+
+    function startAlarmLoop(isEmergency = true) {
+      isAlarmMuted = false;
+      if (alarmInterval) return;
+      playChimeTone(isEmergency);
+      alarmInterval = setInterval(() => playChimeTone(isEmergency), 2200);
+    }
+
     window.stopAlarmLoop = () => {
+      isAlarmMuted = true;
       if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
-      toast('✅');
+      toast('🔇 تم كتم صوت التنبيه');
+      render();
     };
 
     // فحص التذكير قبل الميعاد بساعة + التكرار اليومي
@@ -666,6 +686,7 @@
     async function requestCorePermissionsOnGesture() {
       if (permsRequestedOnce) return;
       permsRequestedOnce = true;
+      unlockAudioContext();
       if ('Notification' in window && Notification.permission === 'default') {
         try { await Notification.requestPermission(); } catch {}
       }
@@ -704,7 +725,7 @@
       if (!state.familyCode) return;
       await addDoc(collection(db, 'families', state.familyCode, 'notifications'), {
         text, fromRole: state.role, fromName: state.memberName,
-        targetMember, isSos, read: false, createdAt: Date.now(),
+        targetMember, isSos, isAck: false, read: false, createdAt: Date.now(),
         timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
     }
@@ -716,6 +737,8 @@
           return n.targetMember === 'all' || n.targetMember === state.memberName;
         }
         if (state.role === 'admin') return n.fromRole !== 'admin';
+        // فرد العائلة يستقبل كل ردود الأدمن (أنا في طريقي) وأي إشعار موجه له أو للجميع
+        if (n.isAck && n.fromRole === 'admin') return true;
         if (n.fromName === state.memberName) return false;
         return n.targetMember === 'all' || n.targetMember === state.memberName;
       });
@@ -728,8 +751,8 @@
         if (snap.exists()) {
           const data = snap.data();
           state.familyData = data;
-          if (data.sosActive && state.role === 'admin') startAlarmLoop();
-          if (!data.sosActive) window.stopAlarmLoop();
+          if (data.sosActive && state.role === 'admin') startAlarmLoop(true);
+          if (!data.sosActive && alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
           render();
         }
       }));
@@ -750,7 +773,8 @@
         const mine = filterMyNotifs(all);
         if (mine.length > 0 && lastNotifId && mine[0].id !== lastNotifId && !mine[0].read) {
           sendDeviceNotification('Contigo', mine[0].text);
-          if (mine[0].isSos && state.role === 'admin') startAlarmLoop();
+          if (mine[0].isSos && state.role === 'admin') startAlarmLoop(true);
+          else if (mine[0].isAck && state.role !== 'admin') playChimeTone(false);
         }
         if (mine.length > 0) lastNotifId = mine[0].id;
         state.notifs = mine;
@@ -947,22 +971,26 @@
 
     window.ackSOS = async () => {
       window.stopAlarmLoop();
-      await updateDoc(doc(db, 'families', state.familyCode), { sosAck: true, sosActive: false });
-      await pushNotif(`✅ ${state.memberName}: ${t('sosAckBtn')}`);
+      await updateDoc(doc(db, 'families', state.familyCode), {
+        sosAck: true, sosActive: false, lastAckAt: Date.now(), lastAckBy: state.memberName
+      });
+      await addDoc(collection(db, 'families', state.familyCode, 'notifications'), {
+        text: `✅ ${state.memberName}: ${t('sosAckBtn')}`,
+        fromRole: 'admin', fromName: state.memberName,
+        targetMember: 'all', isSos: false, isAck: true, read: false, createdAt: Date.now(),
+        timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      toast('✅ تم إرسال إشعار بأنك في الطريق');
     };
 
-    // ===== الحذف الآمن (تأكيد + نقل لسلة المحذوفات) =====
     window.moveToTrash = async (col, id) => {
       if (!confirm(t('confirmDel'))) return;
       const ref = doc(db, 'families', state.familyCode, col, id);
       const snap = await getDoc(ref);
       if (snap.exists()) {
         await addDoc(collection(db, 'families', state.familyCode, 'trash'), {
-          originalCol: col,
-          originalId: id,
-          data: snap.data(),
-          deletedAt: Date.now(),
-          deletedBy: state.memberName
+          originalCol: col, originalId: id, data: snap.data(),
+          deletedAt: Date.now(), deletedBy: state.memberName
         });
         await deleteDoc(ref);
         toast('🗑️ تم النقل إلى سلة المحذوفات');
@@ -981,14 +1009,12 @@
       toast('✅ تم الحذف نهائياً');
     };
 
-    // ===== Calendar controls =====
     window.changeMonth = (delta) => {
       state.calDate = new Date(state.calDate.getFullYear(), state.calDate.getMonth() + delta, 1);
       render();
     };
     window.selectCalDay = (dateStr) => { state.selectedCalDay = dateStr; render(); };
 
-    // ===== Modals =====
     window.openModal = (type, editId = null) => {
       state.modalType = type; state.editId = editId;
       document.getElementById('modalCancelBtn').textContent = t('cancel');
@@ -1097,10 +1123,8 @@
       } else if (state.modalType === 'medical') {
         await updateDoc(doc(db, 'families', state.familyCode), {
           medicalId: {
-            blood: f.get('blood') || '',
-            condition: f.get('condition') || '',
-            allergies: f.get('allergies') || '',
-            meds: f.get('meds') || '',
+            blood: f.get('blood') || '', condition: f.get('condition') || '',
+            allergies: f.get('allergies') || '', meds: f.get('meds') || '',
             notes: f.get('notes') || ''
           }
         });
@@ -1191,7 +1215,6 @@
       const langBar = getLangSelectHTML();
       const themeBtn = `<button class="icon-btn" onclick="toggleTheme()">${state.theme==='dark'?'☀️':'🌙'}</button>`;
 
-      // 1) تأكيد الإيميل
       if (state.needsVerification) {
         root.innerHTML = `
           <header class="topbar">
@@ -1212,7 +1235,6 @@
         return;
       }
 
-      // 2) الدخول الموحد
       if (!state.familyCode) {
         root.innerHTML = `
           <header class="topbar">
@@ -1248,20 +1270,20 @@
         return;
       }
 
-      // 3) لوحة التحكم
       const fam = state.familyData || { sosActive: false, medicalId: {} };
       const unreadCount = state.notifs.filter(n => !n.read).length;
       const doneCount = state.tasks.filter(tk => tk.taken).length;
       const mapUrl = fam.sosCoords ? `https://www.google.com/maps?q=${fam.sosCoords.lat},${fam.sosCoords.lng}` : '';
 
+      // إخفاء «أفراد العائلة» و«سلة المحذوفات» عن المستخدم العادي تماماً
       const navItems = [
         ['home', '🏠', t('navHome')],
         ['tasks', '💊', t('navTasks')],
         ['calendar', '📅', t('navCal')],
-        ['members', '👥', t('navMembers')],
+        ...(state.role === 'admin' ? [['members', '👥', t('navMembers')]] : []),
         ['contacts', '📞', t('navContacts')],
         ['emergency', '🚨', t('navSos')],
-        ['trash', '🗑️', `${t('navTrash')} (${state.trash.length})`]
+        ...(state.role === 'admin' ? [['trash', '🗑️', `${t('navTrash')} (${state.trash.length})`]] : [])
       ];
 
       let body = '';
@@ -1308,7 +1330,7 @@
         }
         body += `
           <section class="grid-3 anim-up">
-            <div class="stat-card"><small>${t('members')}</small><h3>${state.members.length}</h3></div>
+            ${state.role === 'admin' ? `<div class="stat-card"><small>${t('members')}</small><h3>${state.members.length}</h3></div>` : ''}
             <div class="stat-card"><small>${t('tasks')}</small><h3>${state.tasks.length}</h3><small style="color:var(--success)">${t('completed')}: ${doneCount}</small></div>
             <div class="stat-card"><small>${t('famCode')}</small><h3 style="color:var(--primary)">${state.familyCode}</h3></div>
           </section>
@@ -1341,11 +1363,11 @@
           </div>`;
       } else if (state.page === 'calendar') {
         body += `<h2 style="margin-bottom:12px">📅 ${t('navCal')}</h2>${renderCalendarHTML()}`;
-      } else if (state.page === 'members') {
+      } else if (state.page === 'members' && state.role === 'admin') {
         body += `
           <div class="row" style="justify-content:space-between;margin-bottom:12px">
             <h2>👨‍👩‍👧‍👦 ${t('navMembers')}</h2>
-            ${state.role==='admin'?`<button class="btn btn-primary" onclick="openModal('member')">${t('addMember')}</button>`:''}
+            <button class="btn btn-primary" onclick="openModal('member')">${t('addMember')}</button>
           </div>
           <div class="card">
             <p style="color:var(--muted);font-size:13px;margin-bottom:10px">${t('famCode')}: <b style="color:var(--primary)">${state.familyCode}</b></p>
@@ -1362,10 +1384,8 @@
                     ${m.condition ? `<span class="health-pill" style="background:rgba(225,29,72,0.14);color:#e11d48">${m.condition}</span>` : ''}
                   </div>
                 </div>
-                ${state.role==='admin'?`
-                  <button class="btn btn-outline" onclick="openModal('member','${m.id}')">✏️</button>
-                  <button class="btn btn-outline" onclick="moveToTrash('members','${m.id}')">🗑️</button>
-                `:''}
+                <button class="btn btn-outline" onclick="openModal('member','${m.id}')">✏️</button>
+                <button class="btn btn-outline" onclick="moveToTrash('members','${m.id}')">🗑️</button>
               </div>`).join('') || `<p style="text-align:center;color:var(--muted)">—</p>`}
           </div>`;
       } else if (state.page === 'contacts') {
@@ -1414,7 +1434,7 @@
             ${med.notes ? `<p style="margin-top:6px;font-size:13px;color:var(--muted)"><b>📝</b> ${med.notes}</p>` : ''}
             ${!med.blood && !med.condition && !med.allergies && !med.meds ? `<p style="color:var(--muted);font-size:13px">—</p>` : ''}
           </div>`;
-      } else if (state.page === 'trash') {
+      } else if (state.page === 'trash' && state.role === 'admin') {
         body += `
           <h2 style="margin-bottom:12px">🗑️ ${t('navTrash')}</h2>
           <div class="card">
