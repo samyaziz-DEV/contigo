@@ -410,7 +410,7 @@
     <img class="splash-logo" src="icon.png" alt="Contigo Logo" loading="eager" fetchpriority="high" decoding="sync" />
     <div class="splash-title">Contigo</div>
     <div class="splash-sub" id="splashTagline">Cuidado que te acerca a quienes amas, siempre</div>
-    <div class="glass-watermark light">✨ Powered by Samy Aziz V2</div>
+    <div class="glass-watermark light">✨ Powered by Samy Aziz</div>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -501,7 +501,6 @@
             PushNotifications.addListener('registration', async (tokenObj) => {
               const token = tokenObj.value;
               if (!token) return;
-              console.log('Android FCM Token:', token);
               try {
                 await setDoc(doc(db, 'families', state.familyCode, 'tokens', state.user.uid), {
                   token, role: state.role, name: state.memberName, platform: 'android', updatedAt: Date.now()
@@ -606,7 +605,7 @@
         addMember: '+ Añadir miembro', editMember: 'Editar miembro',
         addContact: '+ Añadir contacto', assignTo: 'Asignado a', allFamily: 'Toda la familia',
         repeatDaily: 'Repetir diariamente', dailyBadge: 'Diario',
-        done: 'Hecho', markDone: 'Hecho',
+        done: 'Hecho', markDone: 'Hecho', undoBtn: 'Deshacer', lastSeen: 'Última vez',
         restore: 'Restaurar', delForever: 'Borrar definitivo', emptyTrash: 'La papelera está vacía',
         confirmDel: '¿Estás seguro de mover este elemento a la papelera?',
         confirmDelForever: '¿Borrar definitivamente? No se podrá recuperar.',
@@ -616,7 +615,7 @@
         verifyBtn: 'Ya verifiqué, entrar ahora', resendBtn: 'Reenviar enlace',
         sosTitle: 'Emergencia GPS (SOS)', sosBtn: 'Enviar alerta SOS ahora',
         sosStopAlarm: 'Silenciar alerta', sosAckBtn: 'Voy en camino / Enterado',
-        medicalId: 'Ficha Médica de Emergencia (Medical ID)', editMedical: 'Editar Ficha Médica'
+        medicalId: 'Ficha Médica de Emergencia (Medical ID)', editMedical: 'Editar Ficha Médica', shareMedical: 'Compartir por WhatsApp'
       },
       ar: {
         dir: 'rtl',
@@ -637,7 +636,7 @@
         addMember: '+ إضافة فرد جديد', editMember: 'تعديل بيانات الفرد',
         addContact: '+ إضافة جهة اتصال', assignTo: 'مخصص لـ', allFamily: 'كل العائلة',
         repeatDaily: 'يتكرر يومياً', dailyBadge: 'يومي',
-        done: 'مكتمل', markDone: 'تم',
+        done: 'مكتمل', markDone: 'تم', undoBtn: 'تراجع', lastSeen: 'آخر نشاط',
         restore: 'استرجاع', delForever: 'حذف نهائي', emptyTrash: 'سلة المحذوفات فارغة',
         confirmDel: 'هل أنت متأكد من نقل هذا العنصر إلى سلة المحذوفات؟',
         confirmDelForever: 'هل أنت متأكد من الحذف النهائي؟ لا يمكن استرجاعه بعد ذلك.',
@@ -647,7 +646,7 @@
         verifyBtn: 'تم التأكيد، دخول الآن', resendBtn: 'إعادة إرسال الرابط',
         sosTitle: 'نداء الطوارئ (SOS)', sosBtn: 'إرسال نداء استغاثة الآن',
         sosStopAlarm: 'كتم الصوت (تم الاستلام)', sosAckBtn: 'أنا في طريقي / شفت التنبيه',
-        medicalId: 'بطاقة البيانات الطبية للطوارئ (Medical ID)', editMedical: '✏️ تعديل البيانات الطبية'
+        medicalId: 'بطاقة البيانات الطبية للطوارئ (Medical ID)', editMedical: '✏️ تعديل البيانات الطبية', shareMedical: 'مشاركة واتساب'
       },
       en: {
         dir: 'ltr',
@@ -668,7 +667,7 @@
         addMember: '+ Add member', editMember: 'Edit member',
         addContact: '+ Add contact', assignTo: 'Assigned to', allFamily: 'All family',
         repeatDaily: 'Repeat daily', dailyBadge: 'Daily',
-        done: 'Done', markDone: 'Done',
+        done: 'Done', markDone: 'Done', undoBtn: 'Undo', lastSeen: 'Last active',
         restore: 'Restore', delForever: 'Delete forever', emptyTrash: 'Trash is empty',
         confirmDel: 'Move this item to Trash?',
         confirmDelForever: 'Permanently delete this item?',
@@ -678,7 +677,7 @@
         verifyBtn: 'I verified, enter now', resendBtn: 'Resend link',
         sosTitle: 'GPS Emergency (SOS)', sosBtn: 'Send SOS alert now',
         sosStopAlarm: 'Mute alert', sosAckBtn: 'On my way / Seen',
-        medicalId: 'Emergency Medical ID', editMedical: 'Edit Medical ID'
+        medicalId: 'Emergency Medical ID', editMedical: 'Edit Medical ID', shareMedical: 'Share via WhatsApp'
       },
       it: {
         dir: 'ltr',
@@ -699,7 +698,7 @@
         addMember: '+ Aggiungi membro', editMember: 'Modifica membro',
         addContact: '+ Aggiungi contatto', assignTo: 'Assegnato a', allFamily: 'Tutta la famiglia',
         repeatDaily: 'Ripeti ogni giorno', dailyBadge: 'Ogni giorno',
-        done: 'Fatto', markDone: 'Fatto',
+        done: 'Fatto', markDone: 'Fatto', undoBtn: 'Annulla', lastSeen: 'Ultimo accesso',
         restore: 'Ripristina', delForever: 'Elimina per sempre', emptyTrash: 'Il cestino è vuoto',
         confirmDel: 'Spostare questo elemento nel cestino?',
         confirmDelForever: 'Eliminare definitivamente?',
@@ -709,7 +708,7 @@
         verifyBtn: 'Verificato, entra ora', resendBtn: 'Reinvia link',
         sosTitle: 'Emergenza GPS (SOS)', sosBtn: 'Invia allerta SOS ora',
         sosStopAlarm: 'Silenzia avviso', sosAckBtn: 'Sto arrivando / Visto',
-        medicalId: 'Scheda Medica di Emergenza (Medical ID)', editMedical: 'Modifica Scheda Medica'
+        medicalId: 'Scheda Medica di Emergenza (Medical ID)', editMedical: 'Modifica Scheda Medica', shareMedical: 'Condividi WhatsApp'
       }
     };
 
@@ -760,16 +759,17 @@
     function playChimeTone(isEmergency = true) {
       try {
         unlockAudioContext();
+        if (isEmergency && navigator.vibrate) navigator.vibrate([400, 150, 400]);
         if (!alarmCtx || isAlarmMuted) return;
         const now = alarmCtx.currentTime;
-        const freqs = isEmergency ? [523.25, 659.25, 783.99] : [440, 554.37];
+        const freqs = isEmergency ? [659.25, 880, 659.25, 880] : [440, 554.37];
         freqs.forEach((f, idx) => {
           const osc = alarmCtx.createOscillator();
           const gain = alarmCtx.createGain();
-          osc.type = 'sine';
+          osc.type = isEmergency ? 'triangle' : 'sine';
           osc.frequency.setValueAtTime(f, now + idx * 0.14);
           gain.gain.setValueAtTime(0.001, now + idx * 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.14 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(isEmergency ? 0.35 : 0.22, now + idx * 0.14 + 0.04);
           gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.48);
           osc.connect(gain);
           gain.connect(alarmCtx.destination);
@@ -792,6 +792,19 @@
       toast('🔇 تم كتم صوت التنبيه');
       render();
     };
+
+    async function updateLastSeen() {
+      try {
+        if (!state.familyCode || !state.user || state.role === 'admin') return;
+        const snap = await getDocs(collection(db, 'families', state.familyCode, 'members'));
+        const match = snap.docs.find(d => d.data().uid === state.user.uid || (d.data().email || '').toLowerCase() === (state.userEmail || '').toLowerCase());
+        if (match) {
+          await updateDoc(doc(db, 'families', state.familyCode, 'members', match.id), {
+            lastSeen: Date.now()
+          });
+        }
+      } catch {}
+    }
 
     window.togglePwd = (inputId, btn) => {
       const inp = document.getElementById(inputId);
@@ -821,6 +834,7 @@
           const target = tk.assignedTo || 'all';
           if (state.role === 'admin' || target === 'all' || target === state.memberName) {
             sendDeviceNotification('Contigo ⏰', `${tk.name} — ${tk.time}`);
+            await sendBackgroundPush('Contigo ⏰', `${tk.name} — ${tk.time}`, 'all');
             await updateDoc(doc(db, 'families', state.familyCode, 'meds', tk.id), { preAlertSentDate: today });
             await addDoc(collection(db, 'families', state.familyCode, 'notifications'), {
               text: `⏰ ${tk.name} (${tk.time}) — ${target === 'all' ? t('allFamily') : target}`,
@@ -979,6 +993,7 @@
         localStorage.setItem('contigo-email', user.email);
         subscribeFamily(state.familyCode);
         registerFcmToken();
+        updateLastSeen();
       } else {
         state.needsVerification = false;
         state.familyCode = '';
@@ -1120,6 +1135,7 @@
         state.page = 'home';
         subscribeFamily(state.familyCode);
         registerFcmToken();
+        updateLastSeen();
         render();
       } else toast('⏳ لم يتم تأكيد البريد الإلكتروني بعد، افحص بريدك');
     };
@@ -1141,6 +1157,7 @@
 
     window.sendMood = async (m, note = '') => {
       state.helpNoteOpen = false;
+      updateLastSeen();
       await pushNotif(`💬 ${state.memberName}: ${m}${note ? ' — ' + note : ''}`, 'all', m === t('help'));
       if (m === t('help')) {
         sendBackgroundPush('🆘 أحتاج مساعدة', `${state.memberName}: ${note || m}`, 'admin');
@@ -1159,22 +1176,58 @@
       await pushNotif(`${TASK_ICONS[type] || '💊'} ✅ ${name} (${state.memberName})`);
     };
 
-    window.triggerSOS = () => {
+    window.undoTaskDone = async (id) => {
+      await updateDoc(doc(db, 'families', state.familyCode, 'meds', id), { taken: false });
+      toast('↩️');
+    };
+
+    window.shareMedicalWA = () => {
+      const med = (state.familyData && state.familyData.medicalId) || {};
+      const lines = [
+        `🩺 *${t('medicalId')}* — ${state.familyCode}`,
+        med.blood ? `🩸 ${med.blood}` : '',
+        med.condition ? `⚠️ ${med.condition}` : '',
+        med.allergies ? `🚫 ${med.allergies}` : '',
+        med.meds ? `💊 ${med.meds}` : '',
+        med.notes ? `📝 ${med.notes}` : ''
+      ].filter(Boolean).join('\n');
+      window.open(`https://wa.me/?text=${encodeURIComponent(lines)}`, '_blank');
+    };
+
+    async function getCurrentCoords() {
+      if (isNativeAndroid()) {
+        const Geolocation = window.Capacitor?.Plugins?.Geolocation;
+        if (Geolocation) {
+          const pos = await Geolocation.getCurrentPosition({ enableHighAccuracy: true, timeout: 10000 });
+          return { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        }
+      }
+      return new Promise((resolve, reject) => {
+        if (!navigator.geolocation) return reject(new Error('No GPS'));
+        navigator.geolocation.getCurrentPosition(
+          (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+          (err) => reject(err),
+          { enableHighAccuracy: true, timeout: 10000 }
+        );
+      });
+    }
+
+    window.triggerSOS = async () => {
       state.gpsStatus = '...'; render();
-      navigator.geolocation?.getCurrentPosition(
-        async (pos) => {
-          const coords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-          state.gpsStatus = `${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}`;
-          await updateDoc(doc(db, 'families', state.familyCode), {
-            sosActive: true, sosAck: false, sosCoords: coords, sosTime: new Date().toLocaleTimeString(), sosBy: state.memberName
-          });
-          await pushNotif(`🚨 SOS — ${state.memberName} (${state.gpsStatus})`, 'all', true);
-          sendBackgroundPush('🚨 SOS طوارئ!', `${state.memberName} (${state.gpsStatus})`, 'admin');
-          toast('🚨 SOS!');
-        },
-        () => { state.gpsStatus = 'GPS Error'; render(); },
-        { enableHighAccuracy: true }
-      );
+      try {
+        const coords = await getCurrentCoords();
+        state.gpsStatus = `${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}`;
+        await updateDoc(doc(db, 'families', state.familyCode), {
+          sosActive: true, sosAck: false, sosCoords: coords, sosTime: new Date().toLocaleTimeString(), sosBy: state.memberName
+        });
+        await pushNotif(`🚨 SOS — ${state.memberName} (${state.gpsStatus})`, 'all', true);
+        sendBackgroundPush('🚨 SOS طوارئ!', `${state.memberName} (${state.gpsStatus})`, 'admin');
+        if (navigator.vibrate) navigator.vibrate([500, 150, 500]);
+        toast('🚨 SOS!');
+      } catch {
+        state.gpsStatus = 'GPS Error';
+        render();
+      }
     };
 
     window.ackSOS = async () => {
@@ -1590,7 +1643,7 @@
                   <b>${tk.name}</b> ${tk.repeatDaily?`<span class="health-pill">🔁 ${t('dailyBadge')}</span>`:''}
                   <small style="display:block;color:var(--muted)">🕒 ${tk.time} ${tk.date?`| 📅 ${tk.date}`:''} | 👤 ${tk.assignedTo==='all'?t('allFamily'):(tk.assignedTo||t('allFamily'))}</small>
                 </div>
-                ${!tk.taken ? `<button class="btn btn-success" onclick="markTaskDone('${tk.id}','${tk.name}','${tk.type||'med'}')">${t('markDone')}</button>` : `<span style="color:var(--success);font-weight:800">${t('done')}</span>`}
+                ${!tk.taken ? `<button class="btn btn-success" onclick="markTaskDone('${tk.id}','${tk.name}','${tk.type||'med'}')">${t('markDone')}</button>` : `<span style="color:var(--success);font-weight:800">${t('done')}</span> <button class="btn btn-outline" style="padding:6px 10px" title="${t('undoBtn')}" onclick="undoTaskDone('${tk.id}')">↩️</button>`}
                 ${state.role==='admin'?`
                   <button class="btn btn-outline" onclick="openModal('task','${tk.id}')">✏️</button>
                   <button class="btn btn-outline" onclick="moveToTrash('meds','${tk.id}')">🗑️</button>
@@ -1612,6 +1665,7 @@
                 <div class="avatar">${m.role==='senior'?'👴':'🧒'}</div>
                 <div class="grow">
                   <b>${m.name}</b> <small style="color:var(--muted)">(${m.email || ''})</small>
+                  ${m.lastSeen ? `<small style="display:block;color:var(--primary);font-size:11px;font-weight:700">🕒 ${t('lastSeen')}: ${new Date(m.lastSeen).toLocaleString()}</small>` : ''}
                   <div class="health-pills">
                     ${m.age ? `<span class="health-pill">${m.age}</span>` : ''}
                     ${m.weight ? `<span class="health-pill">${m.weight} kg</span>` : ''}
@@ -1659,7 +1713,10 @@
           <div class="card">
             <div class="row" style="justify-content:space-between;margin-bottom:10px">
               <h3 style="color:var(--primary)">🩺 ${t('medicalId')}</h3>
-              <button class="btn btn-soft" onclick="openModal('medical')">${t('editMedical')}</button>
+              <div class="row">
+                <button class="btn btn-whatsapp" onclick="shareMedicalWA()">💬 ${t('shareMedical')}</button>
+                <button class="btn btn-soft" onclick="openModal('medical')">${t('editMedical')}</button>
+              </div>
             </div>
             <div class="health-pills">
               ${med.blood ? `<span class="health-pill">🩸 ${med.blood}</span>` : ''}
