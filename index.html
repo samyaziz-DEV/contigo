@@ -466,14 +466,73 @@
     const VAPID_KEY = "BF-RjsMQs1DWmp-edq7y3E2X-4aa3-P9bjOSMVZfiHDsU0Mvtt2U02I3HBKOnYThdMOFx3_SlxsCCcHOIYbScP8";
     const PUSH_WORKER_URL = "https://contigo-push.samyaziz456.workers.dev";
 
+    const isNativeAndroid = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+
     let swReg = null;
-    if ('serviceWorker' in navigator) {
+    if (!isNativeAndroid() && 'serviceWorker' in navigator) {
       navigator.serviceWorker.register('firebase-messaging-sw.js').then(r => { swReg = r; }).catch(() => {});
     }
 
+    let pushListenersAdded = false;
     async function registerFcmToken() {
       try {
-        if (!('Notification' in window) || !state.familyCode || !state.user) return;
+        if (!state.familyCode || !state.user) return;
+
+        // 1) تطبيق الأندرويد الأصلي (Capacitor)
+        if (isNativeAndroid()) {
+          const PushNotifications = window.Capacitor?.Plugins?.PushNotifications;
+          if (!PushNotifications) {
+            console.warn('Capacitor PushNotifications plugin not found');
+            return;
+          }
+
+          let permStatus = await PushNotifications.checkPermissions();
+          if (permStatus.receive === 'prompt') {
+            permStatus = await PushNotifications.requestPermissions();
+          }
+          if (permStatus.receive !== 'granted') {
+            console.warn('تم رفض إذن الإشعارات على أندرويد');
+            return;
+          }
+
+          if (!pushListenersAdded) {
+            pushListenersAdded = true;
+
+            PushNotifications.addListener('registration', async (tokenObj) => {
+              const token = tokenObj.value;
+              if (!token) return;
+              console.log('Android FCM Token:', token);
+              try {
+                await setDoc(doc(db, 'families', state.familyCode, 'tokens', state.user.uid), {
+                  token, role: state.role, name: state.memberName, platform: 'android', updatedAt: Date.now()
+                }, { merge: true });
+                await setDoc(doc(db, 'users', state.user.uid), {
+                  fcmToken: token
+                }, { merge: true });
+              } catch (e) {
+                console.warn('Save token error:', e);
+              }
+            });
+
+            PushNotifications.addListener('registrationError', (err) => {
+              console.warn('Native Push registration error:', err);
+            });
+
+            PushNotifications.addListener('pushNotificationReceived', (notification) => {
+              const title = notification.title || 'Contigo';
+              const body = notification.body || '';
+              toast(`${title}: ${body}`);
+              if (state.role === 'admin') startAlarmLoop(true);
+              else playChimeTone(false);
+            });
+          }
+
+          await PushNotifications.register();
+          return;
+        }
+
+        // 2) متصفح الويب (PWA)
+        if (!('Notification' in window)) return;
         const perm = await Notification.requestPermission();
         if (perm !== 'granted') return;
         const reg = await navigator.serviceWorker.register('firebase-messaging-sw.js');
@@ -481,7 +540,10 @@
         const token = await getToken(messaging, { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
         if (token) {
           await setDoc(doc(db, 'families', state.familyCode, 'tokens', state.user.uid), {
-            token, role: state.role, name: state.memberName, updatedAt: Date.now()
+            token, role: state.role, name: state.memberName, platform: 'web', updatedAt: Date.now()
+          }, { merge: true });
+          await setDoc(doc(db, 'users', state.user.uid), {
+            fcmToken: token
           }, { merge: true });
         }
       } catch (err) {
@@ -775,8 +837,19 @@
       if (permsRequestedOnce) return;
       permsRequestedOnce = true;
       unlockAudioContext();
-      if ('Notification' in window && Notification.permission === 'default') {
-        try { await Notification.requestPermission(); } catch {}
+      if (isNativeAndroid()) {
+        try {
+          const PushNotifications = window.Capacitor?.Plugins?.PushNotifications;
+          if (PushNotifications) await PushNotifications.requestPermissions();
+        } catch {}
+        try {
+          const Geolocation = window.Capacitor?.Plugins?.Geolocation;
+          if (Geolocation) await Geolocation.requestPermissions();
+        } catch {}
+      } else {
+        if ('Notification' in window && Notification.permission === 'default') {
+          try { await Notification.requestPermission(); } catch {}
+        }
       }
       if ('geolocation' in navigator) {
         navigator.geolocation.getCurrentPosition(() => {}, () => {}, { enableHighAccuracy: false, timeout: 8000 });
