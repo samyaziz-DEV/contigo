@@ -152,6 +152,13 @@
     .brand img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
     .brand b { font-size: 1.12rem; font-weight: 800; }
 
+    .lang-select {
+      border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text);
+      border-radius: 12px; padding: 7px 10px; font-size: 0.8rem; font-weight: 700; width: auto;
+      backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+      box-shadow: var(--glass-highlight), 0 4px 12px rgba(0,0,0,0.05);
+    }
+
     .icon-btn {
       position: relative; width: 40px; height: 40px; border-radius: 14px;
       border: 1px solid var(--glass-border);
@@ -229,7 +236,7 @@
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       color: var(--primary); font-weight: 800; letter-spacing: 0.6px; font-size: 0.88rem;
     }
-    .sidebar-footer { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    .sidebar-footer { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; align-items: center; }
 
     .notif-dropdown {
       position: fixed; top: calc(70px + var(--safe-top)); inset-inline-end: 14px;
@@ -247,7 +254,7 @@
     .notif-item small { display: block; color: var(--muted); margin-top: 4px; font-size: 0.72rem; }
 
     .main-container { max-width: 720px; width: 100%; margin: 0 auto; padding: 18px 14px calc(106px + var(--safe-bottom)); flex: 1; }
-    .auth-wrap { max-width: 420px; width: 100%; margin: 24px auto; padding: 0 16px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .auth-wrap { max-width: 420px; width: 100%; margin: 16px auto 24px; padding: 0 16px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
     .card {
       background: var(--glass-bg); backdrop-filter: blur(26px) saturate(175%); -webkit-backdrop-filter: blur(26px) saturate(175%);
       border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 18px;
@@ -707,6 +714,16 @@
       const dayIdx = new Date().getDate() % list.length;
       return list[dayIdx];
     };
+
+    function getLangSelectHTML() {
+      return `
+        <select class="lang-select" onchange="setLang(this.value)">
+          <option value="es" ${state.lang==='es'?'selected':''}>🇪🇸 ES</option>
+          <option value="ar" ${state.lang==='ar'?'selected':''}>🇪🇬 AR</option>
+          <option value="en" ${state.lang==='en'?'selected':''}>🇬🇧 EN</option>
+          <option value="it" ${state.lang==='it'?'selected':''}>🇮🇹 IT</option>
+        </select>`;
+    }
 
     function getActivityBadge(ts) {
       if (!ts) return '';
@@ -1218,50 +1235,62 @@
       document.documentElement.lang = state.lang; document.documentElement.dir = I18N[state.lang].dir;
       renderNotifs();
       const root = document.getElementById('root');
+      const themeBtn = `<button class="icon-btn" onclick="toggleTheme()">${state.theme==='dark'?'☀️':'🌙'}</button>`;
+      const langBar = getLangSelectHTML();
 
       if (state.needsVerification) {
-        root.innerHTML = `<div class="auth-wrap anim-up"><div class="card" style="text-align:center">
-          <div style="font-size:48px">📩</div><h2 style="color:var(--primary);margin:8px 0">${t('verifyTitle')}</h2>
-          <p style="font-size:0.9rem;color:var(--muted);margin-bottom:14px">${t('verifyDesc')}<br><b dir="ltr">${state.user?.email || ''}</b></p>
-          <button class="btn btn-primary btn-full" onclick="checkEmailVerified()">✅ ${t('verifyBtn')}</button>
-          <button class="btn btn-soft btn-full" style="margin-top:8px" onclick="resendVerifyEmail()">${t('resendBtn')}</button>
-          <button class="btn btn-outline btn-full" style="margin-top:8px" onclick="logout()">${t('logout')}</button>
-        </div></div>`;
+        root.innerHTML = `
+          <header class="topbar">
+            <div class="brand"><img src="icon.png" alt="Contigo" /><b>Contigo</b></div>
+            <div class="row" style="gap:6px">${themeBtn}${langBar}</div>
+          </header>
+          <div class="auth-wrap anim-up"><div class="card" style="text-align:center">
+            <div style="font-size:48px">📩</div><h2 style="color:var(--primary);margin:8px 0">${t('verifyTitle')}</h2>
+            <p style="font-size:0.9rem;color:var(--muted);margin-bottom:14px">${t('verifyDesc')}<br><b dir="ltr">${state.user?.email || ''}</b></p>
+            <button class="btn btn-primary btn-full" onclick="checkEmailVerified()">✅ ${t('verifyBtn')}</button>
+            <button class="btn btn-soft btn-full" style="margin-top:8px" onclick="resendVerifyEmail()">${t('resendBtn')}</button>
+            <button class="btn btn-outline btn-full" style="margin-top:8px" onclick="logout()">${t('logout')}</button>
+          </div></div>`;
         return;
       }
 
       if (!state.familyCode) {
-        root.innerHTML = `<div class="auth-wrap anim-up">
-          <div style="text-align:center;margin-bottom:18px">
-            <img src="icon.png" style="width:76px;height:76px;border-radius:20px;box-shadow:var(--glass-shadow)" />
-            <h1 style="color:var(--primary);margin-top:8px">Contigo</h1>
-            <p style="font-size:0.86rem;color:var(--muted)">${t('tagline')}</p>
-          </div>
-          <div class="card">
-            <div class="auth-tabs">
-              <button class="${state.authTab==='login'?'active':''}" onclick="setAuthTab('login')">${t('login')}</button>
-              <button class="${state.authTab==='register'?'active':''}" onclick="setAuthTab('register')">${t('register')}</button>
+        root.innerHTML = `
+          <header class="topbar">
+            <div class="brand"><img src="icon.png" alt="Contigo" /><b>Contigo</b></div>
+            <div class="row" style="gap:6px">${themeBtn}${langBar}</div>
+          </header>
+          <div class="auth-wrap anim-up">
+            <div style="text-align:center;margin-bottom:18px">
+              <img src="icon.png" style="width:76px;height:76px;border-radius:20px;box-shadow:var(--glass-shadow)" />
+              <h1 style="color:var(--primary);margin-top:8px">Contigo</h1>
+              <p style="font-size:0.86rem;color:var(--muted)">${t('tagline')}</p>
             </div>
-            ${state.authTab === 'login' ? `
-              <form onsubmit="handleUnifiedLogin(event)">
-                <label>${t('famCode')}<input name="code" required placeholder="FAM-XXXX" dir="ltr" /></label>
-                <label>${t('email')}<input name="email" type="email" required dir="ltr" /></label>
-                <label>${t('password')}<div class="pwd-wrap"><input id="loginPwd" name="password" type="password" required dir="ltr" /><button type="button" class="pwd-eye" onclick="togglePwd('loginPwd', this)">👁️</button></div></label>
-                <button class="btn btn-primary btn-full" type="submit">${t('signIn')}</button>
-              </form>
-              <button class="btn btn-outline btn-full" style="margin-top:10px" onclick="loginWithGoogle()">🌐 ${t('googleBtn')}</button>
-              <button class="link-toggle" onclick="handleForgot()">${t('forgotBtn')}</button>
-            ` : `
-              <form onsubmit="handleRegister(event)">
-                <label>${t('adminName')}<input name="name" required /></label>
-                <label>${t('email')}<input name="email" type="email" required dir="ltr" /></label>
-                <label>${t('password')}<div class="pwd-wrap"><input id="regPwd" name="password" type="password" required minlength="6" dir="ltr" /><button type="button" class="pwd-eye" onclick="togglePwd('regPwd', this)">👁️</button></div></label>
-                <button class="btn btn-primary btn-full" type="submit">${t('createBtn')}</button>
-              </form>
-            `}
-          </div>
-          <div style="text-align:center;margin-top:14px"><div class="glass-watermark">✨ Powered by Samy Aziz</div></div>
-        </div>`;
+            <div class="card">
+              <div class="auth-tabs">
+                <button class="${state.authTab==='login'?'active':''}" onclick="setAuthTab('login')">${t('login')}</button>
+                <button class="${state.authTab==='register'?'active':''}" onclick="setAuthTab('register')">${t('register')}</button>
+              </div>
+              ${state.authTab === 'login' ? `
+                <form onsubmit="handleUnifiedLogin(event)">
+                  <label>${t('famCode')}<input name="code" required placeholder="FAM-XXXX" dir="ltr" /></label>
+                  <label>${t('email')}<input name="email" type="email" required dir="ltr" /></label>
+                  <label>${t('password')}<div class="pwd-wrap"><input id="loginPwd" name="password" type="password" required dir="ltr" /><button type="button" class="pwd-eye" onclick="togglePwd('loginPwd', this)">👁️</button></div></label>
+                  <button class="btn btn-primary btn-full" type="submit">${t('signIn')}</button>
+                </form>
+                <button class="btn btn-outline btn-full" style="margin-top:10px" onclick="loginWithGoogle()">🌐 ${t('googleBtn')}</button>
+                <button class="link-toggle" onclick="handleForgot()">${t('forgotBtn')}</button>
+              ` : `
+                <form onsubmit="handleRegister(event)">
+                  <label>${t('adminName')}<input name="name" required /></label>
+                  <label>${t('email')}<input name="email" type="email" required dir="ltr" /></label>
+                  <label>${t('password')}<div class="pwd-wrap"><input id="regPwd" name="password" type="password" required minlength="6" dir="ltr" /><button type="button" class="pwd-eye" onclick="togglePwd('regPwd', this)">👁️</button></div></label>
+                  <button class="btn btn-primary btn-full" type="submit">${t('createBtn')}</button>
+                </form>
+              `}
+            </div>
+            <div style="text-align:center;margin-top:14px"><div class="glass-watermark">✨ Powered by Samy Aziz</div></div>
+          </div>`;
         return;
       }
 
@@ -1449,10 +1478,10 @@
               <button class="btn btn-whatsapp" style="padding:4px 8px;font-size:0.78rem" onclick="shareFamCodeWA()">💬</button>
             </div>
           </div>
+          <button class="btn btn-outline btn-full" style="margin-top:10px" onclick="logout()">🚪 ${t('logout')}</button>
           <div class="sidebar-footer">
             <div class="glass-watermark">✨ Powered by Samy Aziz</div>
             <small style="color:var(--muted);font-weight:700;font-size:0.75rem;letter-spacing:0.5px">${t('versionLabel')} V10.0.1</small>
-            <button class="btn btn-outline btn-full" onclick="logout()">🚪 ${t('logout')}</button>
           </div>
         </aside>
 
