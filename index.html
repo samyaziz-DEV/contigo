@@ -18,157 +18,94 @@
       --primary-light: #14b8a6;
       --primary-soft: rgba(20, 184, 166, 0.14);
       --bg: linear-gradient(135deg, #e0f2fe 0%, #f0fdfa 50%, #e2e8f0 100%);
-      --glass-bg: rgba(255, 255, 255, 0.68);
-      --glass-border: rgba(255, 255, 255, 0.78);
-      --glass-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
       --text: #0f172a;
       --muted: #475569;
-      --border: rgba(15, 23, 42, 0.1);
+      --border: rgba(15, 23, 42, 0.09);
       --danger: #e11d48;
       --success: #10b981;
-      --radius: 22px;
+      --radius: 20px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --font-scale: 1;
     }
     [data-theme="dark"] {
       --bg: linear-gradient(135deg, #020617 0%, #0f172a 55%, #042f2e 100%);
-      --glass-bg: rgba(15, 23, 42, 0.68);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-shadow: 0 14px 40px rgba(0, 0, 0, 0.42);
+      --glass-bg: rgba(15, 23, 42, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.12);
-      --primary-soft: rgba(20, 184, 166, 0.22);
+      --border: rgba(255, 255, 255, 0.1);
+      --primary-soft: rgba(20, 184, 166, 0.2);
     }
+    [data-easy="true"] { --font-scale: 1.18; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html {
-      width: 100%;
-      overflow-x: hidden;
-      overflow-y: auto;
-    }
+    html { width: 100%; overflow-x: hidden; font-size: calc(16px * var(--font-scale)); }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
       min-height: 100vh;
       width: 100%;
-      margin: 0;
       overflow-x: hidden;
-      overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       -webkit-user-select: none;
       user-select: none;
-      display: block;
-      position: relative;
     }
     [dir="rtl"] body { font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif; }
     button, input, select, textarea { font: inherit; color: inherit; }
     input, textarea { -webkit-user-select: text; user-select: text; }
-    button { cursor: pointer; transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease; }
+    button { cursor: pointer; transition: transform 0.14s ease, opacity 0.18s ease; }
     button:active { transform: scale(0.96); }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background-image: url('icon.png');
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: cover;
-      opacity: 0.045;
-      pointer-events: none;
-      filter: blur(2px);
-    }
-    [data-theme="dark"] body::before { opacity: 0.06; }
 
     #root { display: flex; flex-direction: column; min-height: 100vh; width: 100%; }
 
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes logoFloat { 0% { transform: scale(0.65) translateY(18px); opacity: 0; } 60% { transform: scale(1.06) translateY(-4px); opacity: 1; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes logoFloat { 0% { transform: scale(0.7) translateY(14px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
     @keyframes splashOut { to { opacity: 0; visibility: hidden; pointer-events: none; } }
-    @keyframes pulseSOS { 0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55); } 70% { box-shadow: 0 0 0 18px rgba(225, 29, 72, 0); } 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); } }
-    @keyframes wmFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-3px); } }
-    @keyframes wmShimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
-    .anim-up { animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes pulseSOS { 0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.5); } 70% { box-shadow: 0 0 0 14px rgba(225, 29, 72, 0); } 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); } }
+    .anim-up { animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-    .glass-watermark {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 8px 20px; border-radius: 999px;
-      font-size: 12px; font-weight: 800; letter-spacing: 0.6px;
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      background: linear-gradient(110deg, var(--glass-bg) 35%, rgba(20,184,166,0.22) 50%, var(--glass-bg) 65%);
-      background-size: 200% 100%;
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-      color: var(--primary);
-      animation: wmFloat 3.5s ease-in-out infinite, wmShimmer 4.5s linear infinite;
-    }
-    [data-theme="dark"] .glass-watermark { color: #5eead4; }
-    .glass-watermark.light {
-      background: linear-gradient(110deg, rgba(255,255,255,0.16) 35%, rgba(255,255,255,0.38) 50%, rgba(255,255,255,0.16) 65%);
-      background-size: 200% 100%; border: 1px solid rgba(255,255,255,0.38); color: #fff;
-    }
-    .bottom-watermark-bar {
-      width: 100%; display: flex; justify-content: center;
-      padding: 14px 12px calc(18px + var(--safe-bottom)); margin-top: auto;
-    }
-
+    /* Splash */
     #splashScreen {
       position: fixed; inset: 0; z-index: 10000;
       background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #14b8a6 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       color: #fff; text-align: center; padding: 24px;
     }
-    #splashScreen.hide { animation: splashOut 0.55s ease forwards; }
+    #splashScreen.hide { animation: splashOut 0.5s ease forwards; }
     .splash-logo {
-      width: 112px; height: 112px; border-radius: 28px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
-      background: #fff; padding: 6px;
-      object-fit: cover;
-      animation: logoFloat 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      width: 104px; height: 104px; border-radius: 26px;
+      box-shadow: 0 18px 44px rgba(0,0,0,0.25); background: #fff; padding: 6px;
+      object-fit: cover; animation: logoFloat 0.55s both;
     }
-    .splash-title { font-size: 34px; font-weight: 800; margin-top: 18px; letter-spacing: 0.5px; animation: fadeUp 0.6s 0.2s both; }
-    .splash-sub { font-size: 15px; opacity: 0.95; margin-top: 8px; max-width: 340px; line-height: 1.5; animation: fadeUp 0.6s 0.35s both; }
-    #splashScreen .glass-watermark { position: absolute; bottom: calc(26px + var(--safe-bottom)); }
+    .splash-title { font-size: 32px; font-weight: 800; margin-top: 16px; }
+    .splash-sub { font-size: 14px; opacity: 0.92; margin-top: 6px; max-width: 300px; }
+    .splash-wm { position: absolute; bottom: calc(24px + var(--safe-bottom)); font-size: 12px; font-weight: 700; opacity: 0.85; }
 
+    /* Clean Topbar */
     .topbar {
-      min-height: calc(68px + var(--safe-top));
-      padding: calc(8px + var(--safe-top)) 14px 8px;
+      height: calc(62px + var(--safe-top));
+      padding: var(--safe-top) 16px 0;
       background: var(--glass-bg);
       backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--glass-border);
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
       position: sticky; top: 0; z-index: 40;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
-      width: 100%;
     }
-    .brand { display: flex; align-items: center; gap: 8px; border: 0; background: none; color: var(--primary); text-align: start; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; border: 0; background: none; color: var(--primary); }
     [data-theme="dark"] .brand { color: #5eead4; }
-    .brand img { width: 38px; height: 38px; border-radius: 11px; object-fit: cover; flex-shrink: 0; }
-    .brand b { display: block; font-size: 17px; line-height: 1.1; white-space: nowrap; }
-    .brand small {
-      display: block;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      white-space: normal;
-      line-height: 1.25;
-    }
+    .brand img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; }
+    .brand b { font-size: 1.1rem; font-weight: 800; }
 
-    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .lang-select {
-      border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text);
-      border-radius: 11px; padding: 6px 8px; font-size: 12px; font-weight: 700; width: auto;
-      backdrop-filter: blur(12px);
-    }
     .icon-btn {
-      position: relative; width: 38px; height: 38px; border-radius: 11px;
-      border: 1px solid var(--glass-border); background: var(--glass-bg);
-      display: grid; place-items: center; font-size: 17px; flex-shrink: 0;
-      backdrop-filter: blur(12px);
+      position: relative; width: 40px; height: 40px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--glass-bg);
+      display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
     }
     .badge-dot {
       position: absolute; top: -4px; inset-inline-end: -4px;
@@ -177,240 +114,193 @@
       display: grid; place-items: center; border: 2px solid #fff;
     }
 
-    .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.45);
-      backdrop-filter: blur(4px); z-index: 65; display: none;
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      height: calc(68px + var(--safe-bottom));
+      padding: 6px 8px var(--safe-bottom);
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      box-shadow: 0 -6px 24px rgba(0,0,0,0.06);
     }
+    .bnav-btn {
+      border: 0; background: transparent; border-radius: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      color: var(--muted); font-size: 0.72rem; font-weight: 700;
+    }
+    .bnav-btn span:first-child { font-size: 21px; line-height: 1; }
+    .bnav-btn.active { background: var(--primary-soft); color: var(--primary); }
+    [data-theme="dark"] .bnav-btn.active { color: #5eead4; }
+    .bnav-btn.sos-tab { color: var(--danger); }
+    .bnav-btn.sos-tab.active { background: rgba(225,29,72,0.14); }
+
+    /* Sidebar Drawer */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); backdrop-filter: blur(3px); z-index: 65; display: none; }
     .drawer-backdrop.open { display: block; }
     .sidebar {
       position: fixed; top: 0; bottom: 0; inset-inline-start: 0;
-      width: 280px; max-width: 85vw; height: 100dvh;
-      background: var(--glass-bg);
-      backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px);
-      border-inline-end: 1px solid var(--glass-border);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.22);
-      z-index: 70;
-      padding: calc(18px + var(--safe-top)) 14px calc(18px + var(--safe-bottom));
+      width: 280px; max-width: 84vw; height: 100dvh;
+      background: var(--glass-bg); backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px);
+      border-inline-end: 1px solid var(--border);
+      z-index: 70; padding: calc(18px + var(--safe-top)) 16px calc(18px + var(--safe-bottom));
       display: flex; flex-direction: column; overflow-y: auto;
-      transform: translateX(110%);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(110%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
     [dir="ltr"] .sidebar { transform: translateX(-110%); }
     .sidebar.open { transform: translateX(0) !important; }
     .profile-box { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
-    .avatar { width: 46px; height: 46px; border-radius: 13px; background: var(--primary-soft); display: grid; place-items: center; font-size: 22px; flex-shrink: 0; }
+    .avatar { width: 44px; height: 44px; border-radius: 13px; background: var(--primary-soft); display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
     .nav-item {
       width: 100%; border: 0; background: transparent; display: flex; align-items: center; gap: 12px;
-      padding: 12px 13px; border-radius: 13px; color: var(--muted); font-weight: 700; font-size: 14px; margin-bottom: 4px; text-align: start;
+      padding: 11px 12px; border-radius: 12px; color: var(--muted); font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; text-align: start;
     }
     .nav-item.active { background: var(--primary-soft); color: var(--primary); }
-    [data-theme="dark"] .nav-item.active { color: #5eead4; }
+    .sidebar-prefs { margin-top: 12px; padding: 12px; border-radius: 14px; background: rgba(15,23,42,0.04); display: grid; gap: 10px; }
+    [data-theme="dark"] .sidebar-prefs { background: rgba(255,255,255,0.05); }
     .fam-code-pill {
-      margin-top: 10px; padding: 10px; border-radius: 13px;
+      margin-top: 12px; padding: 10px; border-radius: 12px;
       background: var(--primary-soft); border: 1px dashed var(--primary);
-      text-align: center; color: var(--primary); font-weight: 800; letter-spacing: 1px; font-size: 14px;
+      text-align: center; color: var(--primary); font-weight: 800; letter-spacing: 1px; font-size: 0.9rem;
     }
-    [data-theme="dark"] .fam-code-pill { color: #5eead4; }
     .sidebar-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); }
 
+    /* Notifications Dropdown */
     .notif-dropdown {
-      position: fixed; top: calc(74px + var(--safe-top)); inset-inline-end: 12px;
+      position: fixed; top: calc(68px + var(--safe-top)); inset-inline-end: 12px;
       width: min(360px, calc(100vw - 24px));
-      background: var(--glass-bg);
-      backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px);
-      border: 1px solid var(--glass-border); border-radius: 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.22);
-      z-index: 60; display: none; overflow: hidden;
+      background: var(--glass-bg); backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px);
+      border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.22); z-index: 60; display: none; overflow: hidden;
     }
     .notif-dropdown.open { display: block; }
-    .notif-head { padding: 13px 15px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
-    .notif-list { max-height: 340px; overflow-y: auto; }
-    .notif-item { padding: 12px 15px; border-bottom: 1px solid var(--border); font-size: 13px; cursor: pointer; word-break: break-word; }
+    .notif-head { padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
+    .notif-list { max-height: 320px; overflow-y: auto; }
+    .notif-item { padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 0.85rem; cursor: pointer; }
     .notif-item.unread { background: var(--primary-soft); border-inline-start: 4px solid var(--primary); font-weight: 700; }
-    .notif-item.read { color: var(--muted); font-weight: 400; }
-    .notif-item small { display: block; color: var(--muted); margin-top: 4px; font-size: 11px; }
+    .notif-item small { display: block; color: var(--muted); margin-top: 4px; font-size: 0.72rem; }
 
-    .main-container { max-width: 1140px; width: 100%; margin: 16px auto 0; padding: 0 14px 86px; flex: 1; }
-    .auth-wrap { max-width: 440px; width: 100%; margin: 20px auto 0; padding: 0 14px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    /* Main Layout */
+    .main-container {
+      max-width: 720px; width: 100%; margin: 0 auto;
+      padding: 16px 14px calc(92px + var(--safe-bottom));
+      flex: 1;
+    }
+    .auth-wrap {
+      max-width: 420px; width: 100%; margin: 24px auto; padding: 0 16px;
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+    }
     .card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius); padding: 20px;
-      box-shadow: var(--glass-shadow); margin-bottom: 16px;
-      width: 100%;
-    }
-    .auth-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: rgba(15,23,42,0.06); padding: 5px; border-radius: 14px; margin-bottom: 16px;
-    }
-    [data-theme="dark"] .auth-tabs { background: rgba(255,255,255,0.08); }
-    .auth-tabs button {
-      border: 0; background: transparent; padding: 10px 6px; border-radius: 10px;
-      font-size: 13px; font-weight: 700; color: var(--muted);
-    }
-    .auth-tabs button.active { background: var(--glass-bg); color: var(--primary); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-    [data-theme="dark"] .auth-tabs button.active { color: #5eead4; }
-
-    label { display: grid; gap: 5px; font-size: 13px; font-weight: 700; margin: 10px 0; color: var(--text); }
-    input, select, textarea {
-      width: 100%; padding: 11px 13px; border: 1px solid var(--border);
-      border-radius: 12px; background: rgba(255,255,255,0.65); font-size: 14px; outline: none;
-    }
-    [data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea {
-      background: rgba(15,23,42,0.55); color: #f8fafc;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary-light); }
-
-    .pwd-wrap { position: relative; display: flex; align-items: center; }
-    .pwd-wrap input { padding-right: 42px; }
-    .pwd-eye {
-      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-      background: none; border: 0; font-size: 17px; padding: 4px 6px; opacity: 0.78;
-    }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      border: 0; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 700; text-decoration: none;
-      white-space: nowrap;
-    }
-    .btn-primary { background: linear-gradient(135deg, var(--primary), #0d9488); color: #fff; box-shadow: 0 6px 18px rgba(15,118,110,0.28); }
-    .btn-success { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
-    .btn-whatsapp { background: linear-gradient(135deg, #16a34a, #22c55e); color: #fff; }
-    .btn-danger { background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; }
-    .btn-outline { background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text); backdrop-filter: blur(12px); }
-    .btn-soft { background: var(--primary-soft); color: var(--primary); }
-    [data-theme="dark"] .btn-soft { color: #5eead4; }
-    .btn-full { width: 100%; padding: 12px; font-size: 14px; }
-
-    .link-toggle {
-      display: block; text-align: center; margin-top: 13px;
-      font-size: 13px; font-weight: 700; color: var(--primary);
-      background: none; border: 0; width: 100%; text-decoration: underline;
-    }
-    [data-theme="dark"] .link-toggle { color: #5eead4; }
-
-    .hero {
-      background: linear-gradient(135deg, rgba(15,118,110,0.86), rgba(20,184,166,0.72));
-      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255,255,255,0.35);
-      color: #fff; border-radius: 24px; padding: 22px;
-      display: flex; justify-content: space-between; align-items: center; gap: 14px;
-      margin-bottom: 16px; box-shadow: 0 18px 40px rgba(15,118,110,0.22);
-    }
-    .hero h2 { font-size: 22px; margin-bottom: 6px; }
-    .hero p { opacity: 0.94; font-size: 14px; margin-bottom: 10px; }
-    .mood-btn {
-      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.38);
-      color: #fff; padding: 8px 14px; border-radius: 13px; font-weight: 700; font-size: 13px;
-      backdrop-filter: blur(10px);
-    }
-
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .stat-card {
       background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--glass-border); border-radius: var(--radius);
-      padding: 16px; box-shadow: var(--glass-shadow);
+      padding: 18px; box-shadow: var(--glass-shadow); margin-bottom: 14px; width: 100%;
     }
-    .stat-card small { color: var(--muted); font-weight: 700; display: block; font-size: 12px; }
-    .stat-card h3 { margin-top: 4px; font-size: 24px; word-break: break-word; }
+    .next-dose-card {
+      background: linear-gradient(135deg, rgba(15,118,110,0.12), rgba(20,184,166,0.08));
+      border: 1.5px solid var(--primary-light);
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      color: #fff; border-radius: 22px; padding: 20px;
+      margin-bottom: 14px; box-shadow: 0 14px 32px rgba(15,118,110,0.22);
+    }
+    .hero h2 { font-size: 1.35rem; margin-bottom: 4px; }
+    .hero p { opacity: 0.92; font-size: 0.9rem; margin-bottom: 14px; }
 
-    .quick-tile {
-      border: 1px solid rgba(255,255,255,0.38); border-radius: 20px; padding: 18px 10px;
-      color: #fff; font-weight: 700; font-size: 13px;
-      display: flex; flex-direction: column; align-items: center; gap: 8px;
-      backdrop-filter: blur(18px); box-shadow: var(--glass-shadow);
+    .mood-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .mood-btn {
+      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.38);
+      color: #fff; padding: 12px 6px; border-radius: 14px; font-weight: 800; font-size: 0.85rem;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
     }
-    .q-blue { background: linear-gradient(135deg, rgba(2,132,199,0.86), rgba(56,189,248,0.72)); }
-    .q-green { background: linear-gradient(135deg, rgba(5,150,105,0.86), rgba(52,211,153,0.72)); }
-    .q-amber { background: linear-gradient(135deg, rgba(217,119,6,0.86), rgba(251,191,36,0.72)); }
-    .q-violet { background: linear-gradient(135deg, rgba(124,58,237,0.86), rgba(167,139,250,0.72)); }
+    .mood-btn span:first-child { font-size: 22px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-card {
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      border-radius: 18px; padding: 14px; box-shadow: var(--glass-shadow); text-align: center;
+    }
+    .stat-card small { color: var(--muted); font-weight: 700; display: block; font-size: 0.78rem; }
+    .stat-card h3 { margin-top: 4px; font-size: 1.45rem; }
 
     .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .grow { flex: 1; min-width: 0; }
-    .list-item { display: flex; align-items: center; gap: 10px; padding: 13px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
-    .list-item:last-child { border-bottom: 0; }
+    .list-item { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .list-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .list-item:first-child { padding-top: 0; }
     .health-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .health-pill { background: var(--primary-soft); color: var(--primary); padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+    .health-pill { background: var(--primary-soft); color: var(--primary); padding: 4px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; }
     [data-theme="dark"] .health-pill { color: #5eead4; }
 
-    .info-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; gap: 10px; flex-wrap: wrap;
-    }
+    .info-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; gap: 10px; }
     .info-row:last-child { border-bottom: 0; }
     .info-row span { color: var(--muted); font-weight: 700; }
 
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; text-align: center; }
-    .cal-head { font-size: 11px; font-weight: 800; color: var(--muted); padding: 6px 0; }
-    .cal-day {
-      aspect-ratio: 1; border-radius: 12px; border: 1px solid var(--border);
-      background: rgba(255,255,255,0.45); display: flex; flex-direction: column;
-      align-items: center; justify-content: center; font-size: 13px; font-weight: 700; position: relative;
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(15,23,42,0.06); padding: 4px; border-radius: 13px; margin-bottom: 14px; }
+    .auth-tabs button { border: 0; background: transparent; padding: 10px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+    .auth-tabs button.active { background: var(--glass-bg); color: var(--primary); box-shadow: 0 3px 10px rgba(0,0,0,0.07); }
+
+    label { display: grid; gap: 5px; font-size: 0.85rem; font-weight: 700; margin: 10px 0; }
+    input, select, textarea {
+      width: 100%; padding: 11px 13px; border: 1px solid var(--border);
+      border-radius: 12px; background: rgba(255,255,255,0.75); font-size: 0.9rem; outline: none;
     }
-    [data-theme="dark"] .cal-day { background: rgba(15,23,42,0.45); }
+    [data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea { background: rgba(15,23,42,0.6); color: #f8fafc; }
+    .pwd-wrap { position: relative; display: flex; align-items: center; }
+    .pwd-wrap input { padding-right: 42px; }
+    .pwd-eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: 0; font-size: 16px; padding: 4px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 0; border-radius: 12px; padding: 10px 14px; font-size: 0.85rem; font-weight: 700; text-decoration: none; white-space: nowrap;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #0d9488); color: #fff; }
+    .btn-success { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
+    .btn-whatsapp { background: linear-gradient(135deg, #16a34a, #22c55e); color: #fff; }
+    .btn-danger { background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    [data-theme="dark"] .btn-soft { color: #5eead4; }
+    .btn-full { width: 100%; padding: 12px; font-size: 0.92rem; }
+    .link-toggle { display: block; text-align: center; margin-top: 12px; font-size: 0.85rem; font-weight: 700; color: var(--primary); background: none; border: 0; width: 100%; text-decoration: underline; }
+
+    .sos-banner { background: rgba(225, 29, 72, 0.12); border: 2px solid var(--danger); color: var(--danger); padding: 14px; border-radius: 16px; margin-bottom: 14px; font-weight: 700; }
+    .sos-big {
+      width: 100%; max-width: 300px; padding: 20px; border: 0; border-radius: 22px;
+      background: linear-gradient(135deg, #e11d48, #be123c); color: #fff;
+      font-size: 1.1rem; font-weight: 800; animation: pulseSOS 2s infinite; margin: 14px auto; display: block;
+    }
+
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; text-align: center; }
+    .cal-head { font-size: 0.72rem; font-weight: 800; color: var(--muted); padding: 4px 0; }
+    .cal-day { aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 700; }
     .cal-day.today { border: 2px solid var(--primary); color: var(--primary); }
     .cal-day.selected { background: var(--primary); color: #fff !important; border-color: var(--primary); }
     .cal-day.empty { border: 0; background: transparent; pointer-events: none; }
-    .cal-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--danger); margin-top: 2px; }
+    .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--danger); margin-top: 2px; }
     .cal-day.selected .cal-dot { background: #fff; }
 
-    .sos-banner {
-      background: rgba(225, 29, 72, 0.14); backdrop-filter: blur(16px);
-      border: 2px solid var(--danger); color: var(--danger);
-      padding: 14px; border-radius: 18px; margin-bottom: 16px; font-weight: 700;
-    }
-    .sos-big {
-      width: min(100%, 340px); padding: 20px; border: 0; border-radius: 22px;
-      background: linear-gradient(135deg, #e11d48, #be123c); color: #fff;
-      font-size: 18px; font-weight: 800; animation: pulseSOS 2s infinite; margin: 14px auto; display: block;
-    }
-    .floating-sos {
-      position: fixed; inset-inline-end: 16px; bottom: calc(16px + var(--safe-bottom)); z-index: 25;
-      border: 0; border-radius: 999px; background: var(--danger); color: #fff;
-      padding: 12px 18px; font-weight: 800; font-size: 13px; animation: pulseSOS 2.4s infinite;
-    }
-
     .toast {
-      position: fixed; top: calc(74px + var(--safe-top)); left: 50%; transform: translateX(-50%);
+      position: fixed; top: calc(70px + var(--safe-top)); left: 50%; transform: translateX(-50%);
       background: rgba(15,23,42,0.92); color: #fff; padding: 10px 18px; border-radius: 999px;
-      font-weight: 700; font-size: 13px; z-index: 120; display: none; max-width: 92vw; text-align: center;
-      backdrop-filter: blur(12px);
+      font-weight: 700; font-size: 0.85rem; z-index: 120; display: none; max-width: 92vw; text-align: center;
     }
     .toast.show { display: block; }
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.55); backdrop-filter: blur(6px);
-      display: none; place-items: center; padding: 14px; z-index: 90;
-    }
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.55); backdrop-filter: blur(5px); display: none; place-items: center; padding: 14px; z-index: 90; }
     .modal-bg.open { display: grid; }
-    .modal {
-      width: min(100%, 460px); max-height: 88dvh; overflow-y: auto;
-      background: var(--glass-bg); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
-      border: 1px solid var(--glass-border); border-radius: 22px; padding: 20px;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.3);
-    }
+    .modal { width: min(100%, 440px); max-height: 86dvh; overflow-y: auto; background: var(--glass-bg); border: 1px solid var(--border); border-radius: 20px; padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.3); }
 
-    @media (max-width: 900px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 600px) {
-      .grid-3 { grid-template-columns: 1fr; }
-      .grid-2 { grid-template-columns: 1fr; }
-      .hero { flex-direction: column; align-items: flex-start; padding: 16px; }
-      .mood-btn { padding: 6px 11px; font-size: 12px; border-radius: 10px; }
-      .hero .row { gap: 6px; }
-      .brand small { display: none; }
-      .card { padding: 16px; }
-      .stat-card h3 { font-size: 20px; }
-    }
+    .wm-footer { text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--muted); opacity: 0.75; margin-top: 18px; }
   </style>
 </head>
 <body>
   <div id="splashScreen">
-    <img class="splash-logo" src="icon.png" alt="Contigo Logo" loading="eager" fetchpriority="high" decoding="sync" />
+    <img class="splash-logo" src="icon.png" alt="Contigo Logo" loading="eager" fetchpriority="high" />
     <div class="splash-title">Contigo</div>
     <div class="splash-sub" id="splashTagline">Cuidado que te acerca a quienes amas, siempre</div>
-    <div class="glass-watermark light">✨ Powered by Samy Aziz</div>
+    <div class="splash-wm">✨ Powered by Samy Aziz</div>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -431,16 +321,13 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getAuth, GoogleAuthProvider, signInWithPopup,
-      setPersistence, browserLocalPersistence,
-      createUserWithEmailAndPassword, signInWithEmailAndPassword,
-      sendEmailVerification, sendPasswordResetEmail,
-      updatePassword, verifyBeforeUpdateEmail,
-      signOut, onAuthStateChanged
+      getAuth, GoogleAuthProvider, signInWithPopup, setPersistence, browserLocalPersistence,
+      createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification,
+      sendPasswordResetEmail, updatePassword, verifyBeforeUpdateEmail, signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore, doc, setDoc, getDoc, getDocs, updateDoc,
-      deleteDoc, collection, addDoc, onSnapshot, query, orderBy, limit
+      getFirestore, doc, setDoc, getDoc, getDocs, updateDoc, deleteDoc,
+      collection, addDoc, onSnapshot, query, orderBy, limit
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import { getMessaging, getToken, onMessage } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
 
@@ -465,7 +352,6 @@
 
     const VAPID_KEY = "BF-RjsMQs1DWmp-edq7y3E2X-4aa3-P9bjOSMVZfiHDsU0Mvtt2U02I3HBKOnYThdMOFx3_SlxsCCcHOIYbScP8";
     const PUSH_WORKER_URL = "https://contigo-push.samyaziz456.workers.dev";
-
     const isNativeAndroid = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 
     let swReg = null;
@@ -477,27 +363,14 @@
     async function registerFcmToken() {
       try {
         if (!state.familyCode || !state.user) return;
-
-        // 1) تطبيق الأندرويد الأصلي (Capacitor)
         if (isNativeAndroid()) {
           const PushNotifications = window.Capacitor?.Plugins?.PushNotifications;
-          if (!PushNotifications) {
-            console.warn('Capacitor PushNotifications plugin not found');
-            return;
-          }
-
+          if (!PushNotifications) return;
           let permStatus = await PushNotifications.checkPermissions();
-          if (permStatus.receive === 'prompt') {
-            permStatus = await PushNotifications.requestPermissions();
-          }
-          if (permStatus.receive !== 'granted') {
-            console.warn('تم رفض إذن الإشعارات على أندرويد');
-            return;
-          }
-
+          if (permStatus.receive === 'prompt') permStatus = await PushNotifications.requestPermissions();
+          if (permStatus.receive !== 'granted') return;
           if (!pushListenersAdded) {
             pushListenersAdded = true;
-
             PushNotifications.addListener('registration', async (tokenObj) => {
               const token = tokenObj.value;
               if (!token) return;
@@ -505,32 +378,17 @@
                 await setDoc(doc(db, 'families', state.familyCode, 'tokens', state.user.uid), {
                   token, role: state.role, name: state.memberName, platform: 'android', updatedAt: Date.now()
                 }, { merge: true });
-                await setDoc(doc(db, 'users', state.user.uid), {
-                  fcmToken: token
-                }, { merge: true });
-              } catch (e) {
-                console.warn('Save token error:', e);
-              }
+                await setDoc(doc(db, 'users', state.user.uid), { fcmToken: token }, { merge: true });
+              } catch {}
             });
-
-            PushNotifications.addListener('registrationError', (err) => {
-              console.warn('Native Push registration error:', err);
-            });
-
             PushNotifications.addListener('pushNotificationReceived', (notification) => {
-              const title = notification.title || 'Contigo';
-              const body = notification.body || '';
-              toast(`${title}: ${body}`);
-              if (state.role === 'admin') startAlarmLoop(true);
-              else playChimeTone(false);
+              toast(`${notification.title || 'Contigo'}: ${notification.body || ''}`);
+              if (state.role === 'admin') startAlarmLoop(true); else playChimeTone(false);
             });
           }
-
           await PushNotifications.register();
           return;
         }
-
-        // 2) متصفح الويب (PWA)
         if (!('Notification' in window)) return;
         const perm = await Notification.requestPermission();
         if (perm !== 'granted') return;
@@ -541,174 +399,128 @@
           await setDoc(doc(db, 'families', state.familyCode, 'tokens', state.user.uid), {
             token, role: state.role, name: state.memberName, platform: 'web', updatedAt: Date.now()
           }, { merge: true });
-          await setDoc(doc(db, 'users', state.user.uid), {
-            fcmToken: token
-          }, { merge: true });
+          await setDoc(doc(db, 'users', state.user.uid), { fcmToken: token }, { merge: true });
         }
-      } catch (err) {
-        console.warn('FCM Token error:', err);
-      }
+      } catch {}
     }
 
     async function sendBackgroundPush(title, body, targetRole = 'all') {
       try {
         if (!state.familyCode || !PUSH_WORKER_URL) return;
         const snap = await getDocs(collection(db, 'families', state.familyCode, 'tokens'));
-        const tokens = snap.docs
-          .map(d => ({ uid: d.id, ...d.data() }))
+        const tokens = snap.docs.map(d => ({ uid: d.id, ...d.data() }))
           .filter(t => t.uid !== state.user?.uid)
           .filter(t => targetRole === 'all' || t.role === targetRole)
-          .map(t => t.token)
-          .filter(Boolean);
+          .map(t => t.token).filter(Boolean);
         if (!tokens.length) return;
         await fetch(PUSH_WORKER_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            topic: state.familyCode,
-            tokens,
-            title,
-            body,
-            page: title.includes('SOS') ? 'emergency' : 'tasks'
-          })
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ topic: state.familyCode, tokens, title, body, page: title.includes('SOS') ? 'emergency' : 'tasks' })
         });
-      } catch (e) {
-        console.warn("Push error:", e);
-      }
+      } catch {}
     }
 
     onMessage(messaging, (payload) => {
-      const title = payload.notification?.title || 'Contigo';
-      const body = payload.notification?.body || '';
-      toast(`${title}: ${body}`);
-      if (state.role === 'admin') startAlarmLoop(true);
-      else playChimeTone(false);
+      toast(`${payload.notification?.title || 'Contigo'}: ${payload.notification?.body || ''}`);
+      if (state.role === 'admin') startAlarmLoop(true); else playChimeTone(false);
     });
 
     const I18N = {
       es: {
-        dir: 'ltr',
-        tagline: 'Cuidado que te acerca a quienes amas, siempre',
-        login: 'Iniciar sesión', register: 'Crear cuenta',
-        email: 'Correo electrónico', password: 'Contraseña', adminName: 'Nombre del responsable',
-        nameLabel: 'Nombre', famCode: 'Código familiar', signIn: 'Entrar', createBtn: 'Crear familia y verificar correo',
-        googleBtn: 'Continuar con Google', forgotBtn: '¿Olvidaste tu contraseña o código familiar?',
-        resetSent: 'Enlace de recuperación enviado a tu correo.',
-        cancel: 'Cancelar', save: 'Guardar', logout: 'Cerrar sesión',
-        navHome: 'Inicio', navTasks: 'Cuidados y citas', navCal: 'Calendario', navMembers: 'Familia', navContacts: 'Contactos', navSos: 'SOS', navTrash: 'Papelera', navAccount: 'Mi cuenta',
-        roleLabel: 'Rol', newPass: 'Nueva contraseña', updatePass: 'Cambiar contraseña', newEmail: 'Nuevo correo electrónico', updateEmail: 'Cambiar correo',
-        hello: 'Hola', howAreYou: '¿Cómo te sientes hoy?', good: 'Bien', ok: 'Normal', help: 'Necesito ayuda',
-        helpNotePh: 'Escribe una nota opcional (qué necesitas)...', sendHelp: 'Enviar aviso',
+        dir: 'ltr', tagline: 'Cuidado que te acerca a quienes amas, siempre',
+        login: 'Iniciar sesión', register: 'Crear cuenta', email: 'Correo electrónico', password: 'Contraseña',
+        adminName: 'Nombre del responsable', nameLabel: 'Nombre', famCode: 'Código familiar', signIn: 'Entrar',
+        createBtn: 'Crear familia y verificar correo', googleBtn: 'Continuar con Google', forgotBtn: '¿Olvidaste tu contraseña?',
+        resetSent: 'Enlace enviado a tu correo.', cancel: 'Cancelar', save: 'Guardar', logout: 'Cerrar sesión',
+        navHome: 'Inicio', navTasks: 'Cuidados', navCal: 'Calendario', navMembers: 'Familia', navContacts: 'Contactos',
+        navSos: 'SOS', navTrash: 'Papelera', navAccount: 'Mi cuenta', easyMode: 'Texto grande',
+        roleLabel: 'Rol', newPass: 'Nueva contraseña', updatePass: 'Cambiar contraseña', newEmail: 'Nuevo correo', updateEmail: 'Cambiar correo',
+        hello: 'Hola', howAreYou: '¿Cómo te sientes hoy?', good: 'Bien', ok: 'Normal', help: 'Ayuda',
+        helpNotePh: '¿Qué necesitas?', sendHelp: 'Enviar', nextDose: 'Próximo cuidado', noPending: 'Todo al día hoy',
         tasks: 'Cuidados', completed: 'Hechos', members: 'Familia', contacts: 'Contactos', notifs: 'Notificaciones',
-        noNotifs: 'Sin notificaciones', markRead: 'Marcar leídas',
-        addTask: '+ Añadir cita/medicina', editTask: 'Editar cita',
-        addMember: '+ Añadir miembro', editMember: 'Editar miembro',
-        addContact: '+ Añadir contacto', assignTo: 'Asignado a', allFamily: 'Toda la familia',
-        repeatDaily: 'Repetir diariamente', dailyBadge: 'Diario',
+        noNotifs: 'Sin notificaciones', markRead: 'Marcar leídas', addTask: '+ Añadir', editTask: 'Editar cita',
+        addMember: '+ Añadir miembro', editMember: 'Editar miembro', addContact: '+ Añadir contacto',
+        assignTo: 'Asignado a', allFamily: 'Toda la familia', repeatDaily: 'Diario', dailyBadge: 'Diario',
         done: 'Hecho', markDone: 'Hecho', undoBtn: 'Deshacer', lastSeen: 'Última vez',
-        restore: 'Restaurar', delForever: 'Borrar definitivo', emptyTrash: 'La papelera está vacía',
-        confirmDel: '¿Estás seguro de mover este elemento a la papelera?',
-        confirmDelForever: '¿Borrar definitivamente? No se podrá recuperar.',
-        callBtn: 'Llamar', waBtn: 'WhatsApp',
-        verifyTitle: 'Verifica tu correo electrónico',
-        verifyDesc: 'Hemos enviado un enlace de verificación a tu correo. Ábrelo y pulsa el botón para entrar.',
-        verifyBtn: 'Ya verifiqué, entrar ahora', resendBtn: 'Reenviar enlace',
-        sosTitle: 'Emergencia GPS (SOS)', sosBtn: 'Enviar alerta SOS ahora',
-        sosStopAlarm: 'Silenciar alerta', sosAckBtn: 'Voy en camino / Enterado',
-        medicalId: 'Ficha Médica de Emergencia (Medical ID)', editMedical: 'Editar Ficha Médica', shareMedical: 'Compartir por WhatsApp'
+        restore: 'Restaurar', delForever: 'Borrar', emptyTrash: 'Papelera vacía',
+        confirmDel: '¿Mover a la papelera?', confirmDelForever: '¿Borrar definitivamente?',
+        callBtn: 'Llamar', waBtn: 'WhatsApp', verifyTitle: 'Verifica tu correo',
+        verifyDesc: 'Revisa tu correo y pulsa el botón para entrar.', verifyBtn: 'Ya verifiqué', resendBtn: 'Reenviar',
+        sosTitle: 'Emergencia GPS (SOS)', sosBtn: 'Enviar alerta SOS ahora', sosStopAlarm: 'Silenciar', sosAckBtn: 'Voy en camino',
+        nearHospital: 'Hospital cercano', nearPharmacy: 'Farmacia cercana',
+        medicalId: 'Ficha Médica', editMedical: 'Editar', shareMedical: 'Compartir'
       },
       ar: {
-        dir: 'rtl',
-        tagline: 'رعاية تقرّبك ممن تحب، في كل لحظة',
-        login: 'تسجيل الدخول', register: 'إنشاء حساب جديد',
-        email: 'البريد الإلكتروني', password: 'كلمة المرور', adminName: 'اسم المسؤول عن الأسرة',
-        nameLabel: 'الاسم', famCode: 'كود العائلة', signIn: 'دخول', createBtn: 'إنشاء أسرة وإرسال رابط التأكيد',
-        googleBtn: 'المتابعة بحساب Google', forgotBtn: 'نسيت كلمة المرور أو كود العائلة؟',
-        resetSent: 'تم إرسال رابط استعادة كلمة المرور لبريدك.',
-        cancel: 'إلغاء', save: 'حفظ', logout: 'تسجيل الخروج',
-        navHome: 'الرئيسية', navTasks: 'الرعاية والمواعيد', navCal: 'التقويم', navMembers: 'أفراد العائلة', navContacts: 'الاتصال', navSos: 'طوارئ SOS', navTrash: 'سلة المحذوفات', navAccount: 'حسابي',
-        roleLabel: 'الصلاحية', newPass: 'كلمة المرور الجديدة', updatePass: 'تحديث كلمة المرور', newEmail: 'البريد الإلكتروني الجديد', updateEmail: 'تحديث البريد الإلكتروني',
-        hello: 'أهلاً بك', howAreYou: 'كيف حالتك اليوم؟', good: 'بخير', ok: 'عادي', help: 'أحتاج مساعدة',
-        helpNotePh: 'اكتب ملاحظة اختيارية (محتاج إيه؟)...', sendHelp: 'إرسال الحالة',
+        dir: 'rtl', tagline: 'رعاية تقرّبك ممن تحب، في كل لحظة',
+        login: 'تسجيل الدخول', register: 'إنشاء حساب', email: 'البريد الإلكتروني', password: 'كلمة المرور',
+        adminName: 'اسم المسؤول', nameLabel: 'الاسم', famCode: 'كود العائلة', signIn: 'دخول',
+        createBtn: 'إنشاء أسرة وتأكيد البريد', googleBtn: 'المتابعة بـ Google', forgotBtn: 'نسيت كلمة المرور؟',
+        resetSent: 'تم إرسال رابط الاستعادة لبريدك.', cancel: 'إلغاء', save: 'حفظ', logout: 'تسجيل الخروج',
+        navHome: 'الرئيسية', navTasks: 'المواعيد', navCal: 'التقويم', navMembers: 'العائلة', navContacts: 'الاتصال',
+        navSos: 'SOS', navTrash: 'المحذوفات', navAccount: 'حسابي', easyMode: 'الخط الكبير',
+        roleLabel: 'الصلاحية', newPass: 'كلمة المرور الجديدة', updatePass: 'تحديث كلمة المرور', newEmail: 'البريد الجديد', updateEmail: 'تحديث البريد',
+        hello: 'أهلاً', howAreYou: 'كيف حالك اليوم؟', good: 'بخير', ok: 'عادي', help: 'مساعدة',
+        helpNotePh: 'محتاج إيه؟ (اختياري)', sendHelp: 'إرسال', nextDose: 'الموعد / الدواء القادم', noPending: 'كل مواعيد اليوم مكتملة',
         tasks: 'المواعيد', completed: 'المكتمل', members: 'العائلة', contacts: 'الاتصال', notifs: 'الإشعارات',
-        noNotifs: 'لا توجد إشعارات بعد', markRead: 'تحديد الكل كمقروء',
-        addTask: '+ إضافة (دواء / كشف / تحليل)', editTask: 'تعديل الموعد',
-        addMember: '+ إضافة فرد جديد', editMember: 'تعديل بيانات الفرد',
-        addContact: '+ إضافة جهة اتصال', assignTo: 'مخصص لـ', allFamily: 'كل العائلة',
-        repeatDaily: 'يتكرر يومياً', dailyBadge: 'يومي',
+        noNotifs: 'لا توجد إشعارات', markRead: 'قراءة الكل', addTask: '+ إضافة', editTask: 'تعديل الموعد',
+        addMember: '+ إضافة فرد', editMember: 'تعديل الفرد', addContact: '+ إضافة رقم',
+        assignTo: 'مخصص لـ', allFamily: 'كل العائلة', repeatDaily: 'يومي', dailyBadge: 'يومي',
         done: 'مكتمل', markDone: 'تم', undoBtn: 'تراجع', lastSeen: 'آخر نشاط',
-        restore: 'استرجاع', delForever: 'حذف نهائي', emptyTrash: 'سلة المحذوفات فارغة',
-        confirmDel: 'هل أنت متأكد من نقل هذا العنصر إلى سلة المحذوفات؟',
-        confirmDelForever: 'هل أنت متأكد من الحذف النهائي؟ لا يمكن استرجاعه بعد ذلك.',
-        callBtn: 'مكالمة', waBtn: 'واتساب',
-        verifyTitle: 'يرجى تأكيد بريدك الإلكتروني',
-        verifyDesc: 'أرسلنا رابط تفعيل إلى بريدك. افتحه (أو مجلد Spam) ثم اضغط الزر بالأسفل للدخول فوراً.',
-        verifyBtn: 'تم التأكيد، دخول الآن', resendBtn: 'إعادة إرسال الرابط',
-        sosTitle: 'نداء الطوارئ (SOS)', sosBtn: 'إرسال نداء استغاثة الآن',
-        sosStopAlarm: 'كتم الصوت (تم الاستلام)', sosAckBtn: 'أنا في طريقي / شفت التنبيه',
-        medicalId: 'بطاقة البيانات الطبية للطوارئ (Medical ID)', editMedical: '✏️ تعديل البيانات الطبية', shareMedical: 'مشاركة واتساب'
+        restore: 'استرجاع', delForever: 'حذف نهائي', emptyTrash: 'السلة فارغة',
+        confirmDel: 'نقل إلى سلة المحذوفات؟', confirmDelForever: 'حذف نهائي؟',
+        callBtn: 'مكالمة', waBtn: 'واتساب', verifyTitle: 'أكد بريدك الإلكتروني',
+        verifyDesc: 'افتح رابط التفعيل في بريدك ثم اضغط الزر بالأسفل.', verifyBtn: 'تم التأكيد', resendBtn: 'إعادة إرسال',
+        sosTitle: 'نداء الطوارئ (SOS)', sosBtn: 'إرسال نداء استغاثة الآن', sosStopAlarm: 'كتم الصوت', sosAckBtn: 'أنا في طريقي',
+        nearHospital: 'أقرب مستشفى', nearPharmacy: 'أقرب صيدلية',
+        medicalId: 'البطاقة الطبية', editMedical: 'تعديل', shareMedical: 'مشاركة واتساب'
       },
       en: {
-        dir: 'ltr',
-        tagline: 'Care that keeps you close to who you love',
-        login: 'Sign in', register: 'Create account',
-        email: 'Email address', password: 'Password', adminName: 'Family admin name',
-        nameLabel: 'Name', famCode: 'Family code', signIn: 'Sign in', createBtn: 'Create family & verify email',
-        googleBtn: 'Continue with Google', forgotBtn: 'Forgot password or family code?',
-        resetSent: 'Password reset link sent to your email.',
-        cancel: 'Cancel', save: 'Save', logout: 'Log out',
-        navHome: 'Home', navTasks: 'Care & schedule', navCal: 'Calendar', navMembers: 'Family', navContacts: 'Contacts', navSos: 'SOS', navTrash: 'Trash', navAccount: 'My Account',
-        roleLabel: 'Role', newPass: 'New password', updatePass: 'Update password', newEmail: 'New email address', updateEmail: 'Update email',
-        hello: 'Hello', howAreYou: 'How are you today?', good: 'Good', ok: 'Okay', help: 'Need help',
-        helpNotePh: 'Optional note (what do you need?)...', sendHelp: 'Send update',
-        tasks: 'Schedule', completed: 'Done', members: 'Family', contacts: 'Contacts', notifs: 'Notifications',
-        noNotifs: 'No notifications yet', markRead: 'Mark all read',
-        addTask: '+ Add (med / visit / lab)', editTask: 'Edit task',
-        addMember: '+ Add member', editMember: 'Edit member',
-        addContact: '+ Add contact', assignTo: 'Assigned to', allFamily: 'All family',
-        repeatDaily: 'Repeat daily', dailyBadge: 'Daily',
+        dir: 'ltr', tagline: 'Care that keeps you close to who you love',
+        login: 'Sign in', register: 'Create account', email: 'Email', password: 'Password',
+        adminName: 'Admin name', nameLabel: 'Name', famCode: 'Family code', signIn: 'Sign in',
+        createBtn: 'Create family & verify', googleBtn: 'Continue with Google', forgotBtn: 'Forgot password?',
+        resetSent: 'Reset link sent to your email.', cancel: 'Cancel', save: 'Save', logout: 'Log out',
+        navHome: 'Home', navTasks: 'Care', navCal: 'Calendar', navMembers: 'Family', navContacts: 'Contacts',
+        navSos: 'SOS', navTrash: 'Trash', navAccount: 'Account', easyMode: 'Large Text',
+        roleLabel: 'Role', newPass: 'New password', updatePass: 'Update password', newEmail: 'New email', updateEmail: 'Update email',
+        hello: 'Hello', howAreYou: 'How are you today?', good: 'Good', ok: 'Okay', help: 'Help',
+        helpNotePh: 'What do you need?', sendHelp: 'Send', nextDose: 'Next dose / task', noPending: 'All done for today',
+        tasks: 'Tasks', completed: 'Done', members: 'Family', contacts: 'Contacts', notifs: 'Notifications',
+        noNotifs: 'No notifications', markRead: 'Mark read', addTask: '+ Add', editTask: 'Edit task',
+        addMember: '+ Add member', editMember: 'Edit member', addContact: '+ Add contact',
+        assignTo: 'Assigned to', allFamily: 'All family', repeatDaily: 'Daily', dailyBadge: 'Daily',
         done: 'Done', markDone: 'Done', undoBtn: 'Undo', lastSeen: 'Last active',
-        restore: 'Restore', delForever: 'Delete forever', emptyTrash: 'Trash is empty',
-        confirmDel: 'Move this item to Trash?',
-        confirmDelForever: 'Permanently delete this item?',
-        callBtn: 'Call', waBtn: 'WhatsApp',
-        verifyTitle: 'Verify your email address',
-        verifyDesc: 'We sent a verification link to your email. Click it, then press the button below to continue.',
-        verifyBtn: 'I verified, enter now', resendBtn: 'Resend link',
-        sosTitle: 'GPS Emergency (SOS)', sosBtn: 'Send SOS alert now',
-        sosStopAlarm: 'Mute alert', sosAckBtn: 'On my way / Seen',
-        medicalId: 'Emergency Medical ID', editMedical: 'Edit Medical ID', shareMedical: 'Share via WhatsApp'
+        restore: 'Restore', delForever: 'Delete', emptyTrash: 'Trash is empty',
+        confirmDel: 'Move to Trash?', confirmDelForever: 'Delete permanently?',
+        callBtn: 'Call', waBtn: 'WhatsApp', verifyTitle: 'Verify your email',
+        verifyDesc: 'Click the link in your email, then press below.', verifyBtn: 'Verified', resendBtn: 'Resend',
+        sosTitle: 'GPS Emergency (SOS)', sosBtn: 'Send SOS alert now', sosStopAlarm: 'Mute', sosAckBtn: 'On my way',
+        nearHospital: 'Nearest Hospital', nearPharmacy: 'Nearest Pharmacy',
+        medicalId: 'Medical ID', editMedical: 'Edit', shareMedical: 'Share'
       },
       it: {
-        dir: 'ltr',
-        tagline: 'Cura che ti avvicina a chi ami, sempre',
-        login: 'Accedi', register: 'Crea account',
-        email: 'Email', password: 'Password', adminName: 'Nome responsabile famiglia',
-        nameLabel: 'Nome', famCode: 'Codice famiglia', signIn: 'Accedi', createBtn: 'Crea famiglia e verifica email',
-        googleBtn: 'Continua con Google', forgotBtn: 'Password o codice famiglia dimenticati?',
-        resetSent: 'Link di recupero inviato alla tua email.',
-        cancel: 'Annulla', save: 'Salva', logout: 'Esci',
-        navHome: 'Home', navTasks: 'Cure e appuntamenti', navCal: 'Calendario', navMembers: 'Famiglia', navContacts: 'Contatti', navSos: 'SOS', navTrash: 'Cestino', navAccount: 'Il mio account',
-        roleLabel: 'Ruolo', newPass: 'Nuova password', updatePass: 'Cambia password', newEmail: 'Nuova email', updateEmail: 'Cambia email',
-        hello: 'Ciao', howAreYou: 'Come stai oggi?', good: 'Bene', ok: 'Normale', help: 'Ho bisogno di aiuto',
-        helpNotePh: 'Nota facoltativa (di cosa hai bisogno?)...', sendHelp: 'Invia stato',
+        dir: 'ltr', tagline: 'Cura che ti avvicina a chi ami, sempre',
+        login: 'Accedi', register: 'Crea account', email: 'Email', password: 'Password',
+        adminName: 'Responsabile', nameLabel: 'Nome', famCode: 'Codice famiglia', signIn: 'Accedi',
+        createBtn: 'Crea famiglia', googleBtn: 'Continua con Google', forgotBtn: 'Password dimenticata?',
+        resetSent: 'Link inviato.', cancel: 'Annulla', save: 'Salva', logout: 'Esci',
+        navHome: 'Home', navTasks: 'Cure', navCal: 'Calendario', navMembers: 'Famiglia', navContacts: 'Contatti',
+        navSos: 'SOS', navTrash: 'Cestino', navAccount: 'Account', easyMode: 'Testo grande',
+        roleLabel: 'Ruolo', newPass: 'Nuova password', updatePass: 'Aggiorna', newEmail: 'Nuova email', updateEmail: 'Aggiorna',
+        hello: 'Ciao', howAreYou: 'Come stai oggi?', good: 'Bene', ok: 'Normale', help: 'Aiuto',
+        helpNotePh: 'Di cosa hai bisogno?', sendHelp: 'Invia', nextDose: 'Prossimo impegno', noPending: 'Tutto fatto oggi',
         tasks: 'Cure', completed: 'Fatti', members: 'Famiglia', contacts: 'Contatti', notifs: 'Notifiche',
-        noNotifs: 'Nessuna notifica', markRead: 'Segna lette',
-        addTask: '+ Aggiungi', editTask: 'Modifica',
-        addMember: '+ Aggiungi membro', editMember: 'Modifica membro',
-        addContact: '+ Aggiungi contatto', assignTo: 'Assegnato a', allFamily: 'Tutta la famiglia',
-        repeatDaily: 'Ripeti ogni giorno', dailyBadge: 'Ogni giorno',
+        noNotifs: 'Nessuna notifica', markRead: 'Letto', addTask: '+ Aggiungi', editTask: 'Modifica',
+        addMember: '+ Aggiungi', editMember: 'Modifica', addContact: '+ Contatto',
+        assignTo: 'Per', allFamily: 'Tutti', repeatDaily: 'Ogni giorno', dailyBadge: 'Giornaliero',
         done: 'Fatto', markDone: 'Fatto', undoBtn: 'Annulla', lastSeen: 'Ultimo accesso',
-        restore: 'Ripristina', delForever: 'Elimina per sempre', emptyTrash: 'Il cestino è vuoto',
-        confirmDel: 'Spostare questo elemento nel cestino?',
-        confirmDelForever: 'Eliminare definitivamente?',
-        callBtn: 'Chiama', waBtn: 'WhatsApp',
-        verifyTitle: 'Verifica la tua email',
-        verifyDesc: 'Abbiamo inviato un link alla tua email. Aprilo e premi il pulsante per entrare.',
-        verifyBtn: 'Verificato, entra ora', resendBtn: 'Reinvia link',
-        sosTitle: 'Emergenza GPS (SOS)', sosBtn: 'Invia allerta SOS ora',
-        sosStopAlarm: 'Silenzia avviso', sosAckBtn: 'Sto arrivando / Visto',
-        medicalId: 'Scheda Medica di Emergenza (Medical ID)', editMedical: 'Modifica Scheda Medica', shareMedical: 'Condividi WhatsApp'
+        restore: 'Ripristina', delForever: 'Elimina', emptyTrash: 'Cestino vuoto',
+        confirmDel: 'Spostare nel cestino?', confirmDelForever: 'Eliminare per sempre?',
+        callBtn: 'Chiama', waBtn: 'WhatsApp', verifyTitle: 'Verifica email',
+        verifyDesc: 'Apri il link nella tua email.', verifyBtn: 'Verificato', resendBtn: 'Reinvia',
+        sosTitle: 'Emergenza GPS (SOS)', sosBtn: 'Invia SOS ora', sosStopAlarm: 'Silenzia', sosAckBtn: 'Sto arrivando',
+        nearHospital: 'Ospedale vicino', nearPharmacy: 'Farmacia vicina',
+        medicalId: 'Scheda Medica', editMedical: 'Modifica', shareMedical: 'Condividi'
       }
     };
 
@@ -717,36 +529,23 @@
     let state = {
       lang: localStorage.getItem('contigo-lang') || 'es',
       theme: localStorage.getItem('contigo-theme') || 'light',
+      easyMode: localStorage.getItem('contigo-easy') === 'true',
       authTab: 'login',
-      user: null,
-      needsVerification: false,
+      user: null, needsVerification: false,
       familyCode: localStorage.getItem('contigo-family-code') || '',
       role: localStorage.getItem('contigo-role') || 'admin',
       memberName: localStorage.getItem('contigo-member-name') || '',
       userEmail: localStorage.getItem('contigo-email') || '',
-      familyData: null,
-      tasks: [],
-      members: [],
-      contacts: [],
-      trash: [],
-      notifs: [],
+      familyData: null, tasks: [], members: [], contacts: [], trash: [], notifs: [],
       page: new URLSearchParams(window.location.search).get('page') || 'home',
-      calDate: new Date(),
-      selectedCalDay: todayStr(),
-      sidebarOpen: false,
-      notifOpen: false,
-      helpNoteOpen: false,
-      gpsStatus: '',
-      modalType: '',
-      editId: null
+      calDate: new Date(), selectedCalDay: todayStr(),
+      sidebarOpen: false, notifOpen: false, helpNoteOpen: false,
+      gpsStatus: '', modalType: '', editId: null
     };
-    let unsubs = [];
-    let lastNotifId = null;
-    let alarmCtx = null;
-    let alarmInterval = null;
-    let isAlarmMuted = false;
+    let unsubs = [], lastNotifId = null, alarmCtx = null, alarmInterval = null, isAlarmMuted = false;
 
     const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) || I18N.es[k] || k;
+    const TASK_ICONS = { med: '💊', appointment: '🩺', visit: '🏠', lab: '🧪', scan: '📋' };
 
     function unlockAudioContext() {
       try {
@@ -764,33 +563,24 @@
         const now = alarmCtx.currentTime;
         const freqs = isEmergency ? [659.25, 880, 659.25, 880] : [440, 554.37];
         freqs.forEach((f, idx) => {
-          const osc = alarmCtx.createOscillator();
-          const gain = alarmCtx.createGain();
+          const osc = alarmCtx.createOscillator(), gain = alarmCtx.createGain();
           osc.type = isEmergency ? 'triangle' : 'sine';
           osc.frequency.setValueAtTime(f, now + idx * 0.14);
           gain.gain.setValueAtTime(0.001, now + idx * 0.14);
           gain.gain.exponentialRampToValueAtTime(isEmergency ? 0.35 : 0.22, now + idx * 0.14 + 0.04);
           gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.48);
-          osc.connect(gain);
-          gain.connect(alarmCtx.destination);
-          osc.start(now + idx * 0.14);
-          osc.stop(now + idx * 0.14 + 0.5);
+          osc.connect(gain); gain.connect(alarmCtx.destination);
+          osc.start(now + idx * 0.14); osc.stop(now + idx * 0.14 + 0.5);
         });
       } catch {}
     }
-
     function startAlarmLoop(isEmergency = true) {
-      isAlarmMuted = false;
-      if (alarmInterval) return;
-      playChimeTone(isEmergency);
-      alarmInterval = setInterval(() => playChimeTone(isEmergency), 2200);
+      isAlarmMuted = false; if (alarmInterval) return;
+      playChimeTone(isEmergency); alarmInterval = setInterval(() => playChimeTone(isEmergency), 2200);
     }
-
     window.stopAlarmLoop = () => {
-      isAlarmMuted = true;
-      if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
-      toast('🔇 تم كتم صوت التنبيه');
-      render();
+      isAlarmMuted = true; if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
+      toast('🔇'); render();
     };
 
     async function updateLastSeen() {
@@ -798,35 +588,30 @@
         if (!state.familyCode || !state.user || state.role === 'admin') return;
         const snap = await getDocs(collection(db, 'families', state.familyCode, 'members'));
         const match = snap.docs.find(d => d.data().uid === state.user.uid || (d.data().email || '').toLowerCase() === (state.userEmail || '').toLowerCase());
-        if (match) {
-          await updateDoc(doc(db, 'families', state.familyCode, 'members', match.id), {
-            lastSeen: Date.now()
-          });
-        }
+        if (match) await updateDoc(doc(db, 'families', state.familyCode, 'members', match.id), { lastSeen: Date.now() });
       } catch {}
     }
 
-    window.togglePwd = (inputId, btn) => {
-      const inp = document.getElementById(inputId);
-      if (!inp) return;
-      const isHidden = inp.type === 'password';
-      inp.type = isHidden ? 'text' : 'password';
-      btn.textContent = isHidden ? '🙈' : '👁️';
+    window.toggleEasyMode = () => {
+      state.easyMode = !state.easyMode;
+      localStorage.setItem('contigo-easy', state.easyMode);
+      document.documentElement.setAttribute('data-easy', state.easyMode);
+      render();
+    };
+    window.togglePwd = (id, btn) => {
+      const inp = document.getElementById(id); if (!inp) return;
+      const isH = inp.type === 'password'; inp.type = isH ? 'text' : 'password'; btn.textContent = isH ? '🙈' : '👁️';
     };
 
     setInterval(async () => {
       if (!state.familyCode || !state.tasks.length) return;
-      const now = new Date();
-      const today = todayStr();
+      const now = new Date(), today = todayStr();
       for (const tk of state.tasks) {
         if (tk.repeatDaily && tk.taken && tk.lastResetDate !== today) {
-          await updateDoc(doc(db, 'families', state.familyCode, 'meds', tk.id), {
-            taken: false, lastResetDate: today, preAlertSentDate: ''
-          });
+          await updateDoc(doc(db, 'families', state.familyCode, 'meds', tk.id), { taken: false, lastResetDate: today, preAlertSentDate: '' });
           continue;
         }
-        if (tk.taken || !tk.time) continue;
-        if (tk.date && tk.date !== today) continue;
+        if (tk.taken || !tk.time || (tk.date && tk.date !== today)) continue;
         const [hh, mm] = tk.time.split(':').map(Number);
         const taskTime = new Date(); taskTime.setHours(hh, mm, 0, 0);
         const diffMin = Math.round((taskTime - now) / 60000);
@@ -846,71 +631,36 @@
       }
     }, 30000);
 
-    let permsRequestedOnce = false;
-    async function requestCorePermissionsOnGesture() {
-      if (permsRequestedOnce) return;
-      permsRequestedOnce = true;
-      unlockAudioContext();
-      if (isNativeAndroid()) {
-        try {
-          const PushNotifications = window.Capacitor?.Plugins?.PushNotifications;
-          if (PushNotifications) await PushNotifications.requestPermissions();
-        } catch {}
-        try {
-          const Geolocation = window.Capacitor?.Plugins?.Geolocation;
-          if (Geolocation) await Geolocation.requestPermissions();
-        } catch {}
-      } else {
-        if ('Notification' in window && Notification.permission === 'default') {
-          try { await Notification.requestPermission(); } catch {}
-        }
-      }
-      if ('geolocation' in navigator) {
-        navigator.geolocation.getCurrentPosition(() => {}, () => {}, { enableHighAccuracy: false, timeout: 8000 });
-      }
-    }
-    document.addEventListener('pointerdown', requestCorePermissionsOnGesture, { once: true });
-
     window.addEventListener('load', () => {
       document.documentElement.setAttribute('data-theme', state.theme);
+      document.documentElement.setAttribute('data-easy', state.easyMode);
       document.getElementById('splashTagline').textContent = t('tagline');
-      setTimeout(() => { document.getElementById('splashScreen').classList.add('hide'); }, 1500);
+      setTimeout(() => document.getElementById('splashScreen').classList.add('hide'), 1400);
     });
 
-    const TASK_ICONS = { med: '💊', appointment: '🩺', visit: '🏠', lab: '🧪', scan: '📋' };
     function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg; el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 3500);
+      const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3200);
     }
-    function genFamilyCode() { return 'FAM-' + Math.floor(1000 + Math.random() * 9000); }
-    function clearListeners() { unsubs.forEach(fn => fn()); unsubs = []; }
+    const genFamilyCode = () => 'FAM-' + Math.floor(1000 + Math.random() * 9000);
+    const clearListeners = () => { unsubs.forEach(fn => fn()); unsubs = []; };
 
     function sendDeviceNotification(title, body) {
       if ('Notification' in window && Notification.permission === 'granted') {
-        if (swReg && swReg.showNotification) {
-          swReg.showNotification(title, { body, icon: 'icon.png', badge: 'icon.png', vibrate: [250, 120, 250] });
-        } else {
-          new Notification(title, { body, icon: 'icon.png' });
-        }
+        if (swReg && swReg.showNotification) swReg.showNotification(title, { body, icon: 'icon.png', badge: 'icon.png', vibrate: [250, 120, 250] });
+        else new Notification(title, { body, icon: 'icon.png' });
       }
     }
-
     async function pushNotif(text, targetMember = 'all', isSos = false) {
       if (!state.familyCode) return;
       await addDoc(collection(db, 'families', state.familyCode, 'notifications'), {
-        text, fromRole: state.role, fromName: state.memberName,
-        targetMember, isSos, isAck: false, read: false, createdAt: Date.now(),
+        text, fromRole: state.role, fromName: state.memberName, targetMember, isSos, isAck: false, read: false, createdAt: Date.now(),
         timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
     }
-
     function filterMyNotifs(list) {
       return list.filter(n => {
-        if (n.fromRole === 'system') {
-          if (state.role === 'admin') return true;
-          return n.targetMember === 'all' || n.targetMember === state.memberName;
-        }
+        if (n.fromRole === 'system') return state.role === 'admin' || n.targetMember === 'all' || n.targetMember === state.memberName;
         if (state.role === 'admin') return n.fromRole !== 'admin';
         if (n.isAck && n.fromRole === 'admin') return true;
         if (n.fromName === state.memberName) return false;
@@ -919,56 +669,40 @@
     }
 
     function subscribeFamily(code) {
-      clearListeners();
-      if (!code) return;
+      clearListeners(); if (!code) return;
       unsubs.push(onSnapshot(doc(db, 'families', code), (snap) => {
         if (snap.exists()) {
-          const data = snap.data();
-          state.familyData = data;
+          const data = snap.data(); state.familyData = data;
           if (data.sosActive && state.role === 'admin') startAlarmLoop(true);
           if (!data.sosActive && alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
           render();
         }
       }));
-      unsubs.push(onSnapshot(query(collection(db, 'families', code, 'meds'), orderBy('time')), (snap) => {
-        state.tasks = snap.docs.map(d => ({ id: d.id, ...d.data() })); render();
-      }));
-      unsubs.push(onSnapshot(collection(db, 'families', code, 'members'), (snap) => {
-        state.members = snap.docs.map(d => ({ id: d.id, ...d.data() })); render();
-      }));
-      unsubs.push(onSnapshot(collection(db, 'families', code, 'contacts'), (snap) => {
-        state.contacts = snap.docs.map(d => ({ id: d.id, ...d.data() })); render();
-      }));
-      unsubs.push(onSnapshot(query(collection(db, 'families', code, 'trash'), orderBy('deletedAt', 'desc')), (snap) => {
-        state.trash = snap.docs.map(d => ({ id: d.id, ...d.data() })); render();
-      }));
-      unsubs.push(onSnapshot(query(collection(db, 'families', code, 'notifications'), orderBy('createdAt', 'desc'), limit(30)), (snap) => {
-        const all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        const mine = filterMyNotifs(all);
+      unsubs.push(onSnapshot(query(collection(db, 'families', code, 'meds'), orderBy('time')), (s) => { state.tasks = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }));
+      unsubs.push(onSnapshot(collection(db, 'families', code, 'members'), (s) => { state.members = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }));
+      unsubs.push(onSnapshot(collection(db, 'families', code, 'contacts'), (s) => { state.contacts = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }));
+      unsubs.push(onSnapshot(query(collection(db, 'families', code, 'trash'), orderBy('deletedAt', 'desc')), (s) => { state.trash = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }));
+      unsubs.push(onSnapshot(query(collection(db, 'families', code, 'notifications'), orderBy('createdAt', 'desc'), limit(30)), (s) => {
+        const mine = filterMyNotifs(s.docs.map(d => ({ id: d.id, ...d.data() })));
         if (mine.length > 0 && lastNotifId && mine[0].id !== lastNotifId && !mine[0].read) {
           sendDeviceNotification('Contigo', mine[0].text);
           if (mine[0].isSos && state.role === 'admin') startAlarmLoop(true);
           else if (mine[0].isAck && state.role !== 'admin') playChimeTone(false);
         }
         if (mine.length > 0) lastNotifId = mine[0].id;
-        state.notifs = mine;
-        render();
+        state.notifs = mine; render();
       }));
     }
 
     async function ensureUserFamily(user, fallbackName) {
-      const uRef = doc(db, 'users', user.uid);
-      const uSnap = await getDoc(uRef);
+      const uRef = doc(db, 'users', user.uid), uSnap = await getDoc(uRef);
       if (uSnap.exists()) return uSnap.data();
-      const familyCode = genFamilyCode();
-      const name = user.displayName || fallbackName || 'Admin';
+      const familyCode = genFamilyCode(), name = user.displayName || fallbackName || 'Admin';
       const profile = { name, email: user.email, role: 'admin', familyCode };
       await setDoc(uRef, profile);
       await setDoc(doc(db, 'families', familyCode), {
-        familyCode, adminEmail: user.email, adminName: name,
-        sosActive: false, sosCoords: null, sosTime: null, sosBy: '', sosAck: false,
-        medicalId: { blood: '', condition: '', allergies: '', meds: '', notes: '' },
-        createdAt: Date.now()
+        familyCode, adminEmail: user.email, adminName: name, sosActive: false, sosCoords: null, sosTime: null, sosBy: '', sosAck: false,
+        medicalId: { blood: '', condition: '', allergies: '', meds: '', notes: '' }, createdAt: Date.now()
       });
       return profile;
     }
@@ -976,425 +710,242 @@
     onAuthStateChanged(auth, async (user) => {
       state.user = user;
       if (user) {
-        const isPasswordUser = user.providerData.some(p => p.providerId === 'password');
-        if (isPasswordUser && !user.emailVerified) {
+        if (user.providerData.some(p => p.providerId === 'password') && !user.emailVerified) {
           state.needsVerification = true; clearListeners(); render(); return;
         }
         state.needsVerification = false;
         const uSnap = await getDoc(doc(db, 'users', user.uid));
         const profile = uSnap.exists() ? uSnap.data() : await ensureUserFamily(user);
-        state.familyCode = profile.familyCode;
-        state.role = profile.role || 'admin';
-        state.memberName = profile.name || user.email;
-        state.userEmail = user.email;
+        state.familyCode = profile.familyCode; state.role = profile.role || 'admin';
+        state.memberName = profile.name || user.email; state.userEmail = user.email;
         localStorage.setItem('contigo-family-code', state.familyCode);
         localStorage.setItem('contigo-role', state.role);
         localStorage.setItem('contigo-member-name', state.memberName);
         localStorage.setItem('contigo-email', user.email);
-        subscribeFamily(state.familyCode);
-        registerFcmToken();
-        updateLastSeen();
-      } else {
-        state.needsVerification = false;
-        state.familyCode = '';
-        state.page = 'home';
-        clearListeners();
-      }
+        subscribeFamily(state.familyCode); registerFcmToken(); updateLastSeen();
+      } else { state.needsVerification = false; state.familyCode = ''; state.page = 'home'; clearListeners(); }
       render();
     });
 
-    window.setLang = (l) => {
-      state.lang = l; localStorage.setItem('contigo-lang', l);
-      document.documentElement.lang = l; document.documentElement.dir = I18N[l].dir; render();
-    };
-    window.toggleTheme = () => {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('contigo-theme', state.theme);
-      document.documentElement.setAttribute('data-theme', state.theme); render();
-    };
+    window.setLang = (l) => { state.lang = l; localStorage.setItem('contigo-lang', l); document.documentElement.lang = l; document.documentElement.dir = I18N[l].dir; render(); };
+    window.toggleTheme = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('contigo-theme', state.theme); document.documentElement.setAttribute('data-theme', state.theme); render(); };
     window.setAuthTab = (tab) => { state.authTab = tab; render(); };
     window.toggleSidebar = () => { state.sidebarOpen = !state.sidebarOpen; render(); };
-    window.go = (p) => { state.page = p; state.sidebarOpen = false; state.notifOpen = false; render(); };
+    window.go = (p) => { state.page = p; state.sidebarOpen = false; state.notifOpen = false; window.scrollTo(0, 0); render(); };
     window.toggleNotifs = () => { state.notifOpen = !state.notifOpen; renderNotifs(); };
 
-    window.loginWithGoogle = async () => {
-      try {
-        state.page = 'home';
-        await signInWithPopup(auth, new GoogleAuthProvider());
-      } catch { toast('❌ تعذّر تسجيل الدخول بحساب Google، حاول مجدداً'); }
-    };
-
+    window.loginWithGoogle = async () => { try { state.page = 'home'; await signInWithPopup(auth, new GoogleAuthProvider()); } catch { toast('❌ Google Error'); } };
     window.handleUnifiedLogin = async (e) => {
-      e.preventDefault();
-      const f = new FormData(e.target);
-      const code = f.get('code').trim().toUpperCase();
-      const email = f.get('email').trim();
-      const pass = f.get('password');
+      e.preventDefault(); const f = new FormData(e.target);
+      const code = f.get('code').trim().toUpperCase(), email = f.get('email').trim(), pass = f.get('password');
       try {
         const cred = await signInWithEmailAndPassword(auth, email, pass);
         const uSnap = await getDoc(doc(db, 'users', cred.user.uid));
-        if (uSnap.exists() && uSnap.data().familyCode !== code) {
-          await signOut(auth);
-          return toast('❌ بيانات الدخول غير صحيحة (كود العائلة خطأ)');
-        }
+        if (uSnap.exists() && uSnap.data().familyCode !== code) { await signOut(auth); return toast('❌ Wrong family code'); }
         if (!uSnap.exists()) {
           const memSnap = await getDocs(collection(db, 'families', code, 'members'));
           const found = memSnap.docs.map(d => d.data()).find(m => (m.email || '').toLowerCase() === email.toLowerCase());
-          if (!found) {
-            await signOut(auth);
-            return toast('❌ بيانات الدخول غير صحيحة أو غير مسجل بهذه العائلة');
-          }
+          if (!found) { await signOut(auth); return toast('❌ Not found in family'); }
           await setDoc(doc(db, 'users', cred.user.uid), { name: found.name, email, role: found.role, familyCode: code });
         }
         state.page = 'home';
-        if (!cred.user.emailVerified) {
-          await sendEmailVerification(cred.user);
-          state.needsVerification = true; render();
-        }
-      } catch (err) {
-        if (err.code === 'auth/too-many-requests') {
-          toast('⏳ تم حظر المحاولات مؤقتاً لكثرة الأخطاء، انتظر قليلاً ثم حاول');
-        } else {
-          toast('❌ بيانات الدخول غير صحيحة (كود العائلة أو الإيميل أو كلمة المرور خطأ)');
-        }
-      }
+        if (!cred.user.emailVerified) { await sendEmailVerification(cred.user); state.needsVerification = true; render(); }
+      } catch { toast('❌ Invalid credentials'); }
     };
-
     window.handleRegister = async (e) => {
-      e.preventDefault();
-      const f = new FormData(e.target);
+      e.preventDefault(); const f = new FormData(e.target);
       try {
         const cred = await createUserWithEmailAndPassword(auth, f.get('email').trim(), f.get('password'));
-        await ensureUserFamily(cred.user, f.get('name'));
-        await sendEmailVerification(cred.user);
-        state.page = 'home';
-        state.needsVerification = true; render();
-      } catch (err) {
-        if (err.code === 'auth/email-already-in-use') toast('❌ هذا البريد الإلكتروني مسجل بالفعل');
-        else if (err.code === 'auth/weak-password') toast('❌ كلمة المرور يجب أن تكون 6 أحرف أو أرقام على الأقل');
-        else toast('❌ تعذر إنشاء الحساب، تأكد من البيانات');
-      }
+        await ensureUserFamily(cred.user, f.get('name')); await sendEmailVerification(cred.user);
+        state.page = 'home'; state.needsVerification = true; render();
+      } catch { toast('❌ Error creating account'); }
     };
-
     window.handleForgot = async () => {
-      const email = prompt(t('email'));
-      if (!email) return;
-      try { await sendPasswordResetEmail(auth, email.trim()); toast(t('resetSent')); }
-      catch { toast('❌ تأكد من صحة البريد الإلكتروني'); }
+      const email = prompt(t('email')); if (!email) return;
+      try { await sendPasswordResetEmail(auth, email.trim()); toast(t('resetSent')); } catch { toast('❌ Error'); }
     };
-
     window.handleChangePassword = async (e) => {
-      e.preventDefault();
-      const newPass = new FormData(e.target).get('newPass');
-      if (!newPass || newPass.length < 6) {
-        return toast('❌ كلمة المرور يجب أن تكون 6 أحرف أو أرقام على الأقل');
-      }
-      try {
-        await updatePassword(auth.currentUser, newPass);
-        e.target.reset();
-        toast('✅ تم تغيير كلمة المرور بنجاح');
-      } catch (err) {
-        if (err.code === 'auth/requires-recent-login') {
-          toast('🔒 للأمان: سجّل خروج ثم ادخل مرة أخرى لتغيير كلمة المرور');
-        } else {
-          toast('❌ تعذر تغيير كلمة المرور، حاول مجدداً');
-        }
-      }
+      e.preventDefault(); const newPass = new FormData(e.target).get('newPass');
+      try { await updatePassword(auth.currentUser, newPass); e.target.reset(); toast('✅'); } catch { toast('🔒 Re-login required'); }
     };
-
     window.handleChangeEmail = async (e) => {
-      e.preventDefault();
-      const newEmail = new FormData(e.target).get('newEmail').trim();
-      if (!newEmail) return;
-      try {
-        await verifyBeforeUpdateEmail(auth.currentUser, newEmail);
-        e.target.reset();
-        toast('📩 تم إرسال رابط التأكيد للبريد الجديد، افتحه لتفعيل التغيير');
-      } catch (err) {
-        if (err.code === 'auth/requires-recent-login') {
-          toast('🔒 للأمان: سجّل خروج ثم ادخل مرة أخرى لتغيير البريد الإلكتروني');
-        } else if (err.code === 'auth/email-already-in-use') {
-          toast('❌ هذا البريد الإلكتروني مستخدم بالفعل');
-        } else if (err.code === 'auth/invalid-email') {
-          toast('❌ صيغة البريد الإلكتروني غير صحيحة');
-        } else {
-          toast('❌ تعذر تحديث البريد الإلكتروني، حاول مجدداً');
-        }
-      }
+      e.preventDefault(); const newEmail = new FormData(e.target).get('newEmail').trim();
+      try { await verifyBeforeUpdateEmail(auth.currentUser, newEmail); e.target.reset(); toast('📩'); } catch { toast('🔒 Re-login required'); }
     };
-
     window.checkEmailVerified = async () => {
-      if (!auth.currentUser) return;
-      await auth.currentUser.reload();
+      if (!auth.currentUser) return; await auth.currentUser.reload();
       if (auth.currentUser.emailVerified) {
         state.needsVerification = false;
         const uSnap = await getDoc(doc(db, 'users', auth.currentUser.uid));
         const profile = uSnap.exists() ? uSnap.data() : await ensureUserFamily(auth.currentUser);
-        state.familyCode = profile.familyCode; state.role = profile.role || 'admin';
-        state.memberName = profile.name;
-        state.page = 'home';
-        subscribeFamily(state.familyCode);
-        registerFcmToken();
-        updateLastSeen();
-        render();
-      } else toast('⏳ لم يتم تأكيد البريد الإلكتروني بعد، افحص بريدك');
+        state.familyCode = profile.familyCode; state.role = profile.role || 'admin'; state.memberName = profile.name;
+        subscribeFamily(state.familyCode); registerFcmToken(); updateLastSeen(); render();
+      } else toast('⏳ Not verified yet');
     };
-    window.resendVerifyEmail = async () => {
-      if (auth.currentUser) await sendEmailVerification(auth.currentUser);
-      toast('✅ تم إعادة إرسال رابط التأكيد');
-    };
-
+    window.resendVerifyEmail = async () => { if (auth.currentUser) await sendEmailVerification(auth.currentUser); toast('✅'); };
     window.logout = async () => {
       window.stopAlarmLoop(); clearListeners();
       localStorage.removeItem('contigo-family-code'); localStorage.removeItem('contigo-role');
       localStorage.removeItem('contigo-member-name'); localStorage.removeItem('contigo-email');
-      state.familyCode = ''; state.familyData = null; state.tasks = [];
-      state.members = []; state.contacts = []; state.trash = []; state.notifs = [];
-      state.sidebarOpen = false; state.page = 'home';
-      if (auth.currentUser) await signOut(auth);
-      render();
+      state.familyCode = ''; state.familyData = null; state.sidebarOpen = false; state.page = 'home';
+      if (auth.currentUser) await signOut(auth); render();
     };
 
     window.sendMood = async (m, note = '') => {
-      state.helpNoteOpen = false;
-      updateLastSeen();
+      state.helpNoteOpen = false; updateLastSeen();
       await pushNotif(`💬 ${state.memberName}: ${m}${note ? ' — ' + note : ''}`, 'all', m === t('help'));
-      if (m === t('help')) {
-        sendBackgroundPush('🆘 أحتاج مساعدة', `${state.memberName}: ${note || m}`, 'admin');
-      }
+      if (m === t('help')) sendBackgroundPush('🆘 ' + t('help'), `${state.memberName}: ${note || m}`, 'admin');
       toast(m); render();
     };
     window.openHelpNote = () => { state.helpNoteOpen = true; render(); };
-    window.submitHelpNote = (e) => {
-      e.preventDefault();
-      const note = new FormData(e.target).get('note').trim();
-      window.sendMood(t('help'), note);
-    };
-
+    window.submitHelpNote = (e) => { e.preventDefault(); window.sendMood(t('help'), new FormData(e.target).get('note').trim()); };
     window.markTaskDone = async (id, name, type) => {
       await updateDoc(doc(db, 'families', state.familyCode, 'meds', id), { taken: true });
       await pushNotif(`${TASK_ICONS[type] || '💊'} ✅ ${name} (${state.memberName})`);
     };
-
-    window.undoTaskDone = async (id) => {
-      await updateDoc(doc(db, 'families', state.familyCode, 'meds', id), { taken: false });
-      toast('↩️');
-    };
+    window.undoTaskDone = async (id) => { await updateDoc(doc(db, 'families', state.familyCode, 'meds', id), { taken: false }); toast('↩️'); };
 
     window.shareMedicalWA = () => {
       const med = (state.familyData && state.familyData.medicalId) || {};
       const lines = [
         `🩺 *${t('medicalId')}* — ${state.familyCode}`,
-        med.blood ? `🩸 ${med.blood}` : '',
-        med.condition ? `⚠️ ${med.condition}` : '',
-        med.allergies ? `🚫 ${med.allergies}` : '',
-        med.meds ? `💊 ${med.meds}` : '',
+        med.blood ? `🩸 ${med.blood}` : '', med.condition ? `⚠️ ${med.condition}` : '',
+        med.allergies ? `🚫 ${med.allergies}` : '', med.meds ? `💊 ${med.meds}` : '',
         med.notes ? `📝 ${med.notes}` : ''
       ].filter(Boolean).join('\n');
       window.open(`https://wa.me/?text=${encodeURIComponent(lines)}`, '_blank');
     };
 
     async function getCurrentCoords() {
-      if (isNativeAndroid()) {
-        const Geolocation = window.Capacitor?.Plugins?.Geolocation;
-        if (Geolocation) {
-          const pos = await Geolocation.getCurrentPosition({ enableHighAccuracy: true, timeout: 10000 });
-          return { lat: pos.coords.latitude, lng: pos.coords.longitude };
-        }
+      if (isNativeAndroid() && window.Capacitor?.Plugins?.Geolocation) {
+        const pos = await window.Capacitor.Plugins.Geolocation.getCurrentPosition({ enableHighAccuracy: true, timeout: 10000 });
+        return { lat: pos.coords.latitude, lng: pos.coords.longitude };
       }
-      return new Promise((resolve, reject) => {
-        if (!navigator.geolocation) return reject(new Error('No GPS'));
-        navigator.geolocation.getCurrentPosition(
-          (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
-          (err) => reject(err),
-          { enableHighAccuracy: true, timeout: 10000 }
-        );
+      return new Promise((res, rej) => {
+        if (!navigator.geolocation) return rej(new Error('No GPS'));
+        navigator.geolocation.getCurrentPosition(p => res({ lat: p.coords.latitude, lng: p.coords.longitude }), rej, { enableHighAccuracy: true, timeout: 10000 });
       });
     }
-
+    window.openNearby = async (type) => {
+      try {
+        const c = await getCurrentCoords();
+        window.open(`https://www.google.com/maps/search/${type}/@${c.lat},${c.lng},15z`, '_blank');
+      } catch {
+        window.open(`https://www.google.com/maps/search/${type}`, '_blank');
+      }
+    };
     window.triggerSOS = async () => {
       state.gpsStatus = '...'; render();
       try {
         const coords = await getCurrentCoords();
         state.gpsStatus = `${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}`;
-        await updateDoc(doc(db, 'families', state.familyCode), {
-          sosActive: true, sosAck: false, sosCoords: coords, sosTime: new Date().toLocaleTimeString(), sosBy: state.memberName
-        });
+        await updateDoc(doc(db, 'families', state.familyCode), { sosActive: true, sosAck: false, sosCoords: coords, sosTime: new Date().toLocaleTimeString(), sosBy: state.memberName });
         await pushNotif(`🚨 SOS — ${state.memberName} (${state.gpsStatus})`, 'all', true);
-        sendBackgroundPush('🚨 SOS طوارئ!', `${state.memberName} (${state.gpsStatus})`, 'admin');
+        sendBackgroundPush('🚨 SOS!', `${state.memberName} (${state.gpsStatus})`, 'admin');
         if (navigator.vibrate) navigator.vibrate([500, 150, 500]);
         toast('🚨 SOS!');
-      } catch {
-        state.gpsStatus = 'GPS Error';
-        render();
-      }
+      } catch { state.gpsStatus = 'GPS Error'; render(); }
     };
-
     window.ackSOS = async () => {
       window.stopAlarmLoop();
-      await updateDoc(doc(db, 'families', state.familyCode), {
-        sosAck: true, sosActive: false, lastAckAt: Date.now(), lastAckBy: state.memberName
-      });
+      await updateDoc(doc(db, 'families', state.familyCode), { sosAck: true, sosActive: false, lastAckAt: Date.now(), lastAckBy: state.memberName });
       await addDoc(collection(db, 'families', state.familyCode, 'notifications'), {
-        text: `✅ ${state.memberName}: ${t('sosAckBtn')}`,
-        fromRole: 'admin', fromName: state.memberName,
+        text: `✅ ${state.memberName}: ${t('sosAckBtn')}`, fromRole: 'admin', fromName: state.memberName,
         targetMember: 'all', isSos: false, isAck: true, read: false, createdAt: Date.now(),
         timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
-      sendBackgroundPush('✅ رد المسؤول', `${state.memberName}: ${t('sosAckBtn')}`, 'all');
-      toast('✅ تم إرسال إشعار بأنك في الطريق');
+      sendBackgroundPush('✅ ' + t('sosAckBtn'), state.memberName, 'all');
+      toast('✅');
     };
 
     window.moveToTrash = async (col, id) => {
       if (!confirm(t('confirmDel'))) return;
-      const ref = doc(db, 'families', state.familyCode, col, id);
-      const snap = await getDoc(ref);
+      const ref = doc(db, 'families', state.familyCode, col, id), snap = await getDoc(ref);
       if (snap.exists()) {
-        await addDoc(collection(db, 'families', state.familyCode, 'trash'), {
-          originalCol: col, originalId: id, data: snap.data(),
-          deletedAt: Date.now(), deletedBy: state.memberName
-        });
-        await deleteDoc(ref);
-        toast('🗑️ تم النقل إلى سلة المحذوفات');
+        await addDoc(collection(db, 'families', state.familyCode, 'trash'), { originalCol: col, originalId: id, data: snap.data(), deletedAt: Date.now(), deletedBy: state.memberName });
+        await deleteDoc(ref); toast('🗑️');
       }
     };
-    window.restoreFromTrash = async (trashId) => {
-      const item = state.trash.find(x => x.id === trashId);
-      if (!item) return;
+    window.restoreFromTrash = async (id) => {
+      const item = state.trash.find(x => x.id === id); if (!item) return;
       await setDoc(doc(db, 'families', state.familyCode, item.originalCol, item.originalId), item.data);
-      await deleteDoc(doc(db, 'families', state.familyCode, 'trash', trashId));
-      toast('♻️ تم الاسترجاع بنجاح');
+      await deleteDoc(doc(db, 'families', state.familyCode, 'trash', id)); toast('♻️');
     };
-    window.deleteForever = async (trashId) => {
-      if (!confirm(t('confirmDelForever'))) return;
-      await deleteDoc(doc(db, 'families', state.familyCode, 'trash', trashId));
-      toast('✅ تم الحذف نهائياً');
-    };
-
-    window.changeMonth = (delta) => {
-      state.calDate = new Date(state.calDate.getFullYear(), state.calDate.getMonth() + delta, 1);
-      render();
-    };
-    window.selectCalDay = (dateStr) => { state.selectedCalDay = dateStr; render(); };
+    window.deleteForever = async (id) => { if (!confirm(t('confirmDelForever'))) return; await deleteDoc(doc(db, 'families', state.familyCode, 'trash', id)); toast('✅'); };
+    window.changeMonth = (d) => { state.calDate = new Date(state.calDate.getFullYear(), state.calDate.getMonth() + d, 1); render(); };
+    window.selectCalDay = (ds) => { state.selectedCalDay = ds; render(); };
 
     window.openModal = (type, editId = null) => {
       state.modalType = type; state.editId = editId;
       document.getElementById('modalCancelBtn').textContent = t('cancel');
       document.getElementById('modalSaveBtn').textContent = t('save');
-      const title = document.getElementById('modalTitle');
-      const fields = document.getElementById('modalFields');
+      const title = document.getElementById('modalTitle'), fields = document.getElementById('modalFields');
       if (type === 'task') {
-        const existing = editId ? state.tasks.find(x => x.id === editId) : {};
+        const ex = editId ? state.tasks.find(x => x.id === editId) : {};
         title.textContent = editId ? t('editTask') : t('addTask');
         fields.innerHTML = `
-          <label>Tipo / النوع<select name="type">
-            <option value="med" ${existing.type==='med'?'selected':''}>💊 Medicina / دواء</option>
-            <option value="appointment" ${existing.type==='appointment'?'selected':''}>🩺 Cita / كشف</option>
-            <option value="visit" ${existing.type==='visit'?'selected':''}>🏠 Visita / زيارة</option>
-            <option value="lab" ${existing.type==='lab'?'selected':''}>🧪 Análisis / تحليل</option>
-            <option value="scan" ${existing.type==='scan'?'selected':''}>📋 Examen / فحص</option>
+          <label>Tipo<select name="type">
+            <option value="med" ${ex.type==='med'?'selected':''}>💊 Medicina</option>
+            <option value="appointment" ${ex.type==='appointment'?'selected':''}>🩺 Cita</option>
+            <option value="visit" ${ex.type==='visit'?'selected':''}>🏠 Visita</option>
+            <option value="lab" ${ex.type==='lab'?'selected':''}>🧪 Lab</option>
           </select></label>
-          <label>${t('assignTo')}<select name="assignedTo">
-            <option value="all">${t('allFamily')}</option>
-            ${state.members.map(m => `<option value="${m.name}" ${existing.assignedTo===m.name?'selected':''}>${m.name}</option>`).join('')}
-          </select></label>
-          <label>${t('nameLabel')}<input name="name" value="${existing.name||''}" required /></label>
-          <div class="grid-2">
-            <label>Hora / الوقت<input name="time" type="time" value="${existing.time||'14:00'}" required /></label>
-            <label>Fecha / التاريخ<input name="date" type="date" value="${existing.date||todayStr()}" /></label>
-          </div>
-          <label style="display:flex;align-items:center;gap:8px;flex-direction:row"><input type="checkbox" name="repeatDaily" style="width:auto" ${existing.repeatDaily?'checked':''}/> ${t('repeatDaily')}</label>`;
+          <label>${t('assignTo')}<select name="assignedTo"><option value="all">${t('allFamily')}</option>${state.members.map(m => `<option value="${m.name}" ${ex.assignedTo===m.name?'selected':''}>${m.name}</option>`).join('')}</select></label>
+          <label>${t('nameLabel')}<input name="name" value="${ex.name||''}" required /></label>
+          <div class="grid-2"><label>Hora<input name="time" type="time" value="${ex.time||'14:00'}" required /></label><label>Fecha<input name="date" type="date" value="${ex.date||todayStr()}" /></label></div>
+          <label style="display:flex;align-items:center;gap:8px;flex-direction:row"><input type="checkbox" name="repeatDaily" style="width:auto" ${ex.repeatDaily?'checked':''}/> ${t('repeatDaily')}</label>`;
       } else if (type === 'member') {
-        const existing = editId ? state.members.find(x => x.id === editId) : {};
+        const ex = editId ? state.members.find(x => x.id === editId) : {};
         title.textContent = editId ? t('editMember') : t('addMember');
         fields.innerHTML = `
-          <label>${t('nameLabel')}<input name="name" value="${existing.name||''}" required /></label>
-          <label>${t('email')}<input name="email" type="email" value="${existing.email||''}" required dir="ltr" /></label>
-          ${!editId ? `<label>${t('password')}<div class="pwd-wrap"><input id="memPwd" name="password" type="password" required minlength="6" placeholder="6 أحرف أو أرقام على الأقل" dir="ltr" /><button type="button" class="pwd-eye" onclick="togglePwd('memPwd', this)">👁️</button></div></label>` : ''}
-          <label>Rol / الدور<select name="role"><option value="senior" ${existing.role==='senior'?'selected':''}>👴 Senior / مسن</option><option value="child" ${existing.role==='child'?'selected':''}>🧒 Family / مرافق</option></select></label>
-          <div class="grid-2">
-            <label>Edad / السن<input name="age" type="number" value="${existing.age||''}" /></label>
-            <label>Peso / الوزن (kg)<input name="weight" type="number" value="${existing.weight||''}" /></label>
-          </div>
-          <div class="grid-2">
-            <label>Altura / الطول (cm)<input name="height" type="number" value="${existing.height||''}" /></label>
-            <label>Sangre / الفصيلة<input name="blood" value="${existing.blood||''}" placeholder="A+" /></label>
-          </div>
-          <label>Condición / الأمراض والحالة الصحية<textarea name="condition" rows="2">${existing.condition||''}</textarea></label>`;
+          <label>${t('nameLabel')}<input name="name" value="${ex.name||''}" required /></label>
+          <label>${t('email')}<input name="email" type="email" value="${ex.email||''}" required dir="ltr" /></label>
+          ${!editId ? `<label>${t('password')}<div class="pwd-wrap"><input id="memPwd" name="password" type="password" required minlength="6" dir="ltr" /><button type="button" class="pwd-eye" onclick="togglePwd('memPwd', this)">👁️</button></div></label>` : ''}
+          <label>Rol<select name="role"><option value="senior" ${ex.role==='senior'?'selected':''}>👴 Senior</option><option value="child" ${ex.role==='child'?'selected':''}>🧒 Family</option></select></label>
+          <div class="grid-2"><label>Edad<input name="age" type="number" value="${ex.age||''}" /></label><label>Sangre<input name="blood" value="${ex.blood||''}" placeholder="A+" /></label></div>
+          <label>Condición<textarea name="condition" rows="2">${ex.condition||''}</textarea></label>`;
       } else if (type === 'medical') {
         const med = (state.familyData && state.familyData.medicalId) || {};
         title.textContent = t('editMedical');
         fields.innerHTML = `
-          <label>فصيلة الدم / Blood Type<input name="blood" value="${med.blood||''}" placeholder="O+ / A+ / B+" dir="ltr" /></label>
-          <label>الأمراض المزمنة / Conditions<textarea name="condition" rows="2" placeholder="سكر، ضغط...">${med.condition||''}</textarea></label>
-          <label>الحساسية / Allergies<input name="allergies" value="${med.allergies||''}" placeholder="بنسلين، أدوية..." /></label>
-          <label>الأدوية الأساسية / Medications<textarea name="meds" rows="2">${med.meds||''}</textarea></label>
-          <label>ملاحظات الطوارئ / Emergency Notes<textarea name="notes" rows="2">${med.notes||''}</textarea></label>`;
+          <label>Blood<input name="blood" value="${med.blood||''}" dir="ltr" /></label>
+          <label>Conditions<textarea name="condition" rows="2">${med.condition||''}</textarea></label>
+          <label>Allergies<input name="allergies" value="${med.allergies||''}" /></label>
+          <label>Meds<textarea name="meds" rows="2">${med.meds||''}</textarea></label>
+          <label>Notes<textarea name="notes" rows="2">${med.notes||''}</textarea></label>`;
       } else {
         title.textContent = t('addContact');
-        fields.innerHTML = `<label>${t('nameLabel')}<input name="name" required /></label><label>Relación / القرابة<input name="relation" required /></label><label>Tel / الهاتف<input name="phone" type="tel" required dir="ltr" /></label>`;
+        fields.innerHTML = `<label>${t('nameLabel')}<input name="name" required /></label><label>Relación<input name="relation" required /></label><label>Tel<input name="phone" type="tel" required dir="ltr" /></label>`;
       }
       document.getElementById('modalBg').classList.add('open');
     };
     window.closeModal = () => document.getElementById('modalBg').classList.remove('open');
 
     window.handleModal = async (e) => {
-      e.preventDefault();
-      const f = new FormData(e.target);
+      e.preventDefault(); const f = new FormData(e.target);
       if (state.modalType === 'task') {
-        const payload = {
-          type: f.get('type'), assignedTo: f.get('assignedTo'),
-          name: f.get('name'), time: f.get('time'), date: f.get('date') || todayStr(),
-          repeatDaily: f.get('repeatDaily') === 'on', lastResetDate: todayStr(),
-          taken: false
-        };
-        if (state.editId) {
-          await updateDoc(doc(db, 'families', state.familyCode, 'meds', state.editId), payload);
-        } else {
-          await addDoc(collection(db, 'families', state.familyCode, 'meds'), payload);
-          await pushNotif(`${TASK_ICONS[payload.type]} ${payload.name} (${payload.time})`, payload.assignedTo);
-        }
+        const payload = { type: f.get('type'), assignedTo: f.get('assignedTo'), name: f.get('name'), time: f.get('time'), date: f.get('date') || todayStr(), repeatDaily: f.get('repeatDaily') === 'on', lastResetDate: todayStr(), taken: false };
+        if (state.editId) await updateDoc(doc(db, 'families', state.familyCode, 'meds', state.editId), payload);
+        else { await addDoc(collection(db, 'families', state.familyCode, 'meds'), payload); await pushNotif(`${TASK_ICONS[payload.type]} ${payload.name} (${payload.time})`, payload.assignedTo); }
       } else if (state.modalType === 'member') {
         const email = f.get('email').trim();
-        const payload = {
-          name: f.get('name'), email, role: f.get('role'),
-          age: f.get('age') || '', weight: f.get('weight') || '',
-          height: f.get('height') || '', blood: f.get('blood') || '',
-          condition: f.get('condition') || ''
-        };
-        if (state.editId) {
-          await updateDoc(doc(db, 'families', state.familyCode, 'members', state.editId), payload);
-        } else {
-          const pass = f.get('password');
+        const payload = { name: f.get('name'), email, role: f.get('role'), age: f.get('age') || '', blood: f.get('blood') || '', condition: f.get('condition') || '' };
+        if (state.editId) await updateDoc(doc(db, 'families', state.familyCode, 'members', state.editId), payload);
+        else {
           try {
-            const cred = await createUserWithEmailAndPassword(secondaryAuth, email, pass);
+            const cred = await createUserWithEmailAndPassword(secondaryAuth, email, f.get('password'));
             await sendEmailVerification(cred.user);
-            await setDoc(doc(db, 'users', cred.user.uid), {
-              name: payload.name, email, role: payload.role, familyCode: state.familyCode
-            });
+            await setDoc(doc(db, 'users', cred.user.uid), { name: payload.name, email, role: payload.role, familyCode: state.familyCode });
             await signOut(secondaryAuth);
-            await addDoc(collection(db, 'families', state.familyCode, 'members'), {
-              ...payload, uid: cred.user.uid, createdAt: Date.now()
-            });
-            toast('✅ تم إضافة الفرد وإرسال رابط تأكيد الإيميل له');
-          } catch (err) {
-            if (err.code === 'auth/email-already-in-use') return toast('❌ هذا البريد الإلكتروني مسجل بالفعل');
-            return toast('❌ تعذر إضافة الفرد، تأكد من البيانات');
-          }
+            await addDoc(collection(db, 'families', state.familyCode, 'members'), { ...payload, uid: cred.user.uid, createdAt: Date.now() });
+            toast('✅');
+          } catch { return toast('❌ Error adding member'); }
         }
       } else if (state.modalType === 'medical') {
-        await updateDoc(doc(db, 'families', state.familyCode), {
-          medicalId: {
-            blood: f.get('blood') || '', condition: f.get('condition') || '',
-            allergies: f.get('allergies') || '', meds: f.get('meds') || '',
-            notes: f.get('notes') || ''
-          }
-        });
-        toast('✅ تم حفظ البيانات الطبية');
+        await updateDoc(doc(db, 'families', state.familyCode), { medicalId: { blood: f.get('blood') || '', condition: f.get('condition') || '', allergies: f.get('allergies') || '', meds: f.get('meds') || '', notes: f.get('notes') || '' } });
+        toast('✅');
       } else {
-        await addDoc(collection(db, 'families', state.familyCode, 'contacts'), {
-          name: f.get('name'), relation: f.get('relation'), phone: f.get('phone').trim(), emoji: '📞'
-        });
+        await addDoc(collection(db, 'families', state.familyCode, 'contacts'), { name: f.get('name'), relation: f.get('relation'), phone: f.get('phone').trim(), emoji: '📞' });
       }
       window.closeModal();
     };
@@ -1403,386 +954,199 @@
       const n = state.notifs.find(x => x.id === id);
       await updateDoc(doc(db, 'families', state.familyCode, 'notifications', id), { read: true });
       state.notifOpen = false;
-      if (n) {
-        const txt = (n.text || '');
-        if (n.isSos || txt.includes('SOS') || txt.includes('🆘') || txt.includes('مساعدة') || txt.includes('ayuda') || txt.includes('help')) {
-          window.go('emergency');
-        } else if (txt.includes('💊') || txt.includes('🩺') || txt.includes('⏰') || txt.includes('🏠') || txt.includes('🧪') || txt.includes('📋')) {
-          window.go('tasks');
-        } else {
-          window.go('home');
-        }
-      } else {
-        render();
-      }
+      if (n && (n.isSos || (n.text || '').includes('SOS'))) window.go('emergency');
+      else if (n && ((n.text || '').includes('💊') || (n.text || '').includes('⏰'))) window.go('tasks');
+      else render();
     };
-
-    window.markAllRead = async () => {
-      for (const n of state.notifs.filter(x => !x.read)) {
-        await updateDoc(doc(db, 'families', state.familyCode, 'notifications', n.id), { read: true });
-      }
-    };
-
-    function getLangSelectHTML() {
-      return `
-        <select class="lang-select" onchange="setLang(this.value)">
-          <option value="es" ${state.lang==='es'?'selected':''}>🇪🇸 ES</option>
-          <option value="ar" ${state.lang==='ar'?'selected':''}>🇪🇬 AR</option>
-          <option value="en" ${state.lang==='en'?'selected':''}>🇬🇧 EN</option>
-          <option value="it" ${state.lang==='it'?'selected':''}>🇮🇹 IT</option>
-        </select>`;
-    }
+    window.markAllRead = async () => { for (const n of state.notifs.filter(x => !x.read)) await updateDoc(doc(db, 'families', state.familyCode, 'notifications', n.id), { read: true }); };
 
     function renderNotifs() {
       const dd = document.getElementById('notifDropdown');
       dd.className = 'notif-dropdown' + (state.notifOpen ? ' open' : '');
-      dd.innerHTML = `
-        <div class="notif-head">
-          <span>🔔 ${t('notifs')}</span>
-          <button class="btn btn-soft" style="padding:4px 10px;font-size:11px" onclick="markAllRead()">${t('markRead')}</button>
-        </div>
-        <div class="notif-list">
-          ${state.notifs.map(n => `
-            <div class="notif-item ${n.read ? 'read' : 'unread'}" onclick="readOneNotif('${n.id}')">
-              ${n.read ? '✓ ' : '● '}${n.text}
-              <small>${n.timeStr || ''}</small>
-            </div>`).join('') || `<div class="notif-item">${t('noNotifs')}</div>`}
-        </div>`;
+      dd.innerHTML = `<div class="notif-head"><span>🔔 ${t('notifs')}</span><button class="btn btn-soft" style="padding:4px 10px;font-size:11px" onclick="markAllRead()">${t('markRead')}</button></div>
+        <div class="notif-list">${state.notifs.map(n => `<div class="notif-item ${n.read ? 'read' : 'unread'}" onclick="readOneNotif('${n.id}')">${n.read ? '✓ ' : '● '}${n.text}<small>${n.timeStr || ''}</small></div>`).join('') || `<div class="notif-item">${t('noNotifs')}</div>`}</div>`;
     }
 
     function renderCalendarHTML() {
-      const y = state.calDate.getFullYear();
-      const m = state.calDate.getMonth();
+      const y = state.calDate.getFullYear(), m = state.calDate.getMonth();
       const monthName = state.calDate.toLocaleDateString(state.lang === 'ar' ? 'ar-EG' : state.lang, { month: 'long', year: 'numeric' });
-      const firstDay = new Date(y, m, 1).getDay();
-      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const firstDay = new Date(y, m, 1).getDay(), daysInMonth = new Date(y, m + 1, 0).getDate();
       const heads = state.lang === 'ar' ? ['ح','ن','ث','ر','خ','ج','س'] : ['S','M','T','W','T','F','S'];
-
       let cells = heads.map(h => `<div class="cal-head">${h}</div>`).join('');
       for (let i = 0; i < firstDay; i++) cells += `<div class="cal-day empty"></div>`;
       for (let d = 1; d <= daysInMonth; d++) {
         const ds = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
         const hasEvent = state.tasks.some(tk => tk.date === ds || tk.repeatDaily);
-        const cls = ['cal-day', ds===todayStr()?'today':'', ds===state.selectedCalDay?'selected':''].join(' ');
-        cells += `<div class="${cls}" onclick="selectCalDay('${ds}')">${d}${hasEvent?'<div class="cal-dot"></div>':''}</div>`;
+        cells += `<div class="cal-day ${ds===todayStr()?'today':''} ${ds===state.selectedCalDay?'selected':''}" onclick="selectCalDay('${ds}')">${d}${hasEvent?'<div class="cal-dot"></div>':''}</div>`;
       }
       const dayTasks = state.tasks.filter(tk => tk.date === state.selectedCalDay || tk.repeatDaily);
-      return `
-        <div class="card">
-          <div class="row" style="justify-content:space-between">
-            <button class="btn btn-outline" onclick="changeMonth(-1)">‹</button>
-            <b>📅 ${monthName}</b>
-            <button class="btn btn-outline" onclick="changeMonth(1)">›</button>
-          </div>
-          <div class="cal-grid">${cells}</div>
-        </div>
-        <div class="card">
-          <h3 style="margin-bottom:10px;color:var(--primary)">📌 ${state.selectedCalDay}</h3>
-          ${dayTasks.map(tk => `
-            <div class="list-item">
-              <div style="font-size:22px">${tk.taken ? '✅' : (TASK_ICONS[tk.type] || '💊')}</div>
-              <div class="grow"><b>${tk.name}</b><small style="display:block;color:var(--muted)">🕒 ${tk.time} | 👤 ${tk.assignedTo==='all'?t('allFamily'):tk.assignedTo}</small></div>
-            </div>`).join('') || `<p style="color:var(--muted);text-align:center">—</p>`}
-        </div>`;
+      return `<div class="card"><div class="row" style="justify-content:space-between"><button class="btn btn-outline" onclick="changeMonth(-1)">‹</button><b>📅 ${monthName}</b><button class="btn btn-outline" onclick="changeMonth(1)">›</button></div><div class="cal-grid">${cells}</div></div>
+        <div class="card"><h3 style="margin-bottom:10px;color:var(--primary)">📌 ${state.selectedCalDay}</h3>${dayTasks.map(tk => `<div class="list-item"><div style="font-size:22px">${tk.taken ? '✅' : (TASK_ICONS[tk.type] || '💊')}</div><div class="grow"><b>${tk.name}</b><small style="display:block;color:var(--muted)">🕒 ${tk.time}</small></div></div>`).join('') || `<p style="color:var(--muted);text-align:center">—</p>`}</div>`;
     }
 
     function render() {
-      document.documentElement.lang = state.lang;
-      document.documentElement.dir = I18N[state.lang].dir;
+      document.documentElement.lang = state.lang; document.documentElement.dir = I18N[state.lang].dir;
       renderNotifs();
       const root = document.getElementById('root');
-      const langBar = getLangSelectHTML();
-      const themeBtn = `<button class="icon-btn" onclick="toggleTheme()">${state.theme==='dark'?'☀️':'🌙'}</button>`;
 
       if (state.needsVerification) {
-        root.innerHTML = `
-          <header class="topbar">
-            <div class="brand"><img src="icon.png" alt="Contigo" loading="eager" fetchpriority="high" /><div><b>Contigo</b><small>${t('tagline')}</small></div></div>
-            <div class="top-actions">${themeBtn}${langBar}</div>
-          </header>
-          <div class="auth-wrap anim-up">
-            <div class="card" style="text-align:center">
-              <div style="font-size:48px;margin-bottom:8px">📩</div>
-              <h2 style="color:var(--primary);margin-bottom:8px">${t('verifyTitle')}</h2>
-              <p style="font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:16px">${t('verifyDesc')}<br><b dir="ltr">${state.user?.email || ''}</b></p>
-              <button class="btn btn-primary btn-full" onclick="checkEmailVerified()">✅ ${t('verifyBtn')}</button>
-              <button class="btn btn-soft btn-full" style="margin-top:10px" onclick="resendVerifyEmail()">${t('resendBtn')}</button>
-              <button class="btn btn-outline btn-full" style="margin-top:10px" onclick="logout()">${t('logout')}</button>
-            </div>
-          </div>
-          <div class="bottom-watermark-bar"><div class="glass-watermark">✨ Powered by Samy Aziz</div></div>`;
+        root.innerHTML = `<div class="auth-wrap anim-up"><div class="card" style="text-align:center">
+          <div style="font-size:48px">📩</div><h2 style="color:var(--primary);margin:8px 0">${t('verifyTitle')}</h2>
+          <p style="font-size:0.9rem;color:var(--muted);margin-bottom:14px">${t('verifyDesc')}<br><b dir="ltr">${state.user?.email || ''}</b></p>
+          <button class="btn btn-primary btn-full" onclick="checkEmailVerified()">✅ ${t('verifyBtn')}</button>
+          <button class="btn btn-soft btn-full" style="margin-top:8px" onclick="resendVerifyEmail()">${t('resendBtn')}</button>
+          <button class="btn btn-outline btn-full" style="margin-top:8px" onclick="logout()">${t('logout')}</button>
+        </div></div>`;
         return;
       }
 
       if (!state.familyCode) {
-        root.innerHTML = `
-          <header class="topbar">
-            <div class="brand"><img src="icon.png" alt="Contigo" loading="eager" fetchpriority="high" /><div><b>Contigo</b><small>${t('tagline')}</small></div></div>
-            <div class="top-actions">${themeBtn}${langBar}</div>
-          </header>
-          <div class="auth-wrap anim-up">
-            <div class="card">
-              <div class="auth-tabs">
-                <button class="${state.authTab==='login'?'active':''}" onclick="setAuthTab('login')">${t('login')}</button>
-                <button class="${state.authTab==='register'?'active':''}" onclick="setAuthTab('register')">${t('register')}</button>
-              </div>
-              ${state.authTab === 'login' ? `
-                <form onsubmit="handleUnifiedLogin(event)">
-                  <label>${t('famCode')}<input name="code" required placeholder="FAM-XXXX" dir="ltr" /></label>
-                  <label>${t('email')}<input name="email" type="email" required dir="ltr" /></label>
-                  <label>${t('password')}
-                    <div class="pwd-wrap">
-                      <input id="loginPwd" name="password" type="password" required dir="ltr" />
-                      <button type="button" class="pwd-eye" onclick="togglePwd('loginPwd', this)">👁️</button>
-                    </div>
-                  </label>
-                  <button class="btn btn-primary btn-full" type="submit">${t('signIn')}</button>
-                </form>
-                <button class="btn btn-outline btn-full" style="margin-top:10px" onclick="loginWithGoogle()">🌐 ${t('googleBtn')}</button>
-                <button class="link-toggle" onclick="handleForgot()">${t('forgotBtn')}</button>
-              ` : `
-                <form onsubmit="handleRegister(event)">
-                  <label>${t('adminName')}<input name="name" required /></label>
-                  <label>${t('email')}<input name="email" type="email" required dir="ltr" /></label>
-                  <label>${t('password')}
-                    <div class="pwd-wrap">
-                      <input id="regPwd" name="password" type="password" required minlength="6" dir="ltr" />
-                      <button type="button" class="pwd-eye" onclick="togglePwd('regPwd', this)">👁️</button>
-                    </div>
-                  </label>
-                  <button class="btn btn-primary btn-full" type="submit">${t('createBtn')}</button>
-                </form>
-              `}
-            </div>
+        root.innerHTML = `<div class="auth-wrap anim-up">
+          <div style="text-align:center;margin-bottom:16px">
+            <img src="icon.png" style="width:72px;height:72px;border-radius:18px;box-shadow:var(--glass-shadow)" />
+            <h1 style="color:var(--primary);margin-top:8px">Contigo</h1>
+            <p style="font-size:0.85rem;color:var(--muted)">${t('tagline')}</p>
           </div>
-          <div class="bottom-watermark-bar"><div class="glass-watermark">✨ Powered by Samy Aziz</div></div>`;
+          <div class="card">
+            <div class="auth-tabs">
+              <button class="${state.authTab==='login'?'active':''}" onclick="setAuthTab('login')">${t('login')}</button>
+              <button class="${state.authTab==='register'?'active':''}" onclick="setAuthTab('register')">${t('register')}</button>
+            </div>
+            ${state.authTab === 'login' ? `
+              <form onsubmit="handleUnifiedLogin(event)">
+                <label>${t('famCode')}<input name="code" required placeholder="FAM-XXXX" dir="ltr" /></label>
+                <label>${t('email')}<input name="email" type="email" required dir="ltr" /></label>
+                <label>${t('password')}<div class="pwd-wrap"><input id="loginPwd" name="password" type="password" required dir="ltr" /><button type="button" class="pwd-eye" onclick="togglePwd('loginPwd', this)">👁️</button></div></label>
+                <button class="btn btn-primary btn-full" type="submit">${t('signIn')}</button>
+              </form>
+              <button class="btn btn-outline btn-full" style="margin-top:10px" onclick="loginWithGoogle()">🌐 ${t('googleBtn')}</button>
+              <button class="link-toggle" onclick="handleForgot()">${t('forgotBtn')}</button>
+            ` : `
+              <form onsubmit="handleRegister(event)">
+                <label>${t('adminName')}<input name="name" required /></label>
+                <label>${t('email')}<input name="email" type="email" required dir="ltr" /></label>
+                <label>${t('password')}<div class="pwd-wrap"><input id="regPwd" name="password" type="password" required minlength="6" dir="ltr" /><button type="button" class="pwd-eye" onclick="togglePwd('regPwd', this)">👁️</button></div></label>
+                <button class="btn btn-primary btn-full" type="submit">${t('createBtn')}</button>
+              </form>
+            `}
+          </div>
+          <div class="wm-footer">✨ Powered by Samy Aziz</div>
+        </div>`;
         return;
       }
 
       const fam = state.familyData || { sosActive: false, medicalId: {} };
       const unreadCount = state.notifs.filter(n => !n.read).length;
       const doneCount = state.tasks.filter(tk => tk.taken).length;
+      const nextTask = state.tasks.find(tk => !tk.taken && (!tk.date || tk.date === todayStr() || tk.repeatDaily));
       const mapUrl = fam.sosCoords ? `https://www.google.com/maps?q=${fam.sosCoords.lat},${fam.sosCoords.lng}` : '';
 
       const navItems = [
-        ['home', '🏠', t('navHome')],
-        ['tasks', '💊', t('navTasks')],
-        ['calendar', '📅', t('navCal')],
+        ['home', '🏠', t('navHome')], ['tasks', '💊', t('navTasks')], ['calendar', '📅', t('navCal')],
         ...(state.role === 'admin' ? [['members', '👥', t('navMembers')]] : []),
-        ['contacts', '📞', t('navContacts')],
-        ['emergency', '🚨', t('navSos')],
+        ['contacts', '📞', t('navContacts')], ['emergency', '🚨', t('navSos')],
         ...(state.role === 'admin' ? [['trash', '🗑️', `${t('navTrash')} (${state.trash.length})`]] : []),
         ['account', '👤', t('navAccount')]
       ];
 
       let body = '';
       if (fam.sosActive) {
-        body += `
-          <div class="sos-banner row">
-            <div class="grow">🚨 SOS — ${fam.sosBy || ''} (${fam.sosTime || ''}) ${mapUrl ? `<a class="btn btn-primary" style="padding:5px 10px" target="_blank" href="${mapUrl}">Maps</a>` : ''}</div>
-            ${state.role==='admin'?`
-              <button class="btn btn-danger" onclick="stopAlarmLoop()">🔇 ${t('sosStopAlarm')}</button>
-              <button class="btn btn-success" onclick="ackSOS()">✅ ${t('sosAckBtn')}</button>
-            `:''}
-          </div>`;
+        body += `<div class="sos-banner row"><div class="grow">🚨 SOS — ${fam.sosBy || ''} (${fam.sosTime || ''}) ${mapUrl ? `<a class="btn btn-primary" style="padding:4px 10px" target="_blank" href="${mapUrl}">Maps</a>` : ''}</div>
+          ${state.role==='admin'?`<button class="btn btn-danger" onclick="stopAlarmLoop()">🔇</button><button class="btn btn-success" onclick="ackSOS()">✅ ${t('sosAckBtn')}</button>`:''}</div>`;
       }
 
       if (state.page === 'home') {
-        if (state.role !== 'admin') {
-          body += `
-            <section class="hero anim-up">
-              <div>
-                <h2>${t('hello')}, ${state.memberName}!</h2>
-                <p>${t('howAreYou')}</p>
-                <div class="row">
-                  <button class="mood-btn" onclick="sendMood('${t('good')}')">😊 ${t('good')}</button>
-                  <button class="mood-btn" onclick="sendMood('${t('ok')}')">🙂 ${t('ok')}</button>
-                  <button class="mood-btn" onclick="openHelpNote()">🆘 ${t('help')}</button>
-                </div>
-                ${state.helpNoteOpen ? `
-                  <form onsubmit="submitHelpNote(event)" class="row" style="margin-top:10px">
-                    <input name="note" placeholder="${t('helpNotePh')}" style="flex:1;color:#0f172a;background:rgba(255,255,255,0.9)" />
-                    <button class="btn btn-danger" type="submit">${t('sendHelp')}</button>
-                  </form>` : ''}
-              </div>
-              <div style="font-size:44px">🫶</div>
-            </section>`;
-        } else {
-          body += `
-            <section class="hero anim-up">
-              <div>
-                <h2>${t('hello')}, ${state.memberName}!</h2>
-                <p>${t('tagline')}</p>
-              </div>
-              <div style="font-size:44px">🛡️</div>
-            </section>`;
-        }
-        body += `
-          <section class="grid-3 anim-up">
-            ${state.role === 'admin' ? `<div class="stat-card"><small>${t('members')}</small><h3>${state.members.length}</h3></div>` : ''}
-            <div class="stat-card"><small>${t('tasks')}</small><h3>${state.tasks.length}</h3><small style="color:var(--success)">${t('completed')}: ${doneCount}</small></div>
-            <div class="stat-card"><small>${t('famCode')}</small><h3 style="color:var(--primary)">${state.familyCode}</h3></div>
-          </section>
-          <section class="grid-4 anim-up">
-            <button class="quick-tile q-blue" onclick="go('tasks')"><span style="font-size:26px">💊</span>${t('tasks')}</button>
-            <button class="quick-tile q-green" onclick="go('calendar')"><span style="font-size:26px">📅</span>${t('navCal')}</button>
-            <button class="quick-tile q-amber" onclick="go('contacts')"><span style="font-size:26px">📱</span>${t('contacts')}</button>
-            <button class="quick-tile q-violet" onclick="toggleNotifs()"><span style="font-size:26px">🔔</span>${t('notifs')} (${unreadCount})</button>
-          </section>`;
+        body += `<section class="hero anim-up">
+          <h2>${t('hello')}, ${state.memberName}!</h2>
+          <p>${state.role !== 'admin' ? t('howAreYou') : t('tagline')}</p>
+          ${state.role !== 'admin' ? `
+            <div class="mood-grid">
+              <button class="mood-btn" onclick="sendMood('${t('good')}')"><span>😊</span><span>${t('good')}</span></button>
+              <button class="mood-btn" onclick="sendMood('${t('ok')}')"><span>🙂</span><span>${t('ok')}</span></button>
+              <button class="mood-btn" onclick="openHelpNote()"><span>🆘</span><span>${t('help')}</span></button>
+            </div>
+            ${state.helpNoteOpen ? `<form onsubmit="submitHelpNote(event)" class="row" style="margin-top:12px"><input name="note" placeholder="${t('helpNotePh')}" style="flex:1;color:#0f172a;background:#fff" /><button class="btn btn-danger" type="submit">${t('sendHelp')}</button></form>` : ''}
+          ` : ''}
+        </section>`;
+
+        // Next Dose Card
+        body += `<div class="card next-dose-card anim-up">
+          <small style="color:var(--primary);font-weight:800;display:block;margin-bottom:6px">⏰ ${t('nextDose')}</small>
+          ${nextTask ? `
+            <div class="row">
+              <div style="font-size:28px">${TASK_ICONS[nextTask.type] || '💊'}</div>
+              <div class="grow"><b style="font-size:1.05rem">${nextTask.name}</b><small style="display:block;color:var(--muted)">🕒 ${nextTask.time}</small></div>
+              <button class="btn btn-success" onclick="markTaskDone('${nextTask.id}','${nextTask.name}','${nextTask.type||'med'}')">${t('markDone')} ✅</button>
+            </div>` : `<p style="color:var(--muted);font-weight:700">✅ ${t('noPending')}</p>`}
+        </div>`;
+
+        body += `<section class="${state.role === 'admin' ? 'grid-3' : 'grid-2'} anim-up">
+          ${state.role === 'admin' ? `<div class="stat-card"><small>${t('members')}</small><h3>${state.members.length}</h3></div>` : ''}
+          <div class="stat-card"><small>${t('completed')}</small><h3 style="color:var(--success)">${doneCount}/${state.tasks.length}</h3></div>
+          <div class="stat-card"><small>${t('famCode')}</small><h3 style="color:var(--primary);font-size:1.1rem">${state.familyCode}</h3></div>
+        </section>`;
       } else if (state.page === 'tasks') {
-        body += `
-          <div class="row" style="justify-content:space-between;margin-bottom:12px">
-            <h2>💊 ${t('navTasks')} (${state.tasks.length})</h2>
-            ${state.role==='admin'?`<button class="btn btn-primary" onclick="openModal('task')">${t('addTask')}</button>`:''}
-          </div>
-          <div class="card">
-            ${state.tasks.map(tk => `
-              <div class="list-item">
-                <div style="font-size:24px">${tk.taken ? '✅' : (TASK_ICONS[tk.type] || '💊')}</div>
-                <div class="grow">
-                  <b>${tk.name}</b> ${tk.repeatDaily?`<span class="health-pill">🔁 ${t('dailyBadge')}</span>`:''}
-                  <small style="display:block;color:var(--muted)">🕒 ${tk.time} ${tk.date?`| 📅 ${tk.date}`:''} | 👤 ${tk.assignedTo==='all'?t('allFamily'):(tk.assignedTo||t('allFamily'))}</small>
-                </div>
-                ${!tk.taken ? `<button class="btn btn-success" onclick="markTaskDone('${tk.id}','${tk.name}','${tk.type||'med'}')">${t('markDone')}</button>` : `<span style="color:var(--success);font-weight:800">${t('done')}</span> <button class="btn btn-outline" style="padding:6px 10px" title="${t('undoBtn')}" onclick="undoTaskDone('${tk.id}')">↩️</button>`}
-                ${state.role==='admin'?`
-                  <button class="btn btn-outline" onclick="openModal('task','${tk.id}')">✏️</button>
-                  <button class="btn btn-outline" onclick="moveToTrash('meds','${tk.id}')">🗑️</button>
-                `:''}
-              </div>`).join('') || `<p style="text-align:center;color:var(--muted)">—</p>`}
-          </div>`;
+        body += `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>💊 ${t('navTasks')}</h2>${state.role==='admin'?`<button class="btn btn-primary" onclick="openModal('task')">${t('addTask')}</button>`:''}</div>
+          <div class="card">${state.tasks.map(tk => `<div class="list-item">
+            <div style="font-size:24px">${tk.taken ? '✅' : (TASK_ICONS[tk.type] || '💊')}</div>
+            <div class="grow"><b>${tk.name}</b> ${tk.repeatDaily?`<span class="health-pill">🔁</span>`:''}<small style="display:block;color:var(--muted)">🕒 ${tk.time} | 👤 ${tk.assignedTo==='all'?t('allFamily'):tk.assignedTo}</small></div>
+            ${!tk.taken ? `<button class="btn btn-success" onclick="markTaskDone('${tk.id}','${tk.name}','${tk.type||'med'}')">${t('markDone')}</button>` : `<button class="btn btn-outline" style="padding:6px 10px" onclick="undoTaskDone('${tk.id}')">↩️</button>`}
+            ${state.role==='admin'?`<button class="btn btn-outline" onclick="openModal('task','${tk.id}')">✏️</button><button class="btn btn-outline" onclick="moveToTrash('meds','${tk.id}')">🗑️</button>`:''}
+          </div>`).join('') || `<p style="text-align:center;color:var(--muted)">—</p>`}</div>`;
       } else if (state.page === 'calendar') {
         body += `<h2 style="margin-bottom:12px">📅 ${t('navCal')}</h2>${renderCalendarHTML()}`;
       } else if (state.page === 'members' && state.role === 'admin') {
-        body += `
-          <div class="row" style="justify-content:space-between;margin-bottom:12px">
-            <h2>👨‍👩‍👧‍👦 ${t('navMembers')}</h2>
-            <button class="btn btn-primary" onclick="openModal('member')">${t('addMember')}</button>
-          </div>
-          <div class="card">
-            <p style="color:var(--muted);font-size:13px;margin-bottom:10px">${t('famCode')}: <b style="color:var(--primary)">${state.familyCode}</b></p>
-            ${state.members.map(m => `
-              <div class="list-item">
-                <div class="avatar">${m.role==='senior'?'👴':'🧒'}</div>
-                <div class="grow">
-                  <b>${m.name}</b> <small style="color:var(--muted)">(${m.email || ''})</small>
-                  ${m.lastSeen ? `<small style="display:block;color:var(--primary);font-size:11px;font-weight:700">🕒 ${t('lastSeen')}: ${new Date(m.lastSeen).toLocaleString()}</small>` : ''}
-                  <div class="health-pills">
-                    ${m.age ? `<span class="health-pill">${m.age}</span>` : ''}
-                    ${m.weight ? `<span class="health-pill">${m.weight} kg</span>` : ''}
-                    ${m.height ? `<span class="health-pill">${m.height} cm</span>` : ''}
-                    ${m.blood ? `<span class="health-pill">🩸 ${m.blood}</span>` : ''}
-                    ${m.condition ? `<span class="health-pill" style="background:rgba(225,29,72,0.14);color:#e11d48">${m.condition}</span>` : ''}
-                  </div>
-                </div>
-                <button class="btn btn-outline" onclick="openModal('member','${m.id}')">✏️</button>
-                <button class="btn btn-outline" onclick="moveToTrash('members','${m.id}')">🗑️</button>
-              </div>`).join('') || `<p style="text-align:center;color:var(--muted)">—</p>`}
-          </div>`;
+        body += `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>👥 ${t('navMembers')}</h2><button class="btn btn-primary" onclick="openModal('member')">${t('addMember')}</button></div>
+          <div class="card">${state.members.map(m => `<div class="list-item">
+            <div class="avatar">${m.role==='senior'?'👴':'🧒'}</div>
+            <div class="grow"><b>${m.name}</b><small style="display:block;color:var(--muted)">${m.email || ''}</small>
+              ${m.lastSeen ? `<small style="display:block;color:var(--primary);font-weight:700">🕒 ${t('lastSeen')}: ${new Date(m.lastSeen).toLocaleString()}</small>` : ''}
+              <div class="health-pills">${m.blood?`<span class="health-pill">🩸 ${m.blood}</span>`:''}${m.condition?`<span class="health-pill" style="background:rgba(225,29,72,0.12);color:var(--danger)">${m.condition}</span>`:''}</div>
+            </div>
+            <button class="btn btn-outline" onclick="openModal('member','${m.id}')">✏️</button>
+            <button class="btn btn-outline" onclick="moveToTrash('members','${m.id}')">🗑️</button>
+          </div>`).join('') || `<p style="text-align:center;color:var(--muted)">—</p>`}</div>`;
       } else if (state.page === 'contacts') {
-        body += `
-          <div class="row" style="justify-content:space-between;margin-bottom:12px">
-            <h2>📱 ${t('navContacts')}</h2>
-            ${state.role==='admin'?`<button class="btn btn-primary" onclick="openModal('contact')">${t('addContact')}</button>`:''}
-          </div>
-          <div class="grid-3">
-            ${state.contacts.map(c => {
-              const cleanPhone = String(c.phone || '').replace(/[^\d+]/g, '');
-              return `
-              <div class="card" style="text-align:center">
-                <div style="font-size:32px">📱</div>
-                <h3 style="margin:6px 0 4px">${c.name}</h3>
-                <p style="color:var(--muted);margin-bottom:10px;font-size:13px">${c.relation}<br><span dir="ltr">${c.phone}</span></p>
-                <div class="row" style="justify-content:center">
-                  <a class="btn btn-primary" href="tel:${cleanPhone}">📞 ${t('callBtn')}</a>
-                  <a class="btn btn-whatsapp" target="_blank" href="https://wa.me/${cleanPhone.replace('+','')}">💬 ${t('waBtn')}</a>
-                  ${state.role==='admin'?`<button class="btn btn-outline" onclick="moveToTrash('contacts','${c.id}')">🗑️</button>`:''}
-                </div>
-              </div>`;
-            }).join('') || `<p style="text-align:center;color:var(--muted)">—</p>`}
-          </div>`;
+        body += `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>📞 ${t('navContacts')}</h2>${state.role==='admin'?`<button class="btn btn-primary" onclick="openModal('contact')">${t('addContact')}</button>`:''}</div>
+          <div class="grid-2">${state.contacts.map(c => {
+            const p = String(c.phone || '').replace(/[^\d+]/g, '');
+            return `<div class="card" style="text-align:center"><h3>${c.name}</h3><p style="color:var(--muted);font-size:0.8rem;margin:4px 0 10px">${c.relation}<br><span dir="ltr">${c.phone}</span></p>
+              <div class="row" style="justify-content:center"><a class="btn btn-primary" href="tel:${p}">📞</a><a class="btn btn-whatsapp" target="_blank" href="https://wa.me/${p.replace('+','')}">💬</a>${state.role==='admin'?`<button class="btn btn-outline" onclick="moveToTrash('contacts','${c.id}')">🗑️</button>`:''}</div></div>`;
+          }).join('') || `<p style="text-align:center;color:var(--muted)">—</p>`}</div>`;
       } else if (state.page === 'emergency') {
         const med = fam.medicalId || {};
-        body += `
-          <div class="card" style="text-align:center">
-            <div style="font-size:48px">🚨</div>
-            <h2 style="color:var(--danger);margin:6px 0">${t('sosTitle')}</h2>
-            <button class="sos-big" onclick="triggerSOS()">${t('sosBtn')}</button>
-            ${state.gpsStatus ? `<p style="margin-top:8px"><b>📍 ${state.gpsStatus}</b></p>` : ''}
-            ${mapUrl ? `<a class="btn btn-primary" style="margin-top:10px" target="_blank" href="${mapUrl}">Google Maps</a>` : ''}
+        body += `<div class="card" style="text-align:center">
+          <div style="font-size:44px">🚨</div><h2 style="color:var(--danger);margin:6px 0">${t('sosTitle')}</h2>
+          <button class="sos-big" onclick="triggerSOS()">${t('sosBtn')}</button>
+          ${state.gpsStatus ? `<p><b>📍 ${state.gpsStatus}</b></p>` : ''}
+          ${mapUrl ? `<a class="btn btn-primary" style="margin-top:8px" target="_blank" href="${mapUrl}">Google Maps</a>` : ''}
+          <div class="grid-2" style="margin-top:14px">
+            <button class="btn btn-soft" onclick="openNearby('hospital')">🏥 ${t('nearHospital')}</button>
+            <button class="btn btn-soft" onclick="openNearby('pharmacy')">💊 ${t('nearPharmacy')}</button>
           </div>
-          <div class="card">
-            <div class="row" style="justify-content:space-between;margin-bottom:10px">
-              <h3 style="color:var(--primary)">🩺 ${t('medicalId')}</h3>
-              <div class="row">
-                <button class="btn btn-whatsapp" onclick="shareMedicalWA()">💬 ${t('shareMedical')}</button>
-                <button class="btn btn-soft" onclick="openModal('medical')">${t('editMedical')}</button>
-              </div>
-            </div>
-            <div class="health-pills">
-              ${med.blood ? `<span class="health-pill">🩸 ${med.blood}</span>` : ''}
-              ${med.condition ? `<span class="health-pill" style="background:rgba(225,29,72,0.14);color:#e11d48">${med.condition}</span>` : ''}
-              ${med.allergies ? `<span class="health-pill">⚠️ ${med.allergies}</span>` : ''}
-            </div>
-            ${med.meds ? `<p style="margin-top:10px;font-size:13px"><b>💊</b> ${med.meds}</p>` : ''}
-            ${med.notes ? `<p style="margin-top:6px;font-size:13px;color:var(--muted)"><b>📝</b> ${med.notes}</p>` : ''}
-            ${!med.blood && !med.condition && !med.allergies && !med.meds ? `<p style="color:var(--muted);font-size:13px">—</p>` : ''}
-          </div>`;
+        </div>
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:10px">
+            <h3 style="color:var(--primary)">🩺 ${t('medicalId')}</h3>
+            <div class="row"><button class="btn btn-whatsapp" onclick="shareMedicalWA()">💬</button><button class="btn btn-soft" onclick="openModal('medical')">${t('editMedical')}</button></div>
+          </div>
+          <div class="health-pills">${med.blood?`<span class="health-pill">🩸 ${med.blood}</span>`:''}${med.condition?`<span class="health-pill" style="background:rgba(225,29,72,0.12);color:var(--danger)">${med.condition}</span>`:''}${med.allergies?`<span class="health-pill">⚠️ ${med.allergies}</span>`:''}</div>
+          ${med.meds ? `<p style="margin-top:8px;font-size:0.85rem"><b>💊</b> ${med.meds}</p>` : ''}
+          ${med.notes ? `<p style="margin-top:4px;font-size:0.85rem;color:var(--muted)"><b>📝</b> ${med.notes}</p>` : ''}
+        </div>`;
       } else if (state.page === 'trash' && state.role === 'admin') {
-        body += `
-          <h2 style="margin-bottom:12px">🗑️ ${t('navTrash')}</h2>
-          <div class="card">
-            ${state.trash.map(item => `
-              <div class="list-item">
-                <div style="font-size:22px">${item.originalCol==='meds'?'💊':item.originalCol==='members'?'👤':'📞'}</div>
-                <div class="grow">
-                  <b>${item.data?.name || item.originalId}</b>
-                  <small style="display:block;color:var(--muted)">${new Date(item.deletedAt).toLocaleString()}</small>
-                </div>
-                <button class="btn btn-success" onclick="restoreFromTrash('${item.id}')">♻️ ${t('restore')}</button>
-                <button class="btn btn-danger" onclick="deleteForever('${item.id}')">${t('delForever')}</button>
-              </div>`).join('') || `<p style="text-align:center;color:var(--muted)">${t('emptyTrash')}</p>`}
-          </div>`;
+        body += `<h2 style="margin-bottom:12px">🗑️ ${t('navTrash')}</h2><div class="card">${state.trash.map(item => `<div class="list-item"><div class="grow"><b>${item.data?.name || item.originalId}</b><small style="display:block;color:var(--muted)">${new Date(item.deletedAt).toLocaleString()}</small></div><button class="btn btn-success" onclick="restoreFromTrash('${item.id}')">♻️</button><button class="btn btn-danger" onclick="deleteForever('${item.id}')">✕</button></div>`).join('') || `<p style="text-align:center;color:var(--muted)">${t('emptyTrash')}</p>`}</div>`;
       } else if (state.page === 'account') {
-        body += `
-          <h2 style="margin-bottom:12px">👤 ${t('navAccount')}</h2>
-          <div class="card anim-up">
-            <div class="info-row"><span>${t('nameLabel')}</span><b>${state.memberName}</b></div>
-            <div class="info-row"><span>${t('email')}</span><b dir="ltr">${state.userEmail}</b></div>
-            <div class="info-row"><span>${t('famCode')}</span><b style="color:var(--primary)" dir="ltr">${state.familyCode}</b></div>
-            <div class="info-row"><span>${t('roleLabel')}</span><b>${state.role}</b></div>
-          </div>
-          <div class="card anim-up">
-            <h3 style="margin-bottom:10px;color:var(--primary)">🔑 ${t('updatePass')}</h3>
-            <form onsubmit="handleChangePassword(event)">
-              <label>${t('newPass')}
-                <div class="pwd-wrap">
-                  <input id="newPassInp" name="newPass" type="password" required minlength="6" dir="ltr" />
-                  <button type="button" class="pwd-eye" onclick="togglePwd('newPassInp', this)">👁️</button>
-                </div>
-              </label>
-              <button class="btn btn-primary btn-full" type="submit">${t('updatePass')}</button>
-            </form>
-          </div>
-          <div class="card anim-up">
-            <h3 style="margin-bottom:10px;color:var(--primary)">📧 ${t('updateEmail')}</h3>
-            <form onsubmit="handleChangeEmail(event)">
-              <label>${t('newEmail')}<input name="newEmail" type="email" required dir="ltr" /></label>
-              <button class="btn btn-soft btn-full" type="submit">${t('updateEmail')}</button>
-            </form>
-          </div>`;
+        body += `<h2 style="margin-bottom:12px">👤 ${t('navAccount')}</h2>
+          <div class="card"><div class="info-row"><span>${t('nameLabel')}</span><b>${state.memberName}</b></div><div class="info-row"><span>${t('email')}</span><b dir="ltr">${state.userEmail}</b></div><div class="info-row"><span>${t('famCode')}</span><b style="color:var(--primary)">${state.familyCode}</b></div><div class="info-row"><span>${t('roleLabel')}</span><b>${state.role}</b></div></div>
+          <div class="card"><h3 style="margin-bottom:8px;color:var(--primary)">🔑 ${t('updatePass')}</h3><form onsubmit="handleChangePassword(event)"><label>${t('newPass')}<div class="pwd-wrap"><input id="newPassInp" name="newPass" type="password" required minlength="6" dir="ltr" /><button type="button" class="pwd-eye" onclick="togglePwd('newPassInp', this)">👁️</button></div></label><button class="btn btn-primary btn-full" type="submit">${t('updatePass')}</button></form></div>
+          <div class="card"><h3 style="margin-bottom:8px;color:var(--primary)">📧 ${t('updateEmail')}</h3><form onsubmit="handleChangeEmail(event)"><label>${t('newEmail')}<input name="newEmail" type="email" required dir="ltr" /></label><button class="btn btn-soft btn-full" type="submit">${t('updateEmail')}</button></form></div>`;
       }
 
       root.innerHTML = `
         <header class="topbar">
-          <div class="row" style="flex-wrap:nowrap;min-width:0">
-            <button class="icon-btn" onclick="toggleSidebar()">☰</button>
-            <button class="brand" onclick="go('home')"><img src="icon.png" alt="Contigo" loading="eager" fetchpriority="high" /><div><b>Contigo</b><small>${state.familyCode}</small></div></button>
-          </div>
-          <div class="top-actions">
-            ${themeBtn}
-            ${langBar}
-            <button class="icon-btn" onclick="toggleNotifs()">🔔${unreadCount?`<span class="badge-dot">${unreadCount}</span>`:''}</button>
-          </div>
+          <div class="row" style="gap:10px"><button class="icon-btn" onclick="toggleSidebar()">☰</button><button class="brand" onclick="go('home')"><img src="icon.png" alt="Contigo" /><b>Contigo</b></button></div>
+          <button class="icon-btn" onclick="toggleNotifs()">🔔${unreadCount?`<span class="badge-dot">${unreadCount}</span>`:''}</button>
         </header>
 
         <div class="drawer-backdrop ${state.sidebarOpen?'open':''}" onclick="toggleSidebar()"></div>
@@ -1793,15 +1157,25 @@
             <button class="icon-btn" style="width:32px;height:32px;font-size:14px" onclick="toggleSidebar()">✕</button>
           </div>
           ${navItems.map(([id,icon,label]) => `<button class="nav-item ${state.page===id?'active':''}" onclick="go('${id}')"><span>${icon}</span><span>${label}</span></button>`).join('')}
-          <div class="fam-code-pill">${state.familyCode}</div>
-          <div class="sidebar-footer">
-            <button class="btn btn-outline btn-full" onclick="logout()">🚪 ${t('logout')}</button>
+          <div class="sidebar-prefs">
+            <div class="row" style="justify-content:space-between"><span style="font-size:0.82rem;font-weight:700">🌓 Theme</span><button class="btn btn-outline" style="padding:4px 10px" onclick="toggleTheme()">${state.theme==='dark'?'☀️ Light':'🌙 Dark'}</button></div>
+            <div class="row" style="justify-content:space-between"><span style="font-size:0.82rem;font-weight:700">🔍 ${t('easyMode')}</span><button class="btn ${state.easyMode?'btn-primary':'btn-outline'}" style="padding:4px 10px" onclick="toggleEasyMode()">${state.easyMode?'ON':'OFF'}</button></div>
+            <select onchange="setLang(this.value)" style="padding:6px 8px;font-size:0.82rem"><option value="es" ${state.lang==='es'?'selected':''}>🇪🇸 Español</option><option value="ar" ${state.lang==='ar'?'selected':''}>🇪🇬 العربية</option><option value="en" ${state.lang==='en'?'selected':''}>🇬🇧 English</option><option value="it" ${state.lang==='it'?'selected':''}>🇮🇹 Italiano</option></select>
           </div>
+          <div class="fam-code-pill">${state.familyCode}</div>
+          <div class="sidebar-footer"><button class="btn btn-outline btn-full" onclick="logout()">🚪 ${t('logout')}</button></div>
         </aside>
 
-        <main class="main-container">${body}</main>
-        <div class="bottom-watermark-bar"><div class="glass-watermark">✨ Powered by Samy Aziz</div></div>
-        <button class="floating-sos" onclick="go('emergency')">🚨 SOS</button>`;
+        <main class="main-container">${body}<div class="wm-footer">✨ Powered by Samy Aziz</div></main>
+
+        <nav class="bottom-nav">
+          <button class="bnav-btn ${state.page==='home'?'active':''}" onclick="go('home')"><span>🏠</span><span>${t('navHome')}</span></button>
+          <button class="bnav-btn ${state.page==='tasks'?'active':''}" onclick="go('tasks')"><span>💊</span><span>${t('navTasks')}</span></button>
+          ${state.role === 'admin'
+            ? `<button class="bnav-btn ${state.page==='members'?'active':''}" onclick="go('members')"><span>👥</span><span>${t('navMembers')}</span></button>`
+            : `<button class="bnav-btn ${state.page==='calendar'?'active':''}" onclick="go('calendar')"><span>📅</span><span>${t('navCal')}</span></button>`}
+          <button class="bnav-btn sos-tab ${state.page==='emergency'?'active':''}" onclick="go('emergency')"><span>🚨</span><span>SOS</span></button>
+        </nav>`;
     }
   </script>
 </body>
