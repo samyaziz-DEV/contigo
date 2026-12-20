@@ -28,6 +28,7 @@
       --border: rgba(15, 23, 42, 0.09);
       --danger: #e11d48;
       --success: #10b981;
+      --warning: #f59e0b;
       --radius: 24px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -67,7 +68,6 @@
     button { cursor: pointer; transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, opacity 0.18s ease, box-shadow 0.22s ease; }
     button:active { transform: scale(0.95); }
 
-    /* Full-screen translucent Logo Watermark behind Liquid Glass */
     body::before {
       content: "";
       position: fixed;
@@ -92,10 +92,17 @@
     @keyframes pulseSOS { 0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55); } 70% { box-shadow: 0 0 0 16px rgba(225, 29, 72, 0); } 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); } }
     @keyframes wmFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-3px); } }
     @keyframes wmShimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+    @keyframes skeletonPulse { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
     .anim-up { animation: fadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .anim-pop { animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-    /* Animated Glass Watermark (Sidebar + Login + Splash) */
+    .skeleton-box {
+      height: 18px; border-radius: 10px; margin-bottom: 10px;
+      background: linear-gradient(90deg, rgba(148,163,184,0.18) 25%, rgba(255,255,255,0.45) 50%, rgba(148,163,184,0.18) 75%);
+      background-size: 200% 100%;
+      animation: skeletonPulse 1.4s infinite linear;
+    }
+
     .glass-watermark {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       padding: 8px 18px; border-radius: 999px;
@@ -114,7 +121,6 @@
       background-size: 200% 100%; border: 1px solid rgba(255,255,255,0.42); color: #fff;
     }
 
-    /* Splash */
     #splashScreen {
       position: fixed; inset: 0; z-index: 10000;
       background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #14b8a6 100%);
@@ -131,7 +137,6 @@
     .splash-sub { font-size: 14px; opacity: 0.94; margin-top: 6px; max-width: 300px; }
     #splashScreen .glass-watermark { position: absolute; bottom: calc(26px + var(--safe-bottom)); }
 
-    /* Liquid Glass Topbar */
     .topbar {
       height: calc(64px + var(--safe-top));
       padding: var(--safe-top) 16px 0;
@@ -162,64 +167,42 @@
       display: grid; place-items: center; border: 2px solid #fff;
     }
 
-    /* Floating Apple Liquid Glass Bottom Navigation Bar */
     .bottom-nav-wrap {
-      position: fixed;
-      bottom: calc(12px + var(--safe-bottom));
-      left: 0; right: 0;
-      z-index: 45;
-      display: flex;
-      justify-content: center;
-      padding: 0 14px;
-      pointer-events: none;
+      position: fixed; bottom: calc(12px + var(--safe-bottom)); left: 0; right: 0;
+      z-index: 45; display: flex; justify-content: center; padding: 0 14px; pointer-events: none;
     }
     .bottom-nav {
-      pointer-events: auto;
-      width: min(100%, 460px);
-      height: 66px;
-      padding: 6px;
-      border-radius: 999px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(30px) saturate(190%);
-      -webkit-backdrop-filter: blur(30px) saturate(190%);
+      pointer-events: auto; width: min(100%, 460px); height: 66px; padding: 6px; border-radius: 999px;
+      background: var(--glass-bg); backdrop-filter: blur(30px) saturate(190%); -webkit-backdrop-filter: blur(30px) saturate(190%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-highlight), 0 18px 42px rgba(15, 23, 42, 0.16);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
     }
     .bnav-btn {
-      border: 1px solid transparent;
-      background: transparent;
-      border-radius: 999px;
+      border: 1px solid transparent; background: transparent; border-radius: 999px;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
       color: var(--muted); font-size: 0.7rem; font-weight: 700;
       transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .bnav-btn span:first-child { font-size: 20px; line-height: 1; transition: transform 0.25s ease; }
     .bnav-btn.active {
-      background: var(--glass-strong);
-      border-color: var(--glass-border);
-      box-shadow: var(--glass-highlight), 0 6px 16px rgba(15, 118, 110, 0.16);
-      color: var(--primary);
+      background: var(--glass-strong); border-color: var(--glass-border);
+      box-shadow: var(--glass-highlight), 0 6px 16px rgba(15, 118, 110, 0.16); color: var(--primary);
     }
     .bnav-btn.active span:first-child { transform: scale(1.12); }
     [data-theme="dark"] .bnav-btn.active { color: #5eead4; }
     .bnav-btn.sos-tab { color: var(--danger); }
     .bnav-btn.sos-tab.active {
-      background: rgba(225, 29, 72, 0.18);
-      border-color: rgba(225, 29, 72, 0.35);
+      background: rgba(225, 29, 72, 0.18); border-color: rgba(225, 29, 72, 0.35);
       box-shadow: 0 6px 16px rgba(225, 29, 72, 0.2);
     }
 
-    /* Sidebar Drawer */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.38); backdrop-filter: blur(4px); z-index: 65; display: none; }
     .drawer-backdrop.open { display: block; }
     .sidebar {
       position: fixed; top: 0; bottom: 0; inset-inline-start: 0;
-      width: 286px; max-width: 84vw; height: 100dvh;
-      background: var(--glass-bg);
-      backdrop-filter: blur(32px) saturate(190%); -webkit-backdrop-filter: blur(32px) saturate(190%);
+      width: 292px; max-width: 85vw; height: 100dvh;
+      background: var(--glass-bg); backdrop-filter: blur(32px) saturate(190%); -webkit-backdrop-filter: blur(32px) saturate(190%);
       border-inline-end: 1px solid var(--glass-border);
       box-shadow: var(--glass-highlight), 0 24px 60px rgba(0,0,0,0.22);
       z-index: 70; padding: calc(18px + var(--safe-top)) 16px calc(18px + var(--safe-bottom));
@@ -237,23 +220,21 @@
     .nav-item.active { background: var(--primary-soft); color: var(--primary); box-shadow: var(--glass-highlight); }
     .sidebar-prefs {
       margin-top: 12px; padding: 12px; border-radius: 16px;
-      background: rgba(15,23,42,0.04); border: 1px solid var(--border);
-      display: grid; gap: 10px;
+      background: rgba(15,23,42,0.04); border: 1px solid var(--border); display: grid; gap: 10px;
     }
     [data-theme="dark"] .sidebar-prefs { background: rgba(255,255,255,0.05); }
     .fam-code-pill {
-      margin-top: 12px; padding: 10px; border-radius: 14px;
+      margin-top: 12px; padding: 10px 12px; border-radius: 14px;
       background: var(--primary-soft); border: 1px dashed var(--primary);
-      text-align: center; color: var(--primary); font-weight: 800; letter-spacing: 1px; font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      color: var(--primary); font-weight: 800; letter-spacing: 0.6px; font-size: 0.88rem;
     }
-    .sidebar-footer { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; align-items: center; }
+    .sidebar-footer { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; align-items: center; }
 
-    /* Notifications Dropdown */
     .notif-dropdown {
       position: fixed; top: calc(70px + var(--safe-top)); inset-inline-end: 14px;
       width: min(360px, calc(100vw - 28px));
-      background: var(--glass-strong);
-      backdrop-filter: blur(30px) saturate(190%); -webkit-backdrop-filter: blur(30px) saturate(190%);
+      background: var(--glass-strong); backdrop-filter: blur(30px) saturate(190%); -webkit-backdrop-filter: blur(30px) saturate(190%);
       border: 1px solid var(--glass-border); border-radius: 22px;
       box-shadow: var(--glass-highlight), 0 24px 54px rgba(0,0,0,0.22);
       z-index: 60; display: none; overflow: hidden;
@@ -265,23 +246,12 @@
     .notif-item.unread { background: var(--primary-soft); border-inline-start: 4px solid var(--primary); font-weight: 700; }
     .notif-item small { display: block; color: var(--muted); margin-top: 4px; font-size: 0.72rem; }
 
-    /* Main Layout */
-    .main-container {
-      max-width: 720px; width: 100%; margin: 0 auto;
-      padding: 18px 14px calc(106px + var(--safe-bottom));
-      flex: 1;
-    }
-    .auth-wrap {
-      max-width: 420px; width: 100%; margin: 24px auto; padding: 0 16px;
-      flex: 1; display: flex; flex-direction: column; justify-content: center;
-    }
+    .main-container { max-width: 720px; width: 100%; margin: 0 auto; padding: 18px 14px calc(106px + var(--safe-bottom)); flex: 1; }
+    .auth-wrap { max-width: 420px; width: 100%; margin: 24px auto; padding: 0 16px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
     .card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(26px) saturate(175%); -webkit-backdrop-filter: blur(26px) saturate(175%);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius); padding: 18px;
-      box-shadow: var(--glass-highlight), var(--glass-shadow);
-      margin-bottom: 14px; width: 100%;
+      background: var(--glass-bg); backdrop-filter: blur(26px) saturate(175%); -webkit-backdrop-filter: blur(26px) saturate(175%);
+      border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 18px;
+      box-shadow: var(--glass-highlight), var(--glass-shadow); margin-bottom: 14px; width: 100%;
     }
     .next-dose-card {
       background: linear-gradient(135deg, rgba(15,118,110,0.14), rgba(20,184,166,0.08));
@@ -290,20 +260,21 @@
     .hero {
       background: linear-gradient(135deg, rgba(15,118,110,0.88), rgba(20,184,166,0.78));
       backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%);
-      border: 1px solid rgba(255,255,255,0.4);
-      color: #fff; border-radius: 26px; padding: 20px;
-      margin-bottom: 14px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 16px 38px rgba(15,118,110,0.24);
+      border: 1px solid rgba(255,255,255,0.4); color: #fff; border-radius: 26px; padding: 20px;
+      margin-bottom: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 16px 38px rgba(15,118,110,0.24);
     }
     .hero h2 { font-size: 1.35rem; margin-bottom: 4px; }
-    .hero p { opacity: 0.94; font-size: 0.9rem; margin-bottom: 14px; }
+    .hero p { opacity: 0.94; font-size: 0.9rem; margin-bottom: 10px; }
+    .daily-quote {
+      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 12px; border-radius: 12px; font-size: 0.82rem; font-weight: 700;
+      margin-bottom: 12px; display: inline-block;
+    }
 
     .mood-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .mood-btn {
-      background: rgba(255,255,255,0.22);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255,255,255,0.45);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+      background: rgba(255,255,255,0.22); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.45); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
       color: #fff; padding: 12px 6px; border-radius: 16px; font-weight: 800; font-size: 0.85rem;
       display: flex; flex-direction: column; align-items: center; gap: 4px;
     }
@@ -312,26 +283,16 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .stat-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(175%); -webkit-backdrop-filter: blur(24px) saturate(175%);
-      border: 1px solid var(--glass-border);
-      border-radius: 20px; padding: 14px;
-      box-shadow: var(--glass-highlight), var(--glass-shadow);
-      text-align: center;
+      background: var(--glass-bg); backdrop-filter: blur(24px) saturate(175%); -webkit-backdrop-filter: blur(24px) saturate(175%);
+      border: 1px solid var(--glass-border); border-radius: 20px; padding: 14px;
+      box-shadow: var(--glass-highlight), var(--glass-shadow); text-align: center;
     }
     .stat-card small { color: var(--muted); font-weight: 700; display: block; font-size: 0.78rem; }
     .stat-card h3 { margin-top: 4px; font-size: 1.4rem; }
 
-    .prog-track {
-      height: 7px; width: 100%; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.08); overflow: hidden; margin-top: 8px;
-    }
+    .prog-track { height: 7px; width: 100%; border-radius: 999px; background: rgba(15, 23, 42, 0.08); overflow: hidden; margin-top: 8px; }
     [data-theme="dark"] .prog-track { background: rgba(255, 255, 255, 0.12); }
-    .prog-fill {
-      height: 100%; border-radius: 999px;
-      background: linear-gradient(90deg, #059669, #34d399);
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #059669, #34d399); transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
 
     .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .grow { flex: 1; min-width: 0; }
@@ -341,6 +302,11 @@
     .health-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .health-pill { background: var(--primary-soft); color: var(--primary); padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
     [data-theme="dark"] .health-pill { color: #5eead4; }
+
+    .med-thumb {
+      width: 44px; height: 44px; border-radius: 10px; object-fit: cover;
+      border: 1px solid var(--glass-border); cursor: pointer; flex-shrink: 0;
+    }
 
     .info-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; gap: 10px; }
     .info-row:last-child { border-bottom: 0; }
@@ -381,27 +347,22 @@
       font-size: 1.1rem; font-weight: 800; animation: pulseSOS 2s infinite; margin: 14px auto; display: block;
     }
 
-    /* Animated Liquid Glass Calendar */
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; margin-top: 14px; text-align: center; }
     .cal-head { font-size: 0.72rem; font-weight: 800; color: var(--muted); padding: 6px 0; text-transform: uppercase; letter-spacing: 0.5px; }
     .cal-day {
-      aspect-ratio: 1; border-radius: 14px;
-      border: 1px solid var(--glass-border);
-      background: rgba(255,255,255,0.42);
-      box-shadow: var(--glass-highlight);
+      aspect-ratio: 1; border-radius: 14px; border: 1px solid var(--glass-border);
+      background: rgba(255,255,255,0.42); box-shadow: var(--glass-highlight);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       font-size: 0.84rem; font-weight: 700; cursor: pointer;
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, box-shadow 0.22s ease;
     }
     [data-theme="dark"] .cal-day { background: rgba(15,23,42,0.42); }
     .cal-day:hover { transform: translateY(-2px); background: var(--glass-strong); }
-    .cal-day:active { transform: scale(0.9); }
     .cal-day.today { border: 2px solid var(--primary); color: var(--primary); }
     .cal-day.selected {
       background: linear-gradient(135deg, var(--primary), var(--primary-light));
       color: #fff !important; border-color: transparent;
-      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.32);
-      transform: scale(1.06);
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.32); transform: scale(1.06);
     }
     .cal-day.empty { border: 0; background: transparent; box-shadow: none; pointer-events: none; }
     .cal-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--danger); margin-top: 3px; }
@@ -423,6 +384,12 @@
       box-shadow: var(--glass-highlight), 0 24px 60px rgba(0,0,0,0.3);
       animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+    #imgViewer {
+      position: fixed; inset: 0; z-index: 130; background: rgba(0,0,0,0.85);
+      display: none; place-items: center; padding: 20px;
+    }
+    #imgViewer.open { display: grid; }
+    #imgViewer img { max-width: 100%; max-height: 85dvh; border-radius: 16px; }
   </style>
 </head>
 <body>
@@ -435,6 +402,7 @@
 
   <div class="toast" id="toast"></div>
   <div id="notifDropdown" class="notif-dropdown"></div>
+  <div id="imgViewer" onclick="this.classList.remove('open')"><img id="imgViewerSrc" src="" alt="Preview" /></div>
   <div id="root"></div>
 
   <div class="modal-bg" id="modalBg" onclick="window.closeModal()">
@@ -484,7 +452,6 @@
     const PUSH_WORKER_URL = "https://contigo-push.samyaziz456.workers.dev";
     const isNativeAndroid = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 
-    // Close notifications dropdown when clicking anywhere outside it
     document.addEventListener('click', (e) => {
       if (!state.notifOpen) return;
       const dd = document.getElementById('notifDropdown');
@@ -495,18 +462,14 @@
       }
     });
 
-    // Android back button handler (close overlays or return Home)
     window.addEventListener('popstate', () => {
       if (state.notifOpen) { state.notifOpen = false; renderNotifs(); return; }
       if (state.sidebarOpen) { state.sidebarOpen = false; render(); return; }
       if (state.page !== 'home') { state.page = 'home'; render(); }
     });
 
-    function haptic(ms = 15) {
-      try { if (navigator.vibrate) navigator.vibrate(ms); } catch {}
-    }
+    function haptic(ms = 15) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch {} }
 
-    // Text-to-Speech Emergency Reader (speaks alert in current app language)
     function speakEmergency(text) {
       try {
         if (!('speechSynthesis' in window) || !text) return;
@@ -516,8 +479,7 @@
         const utter = new SpeechSynthesisUtterance(clean);
         const langMap = { ar: 'ar-EG', es: 'es-ES', en: 'en-US', it: 'it-IT' };
         utter.lang = langMap[state.lang] || 'es-ES';
-        utter.rate = 0.95;
-        utter.volume = 1;
+        utter.rate = 0.95; utter.volume = 1;
         window.speechSynthesis.speak(utter);
       } catch {}
     }
@@ -540,8 +502,7 @@
           if (!pushListenersAdded) {
             pushListenersAdded = true;
             PushNotifications.addListener('registration', async (tokenObj) => {
-              const token = tokenObj.value;
-              if (!token) return;
+              const token = tokenObj.value; if (!token) return;
               try {
                 await setDoc(doc(db, 'families', state.familyCode, 'tokens', state.user.uid), {
                   token, role: state.role, name: state.memberName, platform: 'android', updatedAt: Date.now()
@@ -550,12 +511,9 @@
               } catch {}
             });
             PushNotifications.addListener('pushNotificationReceived', (notification) => {
-              const msg = `${notification.title || 'Contigo'}: ${notification.body || ''}`;
-              toast(msg);
-              if (state.role === 'admin') {
-                startAlarmLoop(true);
-                speakEmergency(notification.body || notification.title || '');
-              } else playChimeTone(false);
+              toast(`${notification.title || 'Contigo'}: ${notification.body || ''}`);
+              if (state.role === 'admin') { startAlarmLoop(true); speakEmergency(notification.body || notification.title || ''); }
+              else playChimeTone(false);
             });
           }
           await PushNotifications.register();
@@ -593,14 +551,18 @@
     }
 
     onMessage(messaging, (payload) => {
-      const title = payload.notification?.title || 'Contigo';
-      const body = payload.notification?.body || '';
+      const title = payload.notification?.title || 'Contigo', body = payload.notification?.body || '';
       toast(`${title}: ${body}`);
-      if (state.role === 'admin') {
-        startAlarmLoop(true);
-        speakEmergency(body || title);
-      } else playChimeTone(false);
+      if (state.role === 'admin') { startAlarmLoop(true); speakEmergency(body || title); }
+      else playChimeTone(false);
     });
+
+    const QUOTES = {
+      ar: ['متنساش تشرب ميه النهاردة 💧', 'خد نفس عميق وارتاح شوية 🌿', 'إحنا دايماً معاك وجنبك 🫶', 'يومك جميل وهادي إن شاء الله ☀️'],
+      es: ['No olvides beber agua hoy 💧', 'Respira profundo y descansa 🌿', 'Siempre estamos contigo 🫶', 'Que tengas un día tranquilo ☀️'],
+      en: ['Don’t forget to drink water today 💧', 'Take a deep breath and relax 🌿', 'We are always here with you 🫶', 'Have a peaceful day ☀️'],
+      it: ['Ricorda di bere acqua oggi 💧', 'Fai un respiro profondo 🌿', 'Siamo sempre con te 🫶', 'Ti auguriamo una giornata serena ☀️']
+    };
 
     const I18N = {
       es: {
@@ -611,6 +573,7 @@
         resetSent: 'Enlace enviado a tu correo.', cancel: 'Cancelar', save: 'Guardar', logout: 'Cerrar sesión',
         navHome: 'Inicio', navTasks: 'Cuidados', navCal: 'Calendario', navMembers: 'Familia', navContacts: 'Contactos',
         navSos: 'SOS', navTrash: 'Papelera', navAccount: 'Mi cuenta', easyMode: 'Texto grande',
+        navSupport: 'Soporte', navAbout: 'Acerca de', aboutDesc: 'Contigo es tu compañero familiar para el cuidado diario, seguimiento de medicamentos, alertas SOS en tiempo real y conexión directa con tus seres queridos.', contactSupport: 'Contáctanos para soporte o sugerencias:', versionLabel: 'Versión',
         roleLabel: 'Rol', newPass: 'Nueva contraseña', updatePass: 'Cambiar contraseña', newEmail: 'Nuevo correo', updateEmail: 'Cambiar correo',
         hello: 'Hola', howAreYou: '¿Cómo te sientes hoy?', good: 'Bien', ok: 'Normal', help: 'Ayuda',
         helpNotePh: '¿Qué necesitas?', sendHelp: 'Enviar', nextDose: 'Próximo cuidado', noPending: 'Todo al día hoy',
@@ -625,7 +588,10 @@
         verifyDesc: 'Revisa tu correo y pulsa el botón para entrar.', verifyBtn: 'Ya verifiqué', resendBtn: 'Reenviar',
         sosTitle: 'Emergencia GPS (SOS)', sosBtn: 'Enviar alerta SOS ahora', sosStopAlarm: 'Silenciar', sosAckBtn: 'Voy en camino',
         nearHospital: 'Hospital cercano', nearPharmacy: 'Farmacia cercana',
-        medicalId: 'Ficha Médica', editMedical: 'Editar', shareMedical: 'Compartir'
+        medicalId: 'Ficha Médica', editMedical: 'Editar', shareMedical: 'Compartir',
+        vitalsTitle: 'Signos Vitales', addVital: '+ Registrar', bpLabel: 'Presión', sugarLabel: 'Glucosa', pulseLabel: 'Pulso',
+        photoLabel: 'Foto de medicina/receta (opcional)', copied: 'Código copiado',
+        statusActive: 'Activo', statusIdle: 'Hace horas', statusCheck: 'Sin actividad +24h'
       },
       ar: {
         dir: 'rtl', tagline: 'رعاية تقرّبك ممن تحب، في كل لحظة',
@@ -635,6 +601,7 @@
         resetSent: 'تم إرسال رابط الاستعادة لبريدك.', cancel: 'إلغاء', save: 'حفظ', logout: 'تسجيل الخروج',
         navHome: 'الرئيسية', navTasks: 'المواعيد', navCal: 'التقويم', navMembers: 'العائلة', navContacts: 'الاتصال',
         navSos: 'SOS', navTrash: 'المحذوفات', navAccount: 'حسابي', easyMode: 'الخط الكبير',
+        navSupport: 'الدعم الفني', navAbout: 'عن التطبيق', aboutDesc: 'تطبيق Contigo هو رفيقك العائلي للرعاية اليومية، متابعة مواعيد الأدوية، إرسال تنبيهات الطوارئ (SOS) بالصوت والموقع، والبقاء على تواصل دائم مع من تحب.', contactSupport: 'تواصل معنا لأي استفسار أو دعم فني:', versionLabel: 'الإصدار',
         roleLabel: 'الصلاحية', newPass: 'كلمة المرور الجديدة', updatePass: 'تحديث كلمة المرور', newEmail: 'البريد الجديد', updateEmail: 'تحديث البريد',
         hello: 'أهلاً', howAreYou: 'كيف حالك اليوم؟', good: 'بخير', ok: 'عادي', help: 'مساعدة',
         helpNotePh: 'محتاج إيه؟ (اختياري)', sendHelp: 'إرسال', nextDose: 'الموعد / الدواء القادم', noPending: 'كل مواعيد اليوم مكتملة',
@@ -649,7 +616,10 @@
         verifyDesc: 'افتح رابط التفعيل في بريدك ثم اضغط الزر بالأسفل.', verifyBtn: 'تم التأكيد', resendBtn: 'إعادة إرسال',
         sosTitle: 'نداء الطوارئ (SOS)', sosBtn: 'إرسال نداء استغاثة الآن', sosStopAlarm: 'كتم الصوت', sosAckBtn: 'أنا في طريقي',
         nearHospital: 'أقرب مستشفى', nearPharmacy: 'أقرب صيدلية',
-        medicalId: 'البطاقة الطبية', editMedical: 'تعديل', shareMedical: 'مشاركة واتساب'
+        medicalId: 'البطاقة الطبية', editMedical: 'تعديل', shareMedical: 'مشاركة واتساب',
+        vitalsTitle: 'سجل الضغط والسكر والنبض', addVital: '+ تسجيل قراءة', bpLabel: 'الضغط', sugarLabel: 'السكر', pulseLabel: 'النبض',
+        photoLabel: 'صورة علبة الدواء أو الروشتة (اختياري)', copied: 'تم نسخ كود العائلة',
+        statusActive: 'نشط', statusIdle: 'منذ ساعات', statusCheck: 'بدون نشاط +24 ساعة'
       },
       en: {
         dir: 'ltr', tagline: 'Care that keeps you close to who you love',
@@ -659,6 +629,7 @@
         resetSent: 'Reset link sent to your email.', cancel: 'Cancel', save: 'Save', logout: 'Log out',
         navHome: 'Home', navTasks: 'Care', navCal: 'Calendar', navMembers: 'Family', navContacts: 'Contacts',
         navSos: 'SOS', navTrash: 'Trash', navAccount: 'Account', easyMode: 'Large Text',
+        navSupport: 'Support', navAbout: 'About', aboutDesc: 'Contigo is your family companion for daily care, medication tracking, real-time SOS alerts with voice, and staying close to the ones you love.', contactSupport: 'Reach out for support or feedback:', versionLabel: 'Version',
         roleLabel: 'Role', newPass: 'New password', updatePass: 'Update password', newEmail: 'New email', updateEmail: 'Update email',
         hello: 'Hello', howAreYou: 'How are you today?', good: 'Good', ok: 'Okay', help: 'Help',
         helpNotePh: 'What do you need?', sendHelp: 'Send', nextDose: 'Next dose / task', noPending: 'All done for today',
@@ -673,7 +644,10 @@
         verifyDesc: 'Click the link in your email, then press below.', verifyBtn: 'Verified', resendBtn: 'Resend',
         sosTitle: 'GPS Emergency (SOS)', sosBtn: 'Send SOS alert now', sosStopAlarm: 'Mute', sosAckBtn: 'On my way',
         nearHospital: 'Nearest Hospital', nearPharmacy: 'Nearest Pharmacy',
-        medicalId: 'Medical ID', editMedical: 'Edit', shareMedical: 'Share'
+        medicalId: 'Medical ID', editMedical: 'Edit', shareMedical: 'Share',
+        vitalsTitle: 'Vital Signs Log', addVital: '+ Log reading', bpLabel: 'BP', sugarLabel: 'Sugar', pulseLabel: 'Pulse',
+        photoLabel: 'Medicine / Rx photo (optional)', copied: 'Family code copied',
+        statusActive: 'Active', statusIdle: 'Hours ago', statusCheck: 'No activity +24h'
       },
       it: {
         dir: 'ltr', tagline: 'Cura che ti avvicina a chi ami, sempre',
@@ -683,6 +657,7 @@
         resetSent: 'Link inviato.', cancel: 'Annulla', save: 'Salva', logout: 'Esci',
         navHome: 'Home', navTasks: 'Cure', navCal: 'Calendario', navMembers: 'Famiglia', navContacts: 'Contatti',
         navSos: 'SOS', navTrash: 'Cestino', navAccount: 'Account', easyMode: 'Testo grande',
+        navSupport: 'Supporto', navAbout: 'Info', aboutDesc: 'Contigo è il tuo compagno familiare per la cura quotidiana, il monitoraggio dei farmaci, gli avvisi SOS in tempo reale e restare vicino a chi ami.', contactSupport: 'Contattaci per supporto o feedback:', versionLabel: 'Versione',
         roleLabel: 'Ruolo', newPass: 'Nuova password', updatePass: 'Aggiorna', newEmail: 'Nuova email', updateEmail: 'Aggiorna',
         hello: 'Ciao', howAreYou: 'Come stai oggi?', good: 'Bene', ok: 'Normale', help: 'Aiuto',
         helpNotePh: 'Di cosa hai bisogno?', sendHelp: 'Invia', nextDose: 'Prossimo impegno', noPending: 'Tutto fatto oggi',
@@ -697,7 +672,10 @@
         verifyDesc: 'Apri il link nella tua email.', verifyBtn: 'Verificato', resendBtn: 'Reinvia',
         sosTitle: 'Emergenza GPS (SOS)', sosBtn: 'Invia SOS ora', sosStopAlarm: 'Silenzia', sosAckBtn: 'Sto arrivando',
         nearHospital: 'Ospedale vicino', nearPharmacy: 'Farmacia vicina',
-        medicalId: 'Scheda Medica', editMedical: 'Modifica', shareMedical: 'Condividi'
+        medicalId: 'Scheda Medica', editMedical: 'Modifica', shareMedical: 'Condividi',
+        vitalsTitle: 'Parametri Vitali', addVital: '+ Registra', bpLabel: 'Pressione', sugarLabel: 'Glicemia', pulseLabel: 'Battito',
+        photoLabel: 'Foto farmaco/ricetta (opzionale)', copied: 'Codice copiato',
+        statusActive: 'Attivo', statusIdle: 'Ore fa', statusCheck: 'Inattivo +24h'
       }
     };
 
@@ -713,16 +691,66 @@
       role: localStorage.getItem('contigo-role') || 'admin',
       memberName: localStorage.getItem('contigo-member-name') || '',
       userEmail: localStorage.getItem('contigo-email') || '',
-      familyData: null, tasks: [], members: [], contacts: [], trash: [], notifs: [],
+      loadingData: true,
+      familyData: null, tasks: [], members: [], contacts: [], trash: [], notifs: [], vitals: [],
       page: new URLSearchParams(window.location.search).get('page') || 'home',
       calDate: new Date(), selectedCalDay: todayStr(),
       sidebarOpen: false, notifOpen: false, helpNoteOpen: false,
-      gpsStatus: '', modalType: '', editId: null
+      gpsStatus: '', modalType: '', editId: null, pendingPhoto: ''
     };
     let unsubs = [], lastNotifId = null, alarmCtx = null, alarmInterval = null, isAlarmMuted = false;
 
     const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) || I18N.es[k] || k;
     const TASK_ICONS = { med: '💊', appointment: '🩺', visit: '🏠', lab: '🧪', scan: '📋' };
+    const getDailyQuote = () => {
+      const list = QUOTES[state.lang] || QUOTES.es;
+      const dayIdx = new Date().getDate() % list.length;
+      return list[dayIdx];
+    };
+
+    function getActivityBadge(ts) {
+      if (!ts) return '';
+      const hrs = (Date.now() - ts) / 3600000;
+      if (hrs < 12) return `<span style="color:#10b981;font-weight:800">🟢 ${t('statusActive')}</span>`;
+      if (hrs < 24) return `<span style="color:#f59e0b;font-weight:800">🟡 ${t('statusIdle')}</span>`;
+      return `<span style="color:#e11d48;font-weight:800">🔴 ${t('statusCheck')}</span>`;
+    }
+
+    window.copyFamCode = async () => {
+      haptic();
+      try { await navigator.clipboard.writeText(state.familyCode); toast(`📋 ${t('copied')}`); }
+      catch { toast(state.familyCode); }
+    };
+    window.shareFamCodeWA = () => {
+      haptic();
+      const msg = `Contigo — ${t('famCode')}: ${state.familyCode}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    };
+    window.openImgViewer = (src) => {
+      document.getElementById('imgViewerSrc').src = src;
+      document.getElementById('imgViewer').classList.add('open');
+    };
+    window.handlePhotoSelect = (input) => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 500;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          state.pendingPhoto = canvas.toDataURL('image/jpeg', 0.65);
+          const prev = document.getElementById('photoPreview');
+          if (prev) { prev.src = state.pendingPhoto; prev.style.display = 'block'; }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
 
     function unlockAudioContext() {
       try {
@@ -772,11 +800,9 @@
     }
 
     window.toggleEasyMode = () => {
-      haptic();
-      state.easyMode = !state.easyMode;
+      haptic(); state.easyMode = !state.easyMode;
       localStorage.setItem('contigo-easy', state.easyMode);
-      document.documentElement.setAttribute('data-easy', state.easyMode);
-      render();
+      document.documentElement.setAttribute('data-easy', state.easyMode); render();
     };
     window.togglePwd = (id, btn) => {
       const inp = document.getElementById(id); if (!inp) return;
@@ -850,7 +876,9 @@
 
     function subscribeFamily(code) {
       clearListeners(); if (!code) return;
+      state.loadingData = true;
       unsubs.push(onSnapshot(doc(db, 'families', code), (snap) => {
+        state.loadingData = false;
         if (snap.exists()) {
           const data = snap.data(); state.familyData = data;
           if (data.sosActive && state.role === 'admin') startAlarmLoop(true);
@@ -861,17 +889,14 @@
       unsubs.push(onSnapshot(query(collection(db, 'families', code, 'meds'), orderBy('time')), (s) => { state.tasks = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }));
       unsubs.push(onSnapshot(collection(db, 'families', code, 'members'), (s) => { state.members = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }));
       unsubs.push(onSnapshot(collection(db, 'families', code, 'contacts'), (s) => { state.contacts = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }));
+      unsubs.push(onSnapshot(query(collection(db, 'families', code, 'vitals'), orderBy('createdAt', 'desc'), limit(10)), (s) => { state.vitals = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }));
       unsubs.push(onSnapshot(query(collection(db, 'families', code, 'trash'), orderBy('deletedAt', 'desc')), (s) => { state.trash = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }));
       unsubs.push(onSnapshot(query(collection(db, 'families', code, 'notifications'), orderBy('createdAt', 'desc'), limit(30)), (s) => {
         const mine = filterMyNotifs(s.docs.map(d => ({ id: d.id, ...d.data() })));
         if (mine.length > 0 && lastNotifId && mine[0].id !== lastNotifId && !mine[0].read) {
           sendDeviceNotification('Contigo', mine[0].text);
-          if (mine[0].isSos && state.role === 'admin') {
-            startAlarmLoop(true);
-            speakEmergency(mine[0].text);
-          } else if (mine[0].isAck && state.role !== 'admin') {
-            playChimeTone(false);
-          }
+          if (mine[0].isSos && state.role === 'admin') { startAlarmLoop(true); speakEmergency(mine[0].text); }
+          else if (mine[0].isAck && state.role !== 'admin') playChimeTone(false);
         }
         if (mine.length > 0) lastNotifId = mine[0].id;
         state.notifs = mine; render();
@@ -976,8 +1001,7 @@
     };
 
     window.sendMood = async (m, note = '') => {
-      haptic(20);
-      state.helpNoteOpen = false; updateLastSeen();
+      haptic(20); state.helpNoteOpen = false; updateLastSeen();
       await pushNotif(`💬 ${state.memberName}: ${m}${note ? ' — ' + note : ''}`, 'all', m === t('help'));
       if (m === t('help')) sendBackgroundPush('🆘 ' + t('help'), `${state.memberName}: ${note || m}`, 'admin');
       toast(m); render();
@@ -1018,13 +1042,10 @@
       try {
         const c = await getCurrentCoords();
         window.open(`https://www.google.com/maps/search/${type}/@${c.lat},${c.lng},15z`, '_blank');
-      } catch {
-        window.open(`https://www.google.com/maps/search/${type}`, '_blank');
-      }
+      } catch { window.open(`https://www.google.com/maps/search/${type}`, '_blank'); }
     };
     window.triggerSOS = async () => {
-      haptic(60);
-      state.gpsStatus = '...'; render();
+      haptic(60); state.gpsStatus = '...'; render();
       try {
         const coords = await getCurrentCoords();
         state.gpsStatus = `${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}`;
@@ -1036,8 +1057,7 @@
       } catch { state.gpsStatus = 'GPS Error'; render(); }
     };
     window.ackSOS = async () => {
-      haptic(25);
-      window.stopAlarmLoop();
+      haptic(25); window.stopAlarmLoop();
       await updateDoc(doc(db, 'families', state.familyCode), { sosAck: true, sosActive: false, lastAckAt: Date.now(), lastAckBy: state.memberName });
       await addDoc(collection(db, 'families', state.familyCode, 'notifications'), {
         text: `✅ ${state.memberName}: ${t('sosAckBtn')}`, fromRole: 'admin', fromName: state.memberName,
@@ -1066,12 +1086,13 @@
     window.selectCalDay = (ds) => { haptic(10); state.selectedCalDay = ds; render(); };
 
     window.openModal = (type, editId = null) => {
-      state.modalType = type; state.editId = editId;
+      state.modalType = type; state.editId = editId; state.pendingPhoto = '';
       document.getElementById('modalCancelBtn').textContent = t('cancel');
       document.getElementById('modalSaveBtn').textContent = t('save');
       const title = document.getElementById('modalTitle'), fields = document.getElementById('modalFields');
       if (type === 'task') {
         const ex = editId ? state.tasks.find(x => x.id === editId) : {};
+        state.pendingPhoto = ex.photo || '';
         title.textContent = editId ? t('editTask') : t('addTask');
         fields.innerHTML = `
           <label>Tipo<select name="type">
@@ -1083,7 +1104,9 @@
           <label>${t('assignTo')}<select name="assignedTo"><option value="all">${t('allFamily')}</option>${state.members.map(m => `<option value="${m.name}" ${ex.assignedTo===m.name?'selected':''}>${m.name}</option>`).join('')}</select></label>
           <label>${t('nameLabel')}<input name="name" value="${ex.name||''}" required /></label>
           <div class="grid-2"><label>Hora<input name="time" type="time" value="${ex.time||'14:00'}" required /></label><label>Fecha<input name="date" type="date" value="${ex.date||todayStr()}" /></label></div>
-          <label style="display:flex;align-items:center;gap:8px;flex-direction:row"><input type="checkbox" name="repeatDaily" style="width:auto" ${ex.repeatDaily?'checked':''}/> ${t('repeatDaily')}</label>`;
+          <label style="display:flex;align-items:center;gap:8px;flex-direction:row"><input type="checkbox" name="repeatDaily" style="width:auto" ${ex.repeatDaily?'checked':''}/> ${t('repeatDaily')}</label>
+          <label>${t('photoLabel')}<input type="file" accept="image/*" onchange="handlePhotoSelect(this)" /></label>
+          <img id="photoPreview" src="${state.pendingPhoto||''}" style="display:${state.pendingPhoto?'block':'none'};max-width:100px;border-radius:10px;margin-top:6px" />`;
       } else if (type === 'member') {
         const ex = editId ? state.members.find(x => x.id === editId) : {};
         title.textContent = editId ? t('editMember') : t('addMember');
@@ -1103,6 +1126,12 @@
           <label>Allergies<input name="allergies" value="${med.allergies||''}" /></label>
           <label>Meds<textarea name="meds" rows="2">${med.meds||''}</textarea></label>
           <label>Notes<textarea name="notes" rows="2">${med.notes||''}</textarea></label>`;
+      } else if (type === 'vital') {
+        title.textContent = t('addVital');
+        fields.innerHTML = `
+          <label>${t('bpLabel')} (120/80)<input name="bp" placeholder="120/80" dir="ltr" /></label>
+          <label>${t('sugarLabel')} (mg/dL)<input name="sugar" type="number" placeholder="110" dir="ltr" /></label>
+          <label>${t('pulseLabel')} (BPM)<input name="pulse" type="number" placeholder="72" dir="ltr" /></label>`;
       } else {
         title.textContent = t('addContact');
         fields.innerHTML = `<label>${t('nameLabel')}<input name="name" required /></label><label>Relación<input name="relation" required /></label><label>Tel<input name="phone" type="tel" required dir="ltr" /></label>`;
@@ -1114,7 +1143,12 @@
     window.handleModal = async (e) => {
       e.preventDefault(); const f = new FormData(e.target);
       if (state.modalType === 'task') {
-        const payload = { type: f.get('type'), assignedTo: f.get('assignedTo'), name: f.get('name'), time: f.get('time'), date: f.get('date') || todayStr(), repeatDaily: f.get('repeatDaily') === 'on', lastResetDate: todayStr(), taken: false };
+        const payload = {
+          type: f.get('type'), assignedTo: f.get('assignedTo'), name: f.get('name'),
+          time: f.get('time'), date: f.get('date') || todayStr(),
+          repeatDaily: f.get('repeatDaily') === 'on', lastResetDate: todayStr(),
+          photo: state.pendingPhoto || '', taken: false
+        };
         if (state.editId) await updateDoc(doc(db, 'families', state.familyCode, 'meds', state.editId), payload);
         else { await addDoc(collection(db, 'families', state.familyCode, 'meds'), payload); await pushNotif(`${TASK_ICONS[payload.type]} ${payload.name} (${payload.time})`, payload.assignedTo); }
       } else if (state.modalType === 'member') {
@@ -1133,6 +1167,12 @@
         }
       } else if (state.modalType === 'medical') {
         await updateDoc(doc(db, 'families', state.familyCode), { medicalId: { blood: f.get('blood') || '', condition: f.get('condition') || '', allergies: f.get('allergies') || '', meds: f.get('meds') || '', notes: f.get('notes') || '' } });
+        toast('✅');
+      } else if (state.modalType === 'vital') {
+        await addDoc(collection(db, 'families', state.familyCode, 'vitals'), {
+          bp: f.get('bp') || '', sugar: f.get('sugar') || '', pulse: f.get('pulse') || '',
+          by: state.memberName, createdAt: Date.now()
+        });
         toast('✅');
       } else {
         await addDoc(collection(db, 'families', state.familyCode, 'contacts'), { name: f.get('name'), relation: f.get('relation'), phone: f.get('phone').trim(), emoji: '📞' });
@@ -1237,100 +1277,150 @@
         ...(state.role === 'admin' ? [['members', '👥', t('navMembers')]] : []),
         ['contacts', '📞', t('navContacts')], ['emergency', '🚨', t('navSos')],
         ...(state.role === 'admin' ? [['trash', '🗑️', `${t('navTrash')} (${state.trash.length})`]] : []),
-        ['account', '👤', t('navAccount')]
+        ['account', '👤', t('navAccount')],
+        ['support', '🛟', t('navSupport')],
+        ['about', 'ℹ️', t('navAbout')]
       ];
 
       let body = '';
-      if (fam.sosActive) {
-        body += `<div class="sos-banner row"><div class="grow">🚨 SOS — ${fam.sosBy || ''} (${fam.sosTime || ''}) ${mapUrl ? `<a class="btn btn-primary" style="padding:4px 10px" target="_blank" href="${mapUrl}">Maps</a>` : ''}</div>
-          ${state.role==='admin'?`<button class="btn btn-danger" onclick="stopAlarmLoop()">🔇</button><button class="btn btn-success" onclick="ackSOS()">✅ ${t('sosAckBtn')}</button>`:''}</div>`;
-      }
+      if (state.loadingData && !state.familyData) {
+        body = `<div class="card"><div class="skeleton-box" style="width:55%;height:24px"></div><div class="skeleton-box" style="width:85%"></div><div class="skeleton-box" style="width:70%"></div></div><div class="card"><div class="skeleton-box" style="width:40%"></div><div class="skeleton-box" style="height:44px"></div></div>`;
+      } else {
+        if (fam.sosActive) {
+          body += `<div class="sos-banner row"><div class="grow">🚨 SOS — ${fam.sosBy || ''} (${fam.sosTime || ''}) ${mapUrl ? `<a class="btn btn-primary" style="padding:4px 10px" target="_blank" href="${mapUrl}">Maps</a>` : ''}</div>
+            ${state.role==='admin'?`<button class="btn btn-danger" onclick="stopAlarmLoop()">🔇</button><button class="btn btn-success" onclick="ackSOS()">✅ ${t('sosAckBtn')}</button>`:''}</div>`;
+        }
 
-      if (state.page === 'home') {
-        body += `<section class="hero anim-up">
-          <h2>${t('hello')}, ${state.memberName}!</h2>
-          <p>${state.role !== 'admin' ? t('howAreYou') : t('tagline')}</p>
-          ${state.role !== 'admin' ? `
-            <div class="mood-grid">
-              <button class="mood-btn" onclick="sendMood('${t('good')}')"><span>😊</span><span>${t('good')}</span></button>
-              <button class="mood-btn" onclick="sendMood('${t('ok')}')"><span>🙂</span><span>${t('ok')}</span></button>
-              <button class="mood-btn" onclick="openHelpNote()"><span>🆘</span><span>${t('help')}</span></button>
+        if (state.page === 'home') {
+          body += `<section class="hero anim-up">
+            <h2>${t('hello')}, ${state.memberName}!</h2>
+            <p>${state.role !== 'admin' ? t('howAreYou') : t('tagline')}</p>
+            <div class="daily-quote">${getDailyQuote()}</div>
+            ${state.role !== 'admin' ? `
+              <div class="mood-grid">
+                <button class="mood-btn" onclick="sendMood('${t('good')}')"><span>😊</span><span>${t('good')}</span></button>
+                <button class="mood-btn" onclick="sendMood('${t('ok')}')"><span>🙂</span><span>${t('ok')}</span></button>
+                <button class="mood-btn" onclick="openHelpNote()"><span>🆘</span><span>${t('help')}</span></button>
+              </div>
+              ${state.helpNoteOpen ? `<form onsubmit="submitHelpNote(event)" class="row" style="margin-top:12px"><input name="note" placeholder="${t('helpNotePh')}" style="flex:1;color:#0f172a;background:#fff" /><button class="btn btn-danger" type="submit">${t('sendHelp')}</button></form>` : ''}
+            ` : ''}
+          </section>`;
+
+          body += `<div class="card next-dose-card anim-up">
+            <small style="color:var(--primary);font-weight:800;display:block;margin-bottom:6px">⏰ ${t('nextDose')}</small>
+            ${nextTask ? `
+              <div class="row">
+                ${nextTask.photo ? `<img class="med-thumb" src="${nextTask.photo}" onclick="openImgViewer('${nextTask.photo}')" />` : `<div style="font-size:28px">${TASK_ICONS[nextTask.type] || '💊'}</div>`}
+                <div class="grow"><b style="font-size:1.05rem">${nextTask.name}</b><small style="display:block;color:var(--muted)">🕒 ${nextTask.time}</small></div>
+                <button class="btn btn-success" onclick="markTaskDone('${nextTask.id}','${nextTask.name}','${nextTask.type||'med'}')">${t('markDone')} ✅</button>
+              </div>` : `<p style="color:var(--muted);font-weight:700">✅ ${t('noPending')}</p>`}
+          </div>`;
+
+          body += `<section class="${state.role === 'admin' ? 'grid-3' : 'grid-2'} anim-up">
+            ${state.role === 'admin' ? `<div class="stat-card"><small>${t('members')}</small><h3>${state.members.length}</h3></div>` : ''}
+            <div class="stat-card"><small>${t('completed')}</small><h3 style="color:var(--success)">${doneCount}/${state.tasks.length}</h3><div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div></div>
+            <div class="stat-card"><small>${t('famCode')}</small><h3 style="color:var(--primary);font-size:1.05rem">${state.familyCode}</h3></div>
+          </section>`;
+        } else if (state.page === 'tasks') {
+          body += `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>💊 ${t('navTasks')}</h2>${state.role==='admin'?`<button class="btn btn-primary" onclick="openModal('task')">${t('addTask')}</button>`:''}</div>
+            <div class="card anim-up">${state.tasks.map(tk => `<div class="list-item">
+              ${tk.photo ? `<img class="med-thumb" src="${tk.photo}" onclick="openImgViewer('${tk.photo}')" />` : `<div style="font-size:24px">${tk.taken ? '✅' : (TASK_ICONS[tk.type] || '💊')}</div>`}
+              <div class="grow"><b>${tk.name}</b> ${tk.repeatDaily?`<span class="health-pill">🔁</span>`:''}<small style="display:block;color:var(--muted)">🕒 ${tk.time} | 👤 ${tk.assignedTo==='all'?t('allFamily'):tk.assignedTo}</small></div>
+              ${!tk.taken ? `<button class="btn btn-success" onclick="markTaskDone('${tk.id}','${tk.name}','${tk.type||'med'}')">${t('markDone')}</button>` : `<button class="btn btn-outline" style="padding:6px 10px" onclick="undoTaskDone('${tk.id}')">↩️</button>`}
+              ${state.role==='admin'?`<button class="btn btn-outline" onclick="openModal('task','${tk.id}')">✏️</button><button class="btn btn-outline" onclick="moveToTrash('meds','${tk.id}')">🗑️</button>`:''}
+            </div>`).join('') || `<p style="text-align:center;color:var(--muted)">—</p>`}</div>`;
+        } else if (state.page === 'calendar') {
+          body += `<h2 style="margin-bottom:12px">📅 ${t('navCal')}</h2>${renderCalendarHTML()}`;
+        } else if (state.page === 'members' && state.role === 'admin') {
+          body += `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>👥 ${t('navMembers')}</h2><button class="btn btn-primary" onclick="openModal('member')">${t('addMember')}</button></div>
+            <div class="card anim-up">${state.members.map(m => `<div class="list-item">
+              <div class="avatar">${m.role==='senior'?'👴':'🧒'}</div>
+              <div class="grow"><b>${m.name}</b><small style="display:block;color:var(--muted)">${m.email || ''}</small>
+                ${m.lastSeen ? `<small style="display:block;font-size:0.75rem">${getActivityBadge(m.lastSeen)} • ${new Date(m.lastSeen).toLocaleString()}</small>` : ''}
+                <div class="health-pills">${m.blood?`<span class="health-pill">🩸 ${m.blood}</span>`:''}${m.condition?`<span class="health-pill" style="background:rgba(225,29,72,0.12);color:var(--danger)">${m.condition}</span>`:''}</div>
+              </div>
+              <button class="btn btn-outline" onclick="openModal('member','${m.id}')">✏️</button>
+              <button class="btn btn-outline" onclick="moveToTrash('members','${m.id}')">🗑️</button>
+            </div>`).join('') || `<p style="text-align:center;color:var(--muted)">—</p>`}</div>`;
+        } else if (state.page === 'contacts') {
+          body += `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>📞 ${t('navContacts')}</h2>${state.role==='admin'?`<button class="btn btn-primary" onclick="openModal('contact')">${t('addContact')}</button>`:''}</div>
+            <div class="grid-2 anim-up">${state.contacts.map(c => {
+              const p = String(c.phone || '').replace(/[^\d+]/g, '');
+              return `<div class="card" style="text-align:center"><h3>${c.name}</h3><p style="color:var(--muted);font-size:0.8rem;margin:4px 0 10px">${c.relation}<br><span dir="ltr">${c.phone}</span></p>
+                <div class="row" style="justify-content:center"><a class="btn btn-primary" href="tel:${p}">📞</a><a class="btn btn-whatsapp" target="_blank" href="https://wa.me/${p.replace('+','')}">💬</a>${state.role==='admin'?`<button class="btn btn-outline" onclick="moveToTrash('contacts','${c.id}')">🗑️</button>`:''}</div></div>`;
+            }).join('') || `<p style="text-align:center;color:var(--muted)">—</p>`}</div>`;
+        } else if (state.page === 'emergency') {
+          const med = fam.medicalId || {};
+          body += `<div class="card anim-up" style="text-align:center">
+            <div style="font-size:44px">🚨</div><h2 style="color:var(--danger);margin:6px 0">${t('sosTitle')}</h2>
+            <button class="sos-big" onclick="triggerSOS()">${t('sosBtn')}</button>
+            ${state.gpsStatus ? `<p><b>📍 ${state.gpsStatus}</b></p>` : ''}
+            ${mapUrl ? `<a class="btn btn-primary" style="margin-top:8px" target="_blank" href="${mapUrl}">Google Maps</a>` : ''}
+            <div class="grid-2" style="margin-top:14px">
+              <button class="btn btn-soft" onclick="openNearby('hospital')">🏥 ${t('nearHospital')}</button>
+              <button class="btn btn-soft" onclick="openNearby('pharmacy')">💊 ${t('nearPharmacy')}</button>
             </div>
-            ${state.helpNoteOpen ? `<form onsubmit="submitHelpNote(event)" class="row" style="margin-top:12px"><input name="note" placeholder="${t('helpNotePh')}" style="flex:1;color:#0f172a;background:#fff" /><button class="btn btn-danger" type="submit">${t('sendHelp')}</button></form>` : ''}
-          ` : ''}
-        </section>`;
-
-        body += `<div class="card next-dose-card anim-up">
-          <small style="color:var(--primary);font-weight:800;display:block;margin-bottom:6px">⏰ ${t('nextDose')}</small>
-          ${nextTask ? `
-            <div class="row">
-              <div style="font-size:28px">${TASK_ICONS[nextTask.type] || '💊'}</div>
-              <div class="grow"><b style="font-size:1.05rem">${nextTask.name}</b><small style="display:block;color:var(--muted)">🕒 ${nextTask.time}</small></div>
-              <button class="btn btn-success" onclick="markTaskDone('${nextTask.id}','${nextTask.name}','${nextTask.type||'med'}')">${t('markDone')} ✅</button>
-            </div>` : `<p style="color:var(--muted);font-weight:700">✅ ${t('noPending')}</p>`}
-        </div>`;
-
-        body += `<section class="${state.role === 'admin' ? 'grid-3' : 'grid-2'} anim-up">
-          ${state.role === 'admin' ? `<div class="stat-card"><small>${t('members')}</small><h3>${state.members.length}</h3></div>` : ''}
-          <div class="stat-card"><small>${t('completed')}</small><h3 style="color:var(--success)">${doneCount}/${state.tasks.length}</h3><div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div></div>
-          <div class="stat-card"><small>${t('famCode')}</small><h3 style="color:var(--primary);font-size:1.1rem">${state.familyCode}</h3></div>
-        </section>`;
-      } else if (state.page === 'tasks') {
-        body += `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>💊 ${t('navTasks')}</h2>${state.role==='admin'?`<button class="btn btn-primary" onclick="openModal('task')">${t('addTask')}</button>`:''}</div>
-          <div class="card anim-up">${state.tasks.map(tk => `<div class="list-item">
-            <div style="font-size:24px">${tk.taken ? '✅' : (TASK_ICONS[tk.type] || '💊')}</div>
-            <div class="grow"><b>${tk.name}</b> ${tk.repeatDaily?`<span class="health-pill">🔁</span>`:''}<small style="display:block;color:var(--muted)">🕒 ${tk.time} | 👤 ${tk.assignedTo==='all'?t('allFamily'):tk.assignedTo}</small></div>
-            ${!tk.taken ? `<button class="btn btn-success" onclick="markTaskDone('${tk.id}','${tk.name}','${tk.type||'med'}')">${t('markDone')}</button>` : `<button class="btn btn-outline" style="padding:6px 10px" onclick="undoTaskDone('${tk.id}')">↩️</button>`}
-            ${state.role==='admin'?`<button class="btn btn-outline" onclick="openModal('task','${tk.id}')">✏️</button><button class="btn btn-outline" onclick="moveToTrash('meds','${tk.id}')">🗑️</button>`:''}
-          </div>`).join('') || `<p style="text-align:center;color:var(--muted)">—</p>`}</div>`;
-      } else if (state.page === 'calendar') {
-        body += `<h2 style="margin-bottom:12px">📅 ${t('navCal')}</h2>${renderCalendarHTML()}`;
-      } else if (state.page === 'members' && state.role === 'admin') {
-        body += `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>👥 ${t('navMembers')}</h2><button class="btn btn-primary" onclick="openModal('member')">${t('addMember')}</button></div>
-          <div class="card anim-up">${state.members.map(m => `<div class="list-item">
-            <div class="avatar">${m.role==='senior'?'👴':'🧒'}</div>
-            <div class="grow"><b>${m.name}</b><small style="display:block;color:var(--muted)">${m.email || ''}</small>
-              ${m.lastSeen ? `<small style="display:block;color:var(--primary);font-weight:700">🕒 ${t('lastSeen')}: ${new Date(m.lastSeen).toLocaleString()}</small>` : ''}
-              <div class="health-pills">${m.blood?`<span class="health-pill">🩸 ${m.blood}</span>`:''}${m.condition?`<span class="health-pill" style="background:rgba(225,29,72,0.12);color:var(--danger)">${m.condition}</span>`:''}</div>
+          </div>
+          <div class="card anim-up">
+            <div class="row" style="justify-content:space-between;margin-bottom:10px">
+              <h3 style="color:var(--primary)">🩺 ${t('medicalId')}</h3>
+              <div class="row"><button class="btn btn-whatsapp" onclick="shareMedicalWA()">💬</button><button class="btn btn-soft" onclick="openModal('medical')">${t('editMedical')}</button></div>
             </div>
-            <button class="btn btn-outline" onclick="openModal('member','${m.id}')">✏️</button>
-            <button class="btn btn-outline" onclick="moveToTrash('members','${m.id}')">🗑️</button>
-          </div>`).join('') || `<p style="text-align:center;color:var(--muted)">—</p>`}</div>`;
-      } else if (state.page === 'contacts') {
-        body += `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>📞 ${t('navContacts')}</h2>${state.role==='admin'?`<button class="btn btn-primary" onclick="openModal('contact')">${t('addContact')}</button>`:''}</div>
-          <div class="grid-2 anim-up">${state.contacts.map(c => {
-            const p = String(c.phone || '').replace(/[^\d+]/g, '');
-            return `<div class="card" style="text-align:center"><h3>${c.name}</h3><p style="color:var(--muted);font-size:0.8rem;margin:4px 0 10px">${c.relation}<br><span dir="ltr">${c.phone}</span></p>
-              <div class="row" style="justify-content:center"><a class="btn btn-primary" href="tel:${p}">📞</a><a class="btn btn-whatsapp" target="_blank" href="https://wa.me/${p.replace('+','')}">💬</a>${state.role==='admin'?`<button class="btn btn-outline" onclick="moveToTrash('contacts','${c.id}')">🗑️</button>`:''}</div></div>`;
-          }).join('') || `<p style="text-align:center;color:var(--muted)">—</p>`}</div>`;
-      } else if (state.page === 'emergency') {
-        const med = fam.medicalId || {};
-        body += `<div class="card anim-up" style="text-align:center">
-          <div style="font-size:44px">🚨</div><h2 style="color:var(--danger);margin:6px 0">${t('sosTitle')}</h2>
-          <button class="sos-big" onclick="triggerSOS()">${t('sosBtn')}</button>
-          ${state.gpsStatus ? `<p><b>📍 ${state.gpsStatus}</b></p>` : ''}
-          ${mapUrl ? `<a class="btn btn-primary" style="margin-top:8px" target="_blank" href="${mapUrl}">Google Maps</a>` : ''}
-          <div class="grid-2" style="margin-top:14px">
-            <button class="btn btn-soft" onclick="openNearby('hospital')">🏥 ${t('nearHospital')}</button>
-            <button class="btn btn-soft" onclick="openNearby('pharmacy')">💊 ${t('nearPharmacy')}</button>
+            <div class="health-pills">${med.blood?`<span class="health-pill">🩸 ${med.blood}</span>`:''}${med.condition?`<span class="health-pill" style="background:rgba(225,29,72,0.12);color:var(--danger)">${med.condition}</span>`:''}${med.allergies?`<span class="health-pill">⚠️ ${med.allergies}</span>`:''}</div>
+            ${med.meds ? `<p style="margin-top:8px;font-size:0.85rem"><b>💊</b> ${med.meds}</p>` : ''}
+            ${med.notes ? `<p style="margin-top:4px;font-size:0.85rem;color:var(--muted)"><b>📝</b> ${med.notes}</p>` : ''}
           </div>
-        </div>
-        <div class="card anim-up">
-          <div class="row" style="justify-content:space-between;margin-bottom:10px">
-            <h3 style="color:var(--primary)">🩺 ${t('medicalId')}</h3>
-            <div class="row"><button class="btn btn-whatsapp" onclick="shareMedicalWA()">💬</button><button class="btn btn-soft" onclick="openModal('medical')">${t('editMedical')}</button></div>
-          </div>
-          <div class="health-pills">${med.blood?`<span class="health-pill">🩸 ${med.blood}</span>`:''}${med.condition?`<span class="health-pill" style="background:rgba(225,29,72,0.12);color:var(--danger)">${med.condition}</span>`:''}${med.allergies?`<span class="health-pill">⚠️ ${med.allergies}</span>`:''}</div>
-          ${med.meds ? `<p style="margin-top:8px;font-size:0.85rem"><b>💊</b> ${med.meds}</p>` : ''}
-          ${med.notes ? `<p style="margin-top:4px;font-size:0.85rem;color:var(--muted)"><b>📝</b> ${med.notes}</p>` : ''}
-        </div>`;
-      } else if (state.page === 'trash' && state.role === 'admin') {
-        body += `<h2 style="margin-bottom:12px">🗑️ ${t('navTrash')}</h2><div class="card anim-up">${state.trash.map(item => `<div class="list-item"><div class="grow"><b>${item.data?.name || item.originalId}</b><small style="display:block;color:var(--muted)">${new Date(item.deletedAt).toLocaleString()}</small></div><button class="btn btn-success" onclick="restoreFromTrash('${item.id}')">♻️</button><button class="btn btn-danger" onclick="deleteForever('${item.id}')">✕</button></div>`).join('') || `<p style="text-align:center;color:var(--muted)">${t('emptyTrash')}</p>`}</div>`;
-      } else if (state.page === 'account') {
-        body += `<h2 style="margin-bottom:12px">👤 ${t('navAccount')}</h2>
-          <div class="card anim-up"><div class="info-row"><span>${t('nameLabel')}</span><b>${state.memberName}</b></div><div class="info-row"><span>${t('email')}</span><b dir="ltr">${state.userEmail}</b></div><div class="info-row"><span>${t('famCode')}</span><b style="color:var(--primary)">${state.familyCode}</b></div><div class="info-row"><span>${t('roleLabel')}</span><b>${state.role}</b></div></div>
-          <div class="card anim-up"><h3 style="margin-bottom:8px;color:var(--primary)">🔑 ${t('updatePass')}</h3><form onsubmit="handleChangePassword(event)"><label>${t('newPass')}<div class="pwd-wrap"><input id="newPassInp" name="newPass" type="password" required minlength="6" dir="ltr" /><button type="button" class="pwd-eye" onclick="togglePwd('newPassInp', this)">👁️</button></div></label><button class="btn btn-primary btn-full" type="submit">${t('updatePass')}</button></form></div>
-          <div class="card anim-up"><h3 style="margin-bottom:8px;color:var(--primary)">📧 ${t('updateEmail')}</h3><form onsubmit="handleChangeEmail(event)"><label>${t('newEmail')}<input name="newEmail" type="email" required dir="ltr" /></label><button class="btn btn-soft btn-full" type="submit">${t('updateEmail')}</button></form></div>`;
+          <div class="card anim-up">
+            <div class="row" style="justify-content:space-between;margin-bottom:10px">
+              <h3 style="color:var(--primary)">💓 ${t('vitalsTitle')}</h3>
+              <button class="btn btn-primary" style="padding:6px 12px;font-size:0.8rem" onclick="openModal('vital')">${t('addVital')}</button>
+            </div>
+            ${state.vitals.map(v => `<div class="list-item" style="padding:8px 0">
+              <div class="grow">
+                <div class="health-pills" style="margin-top:0">
+                  ${v.bp?`<span class="health-pill">🩸 ${v.bp}</span>`:''}
+                  ${v.sugar?`<span class="health-pill">🍬 ${v.sugar}</span>`:''}
+                  ${v.pulse?`<span class="health-pill">❤️ ${v.pulse} BPM</span>`:''}
+                </div>
+                <small style="color:var(--muted);font-size:0.72rem">${v.by || ''} • ${new Date(v.createdAt).toLocaleString()}</small>
+              </div>
+            </div>`).join('') || `<p style="color:var(--muted);font-size:0.85rem;text-align:center">—</p>`}
+          </div>`;
+        } else if (state.page === 'trash' && state.role === 'admin') {
+          body += `<h2 style="margin-bottom:12px">🗑️ ${t('navTrash')}</h2><div class="card anim-up">${state.trash.map(item => `<div class="list-item"><div class="grow"><b>${item.data?.name || item.originalId}</b><small style="display:block;color:var(--muted)">${new Date(item.deletedAt).toLocaleString()}</small></div><button class="btn btn-success" onclick="restoreFromTrash('${item.id}')">♻️</button><button class="btn btn-danger" onclick="deleteForever('${item.id}')">✕</button></div>`).join('') || `<p style="text-align:center;color:var(--muted)">${t('emptyTrash')}</p>`}</div>`;
+        } else if (state.page === 'account') {
+          body += `<h2 style="margin-bottom:12px">👤 ${t('navAccount')}</h2>
+            <div class="card anim-up">
+              <div class="info-row"><span>${t('nameLabel')}</span><b>${state.memberName}</b></div>
+              <div class="info-row"><span>${t('email')}</span><b dir="ltr">${state.userEmail}</b></div>
+              <div class="info-row"><span>${t('famCode')}</span><div class="row" style="gap:6px"><b style="color:var(--primary)">${state.familyCode}</b><button class="btn btn-outline" style="padding:4px 8px" onclick="copyFamCode()">📋</button><button class="btn btn-whatsapp" style="padding:4px 8px" onclick="shareFamCodeWA()">💬</button></div></div>
+              <div class="info-row"><span>${t('roleLabel')}</span><b>${state.role}</b></div>
+            </div>
+            <div class="card anim-up"><h3 style="margin-bottom:8px;color:var(--primary)">🔑 ${t('updatePass')}</h3><form onsubmit="handleChangePassword(event)"><label>${t('newPass')}<div class="pwd-wrap"><input id="newPassInp" name="newPass" type="password" required minlength="6" dir="ltr" /><button type="button" class="pwd-eye" onclick="togglePwd('newPassInp', this)">👁️</button></div></label><button class="btn btn-primary btn-full" type="submit">${t('updatePass')}</button></form></div>
+            <div class="card anim-up"><h3 style="margin-bottom:8px;color:var(--primary)">📧 ${t('updateEmail')}</h3><form onsubmit="handleChangeEmail(event)"><label>${t('newEmail')}<input name="newEmail" type="email" required dir="ltr" /></label><button class="btn btn-soft btn-full" type="submit">${t('updateEmail')}</button></form></div>`;
+        } else if (state.page === 'support') {
+          body += `<h2 style="margin-bottom:12px">🛟 ${t('navSupport')}</h2>
+            <div class="card anim-up" style="text-align:center">
+              <div style="font-size:46px;margin-bottom:8px">💬</div>
+              <p style="color:var(--muted);font-size:0.9rem;margin-bottom:16px">${t('contactSupport')}</p>
+              <div class="info-row"><span>📞 Phone</span><b dir="ltr">+201111772303</b></div>
+              <div class="info-row"><span>📧 Email</span><b dir="ltr">samyaziz456@gmail.com</b></div>
+              <div class="grid-2" style="margin-top:16px">
+                <a class="btn btn-primary" href="tel:+201111772303">📞 ${t('callBtn')}</a>
+                <a class="btn btn-whatsapp" target="_blank" href="https://wa.me/201111772303">💬 WhatsApp</a>
+              </div>
+              <a class="btn btn-soft btn-full" style="margin-top:10px" href="mailto:samyaziz456@gmail.com">📧 samyaziz456@gmail.com</a>
+            </div>`;
+        } else if (state.page === 'about') {
+          body += `<h2 style="margin-bottom:12px">ℹ️ ${t('navAbout')}</h2>
+            <div class="card anim-up" style="text-align:center">
+              <img src="icon.png" style="width:76px;height:76px;border-radius:20px;box-shadow:var(--glass-shadow);margin-bottom:10px" />
+              <h2 style="color:var(--primary)">Contigo</h2>
+              <p style="color:var(--muted);font-size:0.85rem;margin-bottom:14px">${t('tagline')}</p>
+              <p style="font-size:0.92rem;line-height:1.65;margin-bottom:16px">${t('aboutDesc')}</p>
+              <div class="health-pill" style="display:inline-block;padding:6px 14px;font-size:0.82rem">${t('versionLabel')}: V10.0.1</div>
+            </div>`;
+        }
       }
 
       root.innerHTML = `
@@ -1352,9 +1442,16 @@
             <div class="row" style="justify-content:space-between"><span style="font-size:0.82rem;font-weight:700">🔍 ${t('easyMode')}</span><button class="btn ${state.easyMode?'btn-primary':'btn-outline'}" style="padding:4px 10px" onclick="toggleEasyMode()">${state.easyMode?'ON':'OFF'}</button></div>
             <select onchange="setLang(this.value)" style="padding:6px 8px;font-size:0.82rem"><option value="es" ${state.lang==='es'?'selected':''}>🇪🇸 Español</option><option value="ar" ${state.lang==='ar'?'selected':''}>🇪🇬 العربية</option><option value="en" ${state.lang==='en'?'selected':''}>🇬🇧 English</option><option value="it" ${state.lang==='it'?'selected':''}>🇮🇹 Italiano</option></select>
           </div>
-          <div class="fam-code-pill">${state.familyCode}</div>
+          <div class="fam-code-pill">
+            <span>${state.familyCode}</span>
+            <div class="row" style="gap:4px">
+              <button class="btn btn-outline" style="padding:4px 8px;font-size:0.78rem" onclick="copyFamCode()">📋</button>
+              <button class="btn btn-whatsapp" style="padding:4px 8px;font-size:0.78rem" onclick="shareFamCodeWA()">💬</button>
+            </div>
+          </div>
           <div class="sidebar-footer">
             <div class="glass-watermark">✨ Powered by Samy Aziz</div>
+            <small style="color:var(--muted);font-weight:700;font-size:0.75rem;letter-spacing:0.5px">${t('versionLabel')} V10.0.1</small>
             <button class="btn btn-outline btn-full" onclick="logout()">🚪 ${t('logout')}</button>
           </div>
         </aside>
