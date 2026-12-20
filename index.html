@@ -16,30 +16,34 @@
     :root {
       --primary: #0f766e;
       --primary-light: #14b8a6;
-      --primary-soft: rgba(20, 184, 166, 0.14);
-      --bg: linear-gradient(135deg, #e0f2fe 0%, #f0fdfa 50%, #e2e8f0 100%);
-      --glass-bg: rgba(255, 255, 255, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.85);
-      --glass-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --primary-soft: rgba(20, 184, 166, 0.16);
+      --bg: linear-gradient(135deg, #dff3f6 0%, #f0fdfa 48%, #e2ecf4 100%);
+      --glass-bg: rgba(255, 255, 255, 0.56);
+      --glass-strong: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.82);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+      --glass-shadow: 0 14px 40px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
       --text: #0f172a;
       --muted: #475569;
       --border: rgba(15, 23, 42, 0.09);
       --danger: #e11d48;
       --success: #10b981;
-      --radius: 20px;
+      --radius: 24px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --font-scale: 1;
     }
     [data-theme="dark"] {
-      --bg: linear-gradient(135deg, #020617 0%, #0f172a 55%, #042f2e 100%);
-      --glass-bg: rgba(15, 23, 42, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      --bg: linear-gradient(135deg, #020617 0%, #0b192c 52%, #042f2e 100%);
+      --glass-bg: rgba(15, 23, 42, 0.56);
+      --glass-strong: rgba(15, 23, 42, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+      --glass-shadow: 0 16px 44px rgba(0, 0, 0, 0.45);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.1);
-      --primary-soft: rgba(20, 184, 166, 0.2);
+      --border: rgba(255, 255, 255, 0.12);
+      --primary-soft: rgba(20, 184, 166, 0.22);
     }
     [data-easy="true"] { --font-scale: 1.18; }
 
@@ -55,20 +59,60 @@
       -webkit-overflow-scrolling: touch;
       -webkit-user-select: none;
       user-select: none;
+      position: relative;
     }
     [dir="rtl"] body { font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif; }
     button, input, select, textarea { font: inherit; color: inherit; }
     input, textarea { -webkit-user-select: text; user-select: text; }
-    button { cursor: pointer; transition: transform 0.14s ease, opacity 0.18s ease; }
-    button:active { transform: scale(0.96); }
+    button { cursor: pointer; transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, opacity 0.18s ease, box-shadow 0.22s ease; }
+    button:active { transform: scale(0.95); }
+
+    /* Full-screen translucent Logo Watermark behind Liquid Glass */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image: url('icon.png');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      opacity: 0.065;
+      pointer-events: none;
+      filter: blur(2.5px) saturate(1.1);
+    }
+    [data-theme="dark"] body::before { opacity: 0.075; }
 
     #root { display: flex; flex-direction: column; min-height: 100vh; width: 100%; }
 
     @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
     @keyframes logoFloat { 0% { transform: scale(0.7) translateY(14px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
     @keyframes splashOut { to { opacity: 0; visibility: hidden; pointer-events: none; } }
-    @keyframes pulseSOS { 0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.5); } 70% { box-shadow: 0 0 0 14px rgba(225, 29, 72, 0); } 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); } }
-    .anim-up { animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes pulseSOS { 0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55); } 70% { box-shadow: 0 0 0 16px rgba(225, 29, 72, 0); } 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); } }
+    @keyframes wmFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-3px); } }
+    @keyframes wmShimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+    .anim-up { animation: fadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-pop { animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    /* Animated Glass Watermark (Sidebar + Login + Splash) */
+    .glass-watermark {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 18px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 800; letter-spacing: 0.4px;
+      backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+      background: linear-gradient(110deg, var(--glass-bg) 32%, rgba(20,184,166,0.28) 50%, var(--glass-bg) 68%);
+      background-size: 200% 100%;
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), var(--glass-shadow);
+      color: var(--primary);
+      animation: wmFloat 3.4s ease-in-out infinite, wmShimmer 4.2s linear infinite;
+    }
+    [data-theme="dark"] .glass-watermark { color: #5eead4; }
+    .glass-watermark.light {
+      background: linear-gradient(110deg, rgba(255,255,255,0.18) 32%, rgba(255,255,255,0.42) 50%, rgba(255,255,255,0.18) 68%);
+      background-size: 200% 100%; border: 1px solid rgba(255,255,255,0.42); color: #fff;
+    }
 
     /* Splash */
     #splashScreen {
@@ -79,32 +123,36 @@
     }
     #splashScreen.hide { animation: splashOut 0.5s ease forwards; }
     .splash-logo {
-      width: 104px; height: 104px; border-radius: 26px;
-      box-shadow: 0 18px 44px rgba(0,0,0,0.25); background: #fff; padding: 6px;
+      width: 108px; height: 108px; border-radius: 28px;
+      box-shadow: 0 20px 48px rgba(0,0,0,0.28); background: #fff; padding: 6px;
       object-fit: cover; animation: logoFloat 0.55s both;
     }
     .splash-title { font-size: 32px; font-weight: 800; margin-top: 16px; }
-    .splash-sub { font-size: 14px; opacity: 0.92; margin-top: 6px; max-width: 300px; }
-    .splash-wm { position: absolute; bottom: calc(24px + var(--safe-bottom)); font-size: 12px; font-weight: 700; opacity: 0.85; }
+    .splash-sub { font-size: 14px; opacity: 0.94; margin-top: 6px; max-width: 300px; }
+    #splashScreen .glass-watermark { position: absolute; bottom: calc(26px + var(--safe-bottom)); }
 
-    /* Clean Topbar */
+    /* Liquid Glass Topbar */
     .topbar {
-      height: calc(62px + var(--safe-top));
+      height: calc(64px + var(--safe-top));
       padding: var(--safe-top) 16px 0;
       background: var(--glass-bg);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), 0 4px 20px rgba(0,0,0,0.04);
       display: flex; align-items: center; justify-content: space-between;
       position: sticky; top: 0; z-index: 40;
     }
     .brand { display: flex; align-items: center; gap: 10px; border: 0; background: none; color: var(--primary); }
     [data-theme="dark"] .brand { color: #5eead4; }
-    .brand img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; }
-    .brand b { font-size: 1.1rem; font-weight: 800; }
+    .brand img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+    .brand b { font-size: 1.12rem; font-weight: 800; }
 
     .icon-btn {
-      position: relative; width: 40px; height: 40px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--glass-bg);
+      position: relative; width: 40px; height: 40px; border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+      box-shadow: var(--glass-highlight), 0 4px 12px rgba(0,0,0,0.05);
       display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
     }
     .badge-dot {
@@ -114,77 +162,113 @@
       display: grid; place-items: center; border: 2px solid #fff;
     }
 
-    /* Bottom Navigation Bar */
+    /* Floating Apple Liquid Glass Bottom Navigation Bar */
+    .bottom-nav-wrap {
+      position: fixed;
+      bottom: calc(12px + var(--safe-bottom));
+      left: 0; right: 0;
+      z-index: 45;
+      display: flex;
+      justify-content: center;
+      padding: 0 14px;
+      pointer-events: none;
+    }
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
-      height: calc(68px + var(--safe-bottom));
-      padding: 6px 8px var(--safe-bottom);
+      pointer-events: auto;
+      width: min(100%, 460px);
+      height: 66px;
+      padding: 6px;
+      border-radius: 999px;
       background: var(--glass-bg);
-      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-      border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
-      box-shadow: 0 -6px 24px rgba(0,0,0,0.06);
+      backdrop-filter: blur(30px) saturate(190%);
+      -webkit-backdrop-filter: blur(30px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), 0 18px 42px rgba(15, 23, 42, 0.16);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
     }
     .bnav-btn {
-      border: 0; background: transparent; border-radius: 14px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-      color: var(--muted); font-size: 0.72rem; font-weight: 700;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 999px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      color: var(--muted); font-size: 0.7rem; font-weight: 700;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .bnav-btn span:first-child { font-size: 21px; line-height: 1; }
-    .bnav-btn.active { background: var(--primary-soft); color: var(--primary); }
+    .bnav-btn span:first-child { font-size: 20px; line-height: 1; transition: transform 0.25s ease; }
+    .bnav-btn.active {
+      background: var(--glass-strong);
+      border-color: var(--glass-border);
+      box-shadow: var(--glass-highlight), 0 6px 16px rgba(15, 118, 110, 0.16);
+      color: var(--primary);
+    }
+    .bnav-btn.active span:first-child { transform: scale(1.12); }
     [data-theme="dark"] .bnav-btn.active { color: #5eead4; }
     .bnav-btn.sos-tab { color: var(--danger); }
-    .bnav-btn.sos-tab.active { background: rgba(225,29,72,0.14); }
+    .bnav-btn.sos-tab.active {
+      background: rgba(225, 29, 72, 0.18);
+      border-color: rgba(225, 29, 72, 0.35);
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.2);
+    }
 
     /* Sidebar Drawer */
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); backdrop-filter: blur(3px); z-index: 65; display: none; }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.38); backdrop-filter: blur(4px); z-index: 65; display: none; }
     .drawer-backdrop.open { display: block; }
     .sidebar {
       position: fixed; top: 0; bottom: 0; inset-inline-start: 0;
-      width: 280px; max-width: 84vw; height: 100dvh;
-      background: var(--glass-bg); backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px);
-      border-inline-end: 1px solid var(--border);
+      width: 286px; max-width: 84vw; height: 100dvh;
+      background: var(--glass-bg);
+      backdrop-filter: blur(32px) saturate(190%); -webkit-backdrop-filter: blur(32px) saturate(190%);
+      border-inline-end: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), 0 24px 60px rgba(0,0,0,0.22);
       z-index: 70; padding: calc(18px + var(--safe-top)) 16px calc(18px + var(--safe-bottom));
       display: flex; flex-direction: column; overflow-y: auto;
-      transform: translateX(110%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(110%); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     [dir="ltr"] .sidebar { transform: translateX(-110%); }
     .sidebar.open { transform: translateX(0) !important; }
     .profile-box { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
-    .avatar { width: 44px; height: 44px; border-radius: 13px; background: var(--primary-soft); display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
+    .avatar { width: 44px; height: 44px; border-radius: 14px; background: var(--primary-soft); display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
     .nav-item {
       width: 100%; border: 0; background: transparent; display: flex; align-items: center; gap: 12px;
-      padding: 11px 12px; border-radius: 12px; color: var(--muted); font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; text-align: start;
+      padding: 11px 12px; border-radius: 14px; color: var(--muted); font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; text-align: start;
     }
-    .nav-item.active { background: var(--primary-soft); color: var(--primary); }
-    .sidebar-prefs { margin-top: 12px; padding: 12px; border-radius: 14px; background: rgba(15,23,42,0.04); display: grid; gap: 10px; }
+    .nav-item.active { background: var(--primary-soft); color: var(--primary); box-shadow: var(--glass-highlight); }
+    .sidebar-prefs {
+      margin-top: 12px; padding: 12px; border-radius: 16px;
+      background: rgba(15,23,42,0.04); border: 1px solid var(--border);
+      display: grid; gap: 10px;
+    }
     [data-theme="dark"] .sidebar-prefs { background: rgba(255,255,255,0.05); }
     .fam-code-pill {
-      margin-top: 12px; padding: 10px; border-radius: 12px;
+      margin-top: 12px; padding: 10px; border-radius: 14px;
       background: var(--primary-soft); border: 1px dashed var(--primary);
       text-align: center; color: var(--primary); font-weight: 800; letter-spacing: 1px; font-size: 0.9rem;
     }
-    .sidebar-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); }
+    .sidebar-footer { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; align-items: center; }
 
     /* Notifications Dropdown */
     .notif-dropdown {
-      position: fixed; top: calc(68px + var(--safe-top)); inset-inline-end: 12px;
-      width: min(360px, calc(100vw - 24px));
-      background: var(--glass-bg); backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px);
-      border: 1px solid var(--border); border-radius: 18px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.22); z-index: 60; display: none; overflow: hidden;
+      position: fixed; top: calc(70px + var(--safe-top)); inset-inline-end: 14px;
+      width: min(360px, calc(100vw - 28px));
+      background: var(--glass-strong);
+      backdrop-filter: blur(30px) saturate(190%); -webkit-backdrop-filter: blur(30px) saturate(190%);
+      border: 1px solid var(--glass-border); border-radius: 22px;
+      box-shadow: var(--glass-highlight), 0 24px 54px rgba(0,0,0,0.22);
+      z-index: 60; display: none; overflow: hidden;
     }
-    .notif-dropdown.open { display: block; }
-    .notif-head { padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
+    .notif-dropdown.open { display: block; animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .notif-head { padding: 12px 15px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
     .notif-list { max-height: 320px; overflow-y: auto; }
-    .notif-item { padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 0.85rem; cursor: pointer; }
+    .notif-item { padding: 12px 15px; border-bottom: 1px solid var(--border); font-size: 0.85rem; cursor: pointer; }
     .notif-item.unread { background: var(--primary-soft); border-inline-start: 4px solid var(--primary); font-weight: 700; }
     .notif-item small { display: block; color: var(--muted); margin-top: 4px; font-size: 0.72rem; }
 
     /* Main Layout */
     .main-container {
       max-width: 720px; width: 100%; margin: 0 auto;
-      padding: 16px 14px calc(92px + var(--safe-bottom));
+      padding: 18px 14px calc(106px + var(--safe-bottom));
       flex: 1;
     }
     .auth-wrap {
@@ -192,26 +276,35 @@
       flex: 1; display: flex; flex-direction: column; justify-content: center;
     }
     .card {
-      background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--glass-border); border-radius: var(--radius);
-      padding: 18px; box-shadow: var(--glass-shadow); margin-bottom: 14px; width: 100%;
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(175%); -webkit-backdrop-filter: blur(26px) saturate(175%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius); padding: 18px;
+      box-shadow: var(--glass-highlight), var(--glass-shadow);
+      margin-bottom: 14px; width: 100%;
     }
     .next-dose-card {
-      background: linear-gradient(135deg, rgba(15,118,110,0.12), rgba(20,184,166,0.08));
-      border: 1.5px solid var(--primary-light);
+      background: linear-gradient(135deg, rgba(15,118,110,0.14), rgba(20,184,166,0.08));
+      border: 1.5px solid rgba(20,184,166,0.45);
     }
     .hero {
-      background: linear-gradient(135deg, #0f766e, #14b8a6);
-      color: #fff; border-radius: 22px; padding: 20px;
-      margin-bottom: 14px; box-shadow: 0 14px 32px rgba(15,118,110,0.22);
+      background: linear-gradient(135deg, rgba(15,118,110,0.88), rgba(20,184,166,0.78));
+      backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: #fff; border-radius: 26px; padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 16px 38px rgba(15,118,110,0.24);
     }
     .hero h2 { font-size: 1.35rem; margin-bottom: 4px; }
-    .hero p { opacity: 0.92; font-size: 0.9rem; margin-bottom: 14px; }
+    .hero p { opacity: 0.94; font-size: 0.9rem; margin-bottom: 14px; }
 
     .mood-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .mood-btn {
-      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.38);
-      color: #fff; padding: 12px 6px; border-radius: 14px; font-weight: 800; font-size: 0.85rem;
+      background: rgba(255,255,255,0.22);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.45);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+      color: #fff; padding: 12px 6px; border-radius: 16px; font-weight: 800; font-size: 0.85rem;
       display: flex; flex-direction: column; align-items: center; gap: 4px;
     }
     .mood-btn span:first-child { font-size: 22px; }
@@ -219,11 +312,26 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .stat-card {
-      background: var(--glass-bg); border: 1px solid var(--glass-border);
-      border-radius: 18px; padding: 14px; box-shadow: var(--glass-shadow); text-align: center;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(175%); -webkit-backdrop-filter: blur(24px) saturate(175%);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px; padding: 14px;
+      box-shadow: var(--glass-highlight), var(--glass-shadow);
+      text-align: center;
     }
     .stat-card small { color: var(--muted); font-weight: 700; display: block; font-size: 0.78rem; }
-    .stat-card h3 { margin-top: 4px; font-size: 1.45rem; }
+    .stat-card h3 { margin-top: 4px; font-size: 1.4rem; }
+
+    .prog-track {
+      height: 7px; width: 100%; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08); overflow: hidden; margin-top: 8px;
+    }
+    [data-theme="dark"] .prog-track { background: rgba(255, 255, 255, 0.12); }
+    .prog-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #059669, #34d399);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
     .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .grow { flex: 1; min-width: 0; }
@@ -231,68 +339,90 @@
     .list-item:last-child { border-bottom: 0; padding-bottom: 0; }
     .list-item:first-child { padding-top: 0; }
     .health-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .health-pill { background: var(--primary-soft); color: var(--primary); padding: 4px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; }
+    .health-pill { background: var(--primary-soft); color: var(--primary); padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
     [data-theme="dark"] .health-pill { color: #5eead4; }
 
     .info-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; gap: 10px; }
     .info-row:last-child { border-bottom: 0; }
     .info-row span { color: var(--muted); font-weight: 700; }
 
-    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(15,23,42,0.06); padding: 4px; border-radius: 13px; margin-bottom: 14px; }
-    .auth-tabs button { border: 0; background: transparent; padding: 10px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
-    .auth-tabs button.active { background: var(--glass-bg); color: var(--primary); box-shadow: 0 3px 10px rgba(0,0,0,0.07); }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(15,23,42,0.06); padding: 4px; border-radius: 14px; margin-bottom: 14px; }
+    .auth-tabs button { border: 0; background: transparent; padding: 10px; border-radius: 11px; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+    .auth-tabs button.active { background: var(--glass-strong); color: var(--primary); box-shadow: var(--glass-highlight), 0 4px 12px rgba(0,0,0,0.08); }
 
     label { display: grid; gap: 5px; font-size: 0.85rem; font-weight: 700; margin: 10px 0; }
     input, select, textarea {
       width: 100%; padding: 11px 13px; border: 1px solid var(--border);
-      border-radius: 12px; background: rgba(255,255,255,0.75); font-size: 0.9rem; outline: none;
+      border-radius: 13px; background: rgba(255,255,255,0.68); font-size: 0.9rem; outline: none;
     }
-    [data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea { background: rgba(15,23,42,0.6); color: #f8fafc; }
+    [data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea { background: rgba(15,23,42,0.58); color: #f8fafc; }
     .pwd-wrap { position: relative; display: flex; align-items: center; }
     .pwd-wrap input { padding-right: 42px; }
     .pwd-eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: 0; font-size: 16px; padding: 4px; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      border: 0; border-radius: 12px; padding: 10px 14px; font-size: 0.85rem; font-weight: 700; text-decoration: none; white-space: nowrap;
+      border: 0; border-radius: 13px; padding: 10px 14px; font-size: 0.85rem; font-weight: 700; text-decoration: none; white-space: nowrap;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--primary), #0d9488); color: #fff; }
-    .btn-success { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #0d9488); color: #fff; box-shadow: 0 6px 16px rgba(15,118,110,0.24); }
+    .btn-success { background: linear-gradient(135deg, #059669, #10b981); color: #fff; box-shadow: 0 6px 16px rgba(16,185,129,0.22); }
     .btn-whatsapp { background: linear-gradient(135deg, #16a34a, #22c55e); color: #fff; }
     .btn-danger { background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline { background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text); box-shadow: var(--glass-highlight); }
     .btn-soft { background: var(--primary-soft); color: var(--primary); }
     [data-theme="dark"] .btn-soft { color: #5eead4; }
     .btn-full { width: 100%; padding: 12px; font-size: 0.92rem; }
     .link-toggle { display: block; text-align: center; margin-top: 12px; font-size: 0.85rem; font-weight: 700; color: var(--primary); background: none; border: 0; width: 100%; text-decoration: underline; }
 
-    .sos-banner { background: rgba(225, 29, 72, 0.12); border: 2px solid var(--danger); color: var(--danger); padding: 14px; border-radius: 16px; margin-bottom: 14px; font-weight: 700; }
+    .sos-banner { background: rgba(225, 29, 72, 0.14); backdrop-filter: blur(18px); border: 2px solid var(--danger); color: var(--danger); padding: 14px; border-radius: 18px; margin-bottom: 14px; font-weight: 700; }
     .sos-big {
-      width: 100%; max-width: 300px; padding: 20px; border: 0; border-radius: 22px;
+      width: 100%; max-width: 300px; padding: 20px; border: 0; border-radius: 24px;
       background: linear-gradient(135deg, #e11d48, #be123c); color: #fff;
       font-size: 1.1rem; font-weight: 800; animation: pulseSOS 2s infinite; margin: 14px auto; display: block;
     }
 
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; text-align: center; }
-    .cal-head { font-size: 0.72rem; font-weight: 800; color: var(--muted); padding: 4px 0; }
-    .cal-day { aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 700; }
+    /* Animated Liquid Glass Calendar */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; margin-top: 14px; text-align: center; }
+    .cal-head { font-size: 0.72rem; font-weight: 800; color: var(--muted); padding: 6px 0; text-transform: uppercase; letter-spacing: 0.5px; }
+    .cal-day {
+      aspect-ratio: 1; border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255,255,255,0.42);
+      box-shadow: var(--glass-highlight);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 0.84rem; font-weight: 700; cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, box-shadow 0.22s ease;
+    }
+    [data-theme="dark"] .cal-day { background: rgba(15,23,42,0.42); }
+    .cal-day:hover { transform: translateY(-2px); background: var(--glass-strong); }
+    .cal-day:active { transform: scale(0.9); }
     .cal-day.today { border: 2px solid var(--primary); color: var(--primary); }
-    .cal-day.selected { background: var(--primary); color: #fff !important; border-color: var(--primary); }
-    .cal-day.empty { border: 0; background: transparent; pointer-events: none; }
-    .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--danger); margin-top: 2px; }
+    .cal-day.selected {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff !important; border-color: transparent;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.32);
+      transform: scale(1.06);
+    }
+    .cal-day.empty { border: 0; background: transparent; box-shadow: none; pointer-events: none; }
+    .cal-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--danger); margin-top: 3px; }
     .cal-day.selected .cal-dot { background: #fff; }
 
     .toast {
-      position: fixed; top: calc(70px + var(--safe-top)); left: 50%; transform: translateX(-50%);
-      background: rgba(15,23,42,0.92); color: #fff; padding: 10px 18px; border-radius: 999px;
-      font-weight: 700; font-size: 0.85rem; z-index: 120; display: none; max-width: 92vw; text-align: center;
+      position: fixed; top: calc(72px + var(--safe-top)); left: 50%; transform: translateX(-50%);
+      background: rgba(15,23,42,0.9); backdrop-filter: blur(16px); color: #fff;
+      padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.85rem;
+      z-index: 120; display: none; max-width: 92vw; text-align: center;
     }
-    .toast.show { display: block; }
-    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.55); backdrop-filter: blur(5px); display: none; place-items: center; padding: 14px; z-index: 90; }
+    .toast.show { display: block; animation: popIn 0.22s ease both; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.48); backdrop-filter: blur(6px); display: none; place-items: center; padding: 14px; z-index: 90; }
     .modal-bg.open { display: grid; }
-    .modal { width: min(100%, 440px); max-height: 86dvh; overflow-y: auto; background: var(--glass-bg); border: 1px solid var(--border); border-radius: 20px; padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.3); }
-
-    .wm-footer { text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--muted); opacity: 0.75; margin-top: 18px; }
+    .modal {
+      width: min(100%, 440px); max-height: 86dvh; overflow-y: auto;
+      background: var(--glass-strong); backdrop-filter: blur(30px) saturate(180%);
+      border: 1px solid var(--glass-border); border-radius: 24px; padding: 20px;
+      box-shadow: var(--glass-highlight), 0 24px 60px rgba(0,0,0,0.3);
+      animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
   </style>
 </head>
 <body>
@@ -300,7 +430,7 @@
     <img class="splash-logo" src="icon.png" alt="Contigo Logo" loading="eager" fetchpriority="high" />
     <div class="splash-title">Contigo</div>
     <div class="splash-sub" id="splashTagline">Cuidado que te acerca a quienes amas, siempre</div>
-    <div class="splash-wm">✨ Powered by Samy Aziz</div>
+    <div class="glass-watermark light">✨ Powered by Samy Aziz</div>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -354,6 +484,44 @@
     const PUSH_WORKER_URL = "https://contigo-push.samyaziz456.workers.dev";
     const isNativeAndroid = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 
+    // Close notifications dropdown when clicking anywhere outside it
+    document.addEventListener('click', (e) => {
+      if (!state.notifOpen) return;
+      const dd = document.getElementById('notifDropdown');
+      const bell = document.getElementById('notifBellBtn');
+      if (dd && !dd.contains(e.target) && (!bell || !bell.contains(e.target))) {
+        state.notifOpen = false;
+        renderNotifs();
+      }
+    });
+
+    // Android back button handler (close overlays or return Home)
+    window.addEventListener('popstate', () => {
+      if (state.notifOpen) { state.notifOpen = false; renderNotifs(); return; }
+      if (state.sidebarOpen) { state.sidebarOpen = false; render(); return; }
+      if (state.page !== 'home') { state.page = 'home'; render(); }
+    });
+
+    function haptic(ms = 15) {
+      try { if (navigator.vibrate) navigator.vibrate(ms); } catch {}
+    }
+
+    // Text-to-Speech Emergency Reader (speaks alert in current app language)
+    function speakEmergency(text) {
+      try {
+        if (!('speechSynthesis' in window) || !text) return;
+        window.speechSynthesis.cancel();
+        const clean = text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim();
+        if (!clean) return;
+        const utter = new SpeechSynthesisUtterance(clean);
+        const langMap = { ar: 'ar-EG', es: 'es-ES', en: 'en-US', it: 'it-IT' };
+        utter.lang = langMap[state.lang] || 'es-ES';
+        utter.rate = 0.95;
+        utter.volume = 1;
+        window.speechSynthesis.speak(utter);
+      } catch {}
+    }
+
     let swReg = null;
     if (!isNativeAndroid() && 'serviceWorker' in navigator) {
       navigator.serviceWorker.register('firebase-messaging-sw.js').then(r => { swReg = r; }).catch(() => {});
@@ -382,8 +550,12 @@
               } catch {}
             });
             PushNotifications.addListener('pushNotificationReceived', (notification) => {
-              toast(`${notification.title || 'Contigo'}: ${notification.body || ''}`);
-              if (state.role === 'admin') startAlarmLoop(true); else playChimeTone(false);
+              const msg = `${notification.title || 'Contigo'}: ${notification.body || ''}`;
+              toast(msg);
+              if (state.role === 'admin') {
+                startAlarmLoop(true);
+                speakEmergency(notification.body || notification.title || '');
+              } else playChimeTone(false);
             });
           }
           await PushNotifications.register();
@@ -421,8 +593,13 @@
     }
 
     onMessage(messaging, (payload) => {
-      toast(`${payload.notification?.title || 'Contigo'}: ${payload.notification?.body || ''}`);
-      if (state.role === 'admin') startAlarmLoop(true); else playChimeTone(false);
+      const title = payload.notification?.title || 'Contigo';
+      const body = payload.notification?.body || '';
+      toast(`${title}: ${body}`);
+      if (state.role === 'admin') {
+        startAlarmLoop(true);
+        speakEmergency(body || title);
+      } else playChimeTone(false);
     });
 
     const I18N = {
@@ -576,10 +753,12 @@
     }
     function startAlarmLoop(isEmergency = true) {
       isAlarmMuted = false; if (alarmInterval) return;
-      playChimeTone(isEmergency); alarmInterval = setInterval(() => playChimeTone(isEmergency), 2200);
+      playChimeTone(isEmergency); alarmInterval = setInterval(() => playChimeTone(isEmergency), 2400);
     }
     window.stopAlarmLoop = () => {
-      isAlarmMuted = true; if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
+      isAlarmMuted = true;
+      if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
+      try { window.speechSynthesis?.cancel(); } catch {}
       toast('🔇'); render();
     };
 
@@ -593,6 +772,7 @@
     }
 
     window.toggleEasyMode = () => {
+      haptic();
       state.easyMode = !state.easyMode;
       localStorage.setItem('contigo-easy', state.easyMode);
       document.documentElement.setAttribute('data-easy', state.easyMode);
@@ -686,8 +866,12 @@
         const mine = filterMyNotifs(s.docs.map(d => ({ id: d.id, ...d.data() })));
         if (mine.length > 0 && lastNotifId && mine[0].id !== lastNotifId && !mine[0].read) {
           sendDeviceNotification('Contigo', mine[0].text);
-          if (mine[0].isSos && state.role === 'admin') startAlarmLoop(true);
-          else if (mine[0].isAck && state.role !== 'admin') playChimeTone(false);
+          if (mine[0].isSos && state.role === 'admin') {
+            startAlarmLoop(true);
+            speakEmergency(mine[0].text);
+          } else if (mine[0].isAck && state.role !== 'admin') {
+            playChimeTone(false);
+          }
         }
         if (mine.length > 0) lastNotifId = mine[0].id;
         state.notifs = mine; render();
@@ -727,12 +911,12 @@
       render();
     });
 
-    window.setLang = (l) => { state.lang = l; localStorage.setItem('contigo-lang', l); document.documentElement.lang = l; document.documentElement.dir = I18N[l].dir; render(); };
-    window.toggleTheme = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('contigo-theme', state.theme); document.documentElement.setAttribute('data-theme', state.theme); render(); };
+    window.setLang = (l) => { haptic(); state.lang = l; localStorage.setItem('contigo-lang', l); document.documentElement.lang = l; document.documentElement.dir = I18N[l].dir; render(); };
+    window.toggleTheme = () => { haptic(); state.theme = state.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('contigo-theme', state.theme); document.documentElement.setAttribute('data-theme', state.theme); render(); };
     window.setAuthTab = (tab) => { state.authTab = tab; render(); };
-    window.toggleSidebar = () => { state.sidebarOpen = !state.sidebarOpen; render(); };
-    window.go = (p) => { state.page = p; state.sidebarOpen = false; state.notifOpen = false; window.scrollTo(0, 0); render(); };
-    window.toggleNotifs = () => { state.notifOpen = !state.notifOpen; renderNotifs(); };
+    window.toggleSidebar = () => { haptic(); state.sidebarOpen = !state.sidebarOpen; state.notifOpen = false; render(); };
+    window.go = (p) => { haptic(); state.page = p; state.sidebarOpen = false; state.notifOpen = false; window.scrollTo(0, 0); render(); };
+    window.toggleNotifs = (e) => { if (e) e.stopPropagation(); haptic(); state.notifOpen = !state.notifOpen; renderNotifs(); };
 
     window.loginWithGoogle = async () => { try { state.page = 'home'; await signInWithPopup(auth, new GoogleAuthProvider()); } catch { toast('❌ Google Error'); } };
     window.handleUnifiedLogin = async (e) => {
@@ -792,20 +976,23 @@
     };
 
     window.sendMood = async (m, note = '') => {
+      haptic(20);
       state.helpNoteOpen = false; updateLastSeen();
       await pushNotif(`💬 ${state.memberName}: ${m}${note ? ' — ' + note : ''}`, 'all', m === t('help'));
       if (m === t('help')) sendBackgroundPush('🆘 ' + t('help'), `${state.memberName}: ${note || m}`, 'admin');
       toast(m); render();
     };
-    window.openHelpNote = () => { state.helpNoteOpen = true; render(); };
+    window.openHelpNote = () => { haptic(); state.helpNoteOpen = true; render(); };
     window.submitHelpNote = (e) => { e.preventDefault(); window.sendMood(t('help'), new FormData(e.target).get('note').trim()); };
     window.markTaskDone = async (id, name, type) => {
+      haptic(25);
       await updateDoc(doc(db, 'families', state.familyCode, 'meds', id), { taken: true });
       await pushNotif(`${TASK_ICONS[type] || '💊'} ✅ ${name} (${state.memberName})`);
     };
-    window.undoTaskDone = async (id) => { await updateDoc(doc(db, 'families', state.familyCode, 'meds', id), { taken: false }); toast('↩️'); };
+    window.undoTaskDone = async (id) => { haptic(); await updateDoc(doc(db, 'families', state.familyCode, 'meds', id), { taken: false }); toast('↩️'); };
 
     window.shareMedicalWA = () => {
+      haptic();
       const med = (state.familyData && state.familyData.medicalId) || {};
       const lines = [
         `🩺 *${t('medicalId')}* — ${state.familyCode}`,
@@ -827,6 +1014,7 @@
       });
     }
     window.openNearby = async (type) => {
+      haptic();
       try {
         const c = await getCurrentCoords();
         window.open(`https://www.google.com/maps/search/${type}/@${c.lat},${c.lng},15z`, '_blank');
@@ -835,6 +1023,7 @@
       }
     };
     window.triggerSOS = async () => {
+      haptic(60);
       state.gpsStatus = '...'; render();
       try {
         const coords = await getCurrentCoords();
@@ -847,6 +1036,7 @@
       } catch { state.gpsStatus = 'GPS Error'; render(); }
     };
     window.ackSOS = async () => {
+      haptic(25);
       window.stopAlarmLoop();
       await updateDoc(doc(db, 'families', state.familyCode), { sosAck: true, sosActive: false, lastAckAt: Date.now(), lastAckBy: state.memberName });
       await addDoc(collection(db, 'families', state.familyCode, 'notifications'), {
@@ -872,8 +1062,8 @@
       await deleteDoc(doc(db, 'families', state.familyCode, 'trash', id)); toast('♻️');
     };
     window.deleteForever = async (id) => { if (!confirm(t('confirmDelForever'))) return; await deleteDoc(doc(db, 'families', state.familyCode, 'trash', id)); toast('✅'); };
-    window.changeMonth = (d) => { state.calDate = new Date(state.calDate.getFullYear(), state.calDate.getMonth() + d, 1); render(); };
-    window.selectCalDay = (ds) => { state.selectedCalDay = ds; render(); };
+    window.changeMonth = (d) => { haptic(10); state.calDate = new Date(state.calDate.getFullYear(), state.calDate.getMonth() + d, 1); render(); };
+    window.selectCalDay = (ds) => { haptic(10); state.selectedCalDay = ds; render(); };
 
     window.openModal = (type, editId = null) => {
       state.modalType = type; state.editId = editId;
@@ -980,8 +1170,8 @@
         cells += `<div class="cal-day ${ds===todayStr()?'today':''} ${ds===state.selectedCalDay?'selected':''}" onclick="selectCalDay('${ds}')">${d}${hasEvent?'<div class="cal-dot"></div>':''}</div>`;
       }
       const dayTasks = state.tasks.filter(tk => tk.date === state.selectedCalDay || tk.repeatDaily);
-      return `<div class="card"><div class="row" style="justify-content:space-between"><button class="btn btn-outline" onclick="changeMonth(-1)">‹</button><b>📅 ${monthName}</b><button class="btn btn-outline" onclick="changeMonth(1)">›</button></div><div class="cal-grid">${cells}</div></div>
-        <div class="card"><h3 style="margin-bottom:10px;color:var(--primary)">📌 ${state.selectedCalDay}</h3>${dayTasks.map(tk => `<div class="list-item"><div style="font-size:22px">${tk.taken ? '✅' : (TASK_ICONS[tk.type] || '💊')}</div><div class="grow"><b>${tk.name}</b><small style="display:block;color:var(--muted)">🕒 ${tk.time}</small></div></div>`).join('') || `<p style="color:var(--muted);text-align:center">—</p>`}</div>`;
+      return `<div class="card anim-pop"><div class="row" style="justify-content:space-between"><button class="btn btn-outline" onclick="changeMonth(-1)">‹</button><b style="font-size:1.05rem;color:var(--primary)">📅 ${monthName}</b><button class="btn btn-outline" onclick="changeMonth(1)">›</button></div><div class="cal-grid">${cells}</div></div>
+        <div class="card anim-up"><h3 style="margin-bottom:10px;color:var(--primary)">📌 ${state.selectedCalDay}</h3>${dayTasks.map(tk => `<div class="list-item"><div style="font-size:22px">${tk.taken ? '✅' : (TASK_ICONS[tk.type] || '💊')}</div><div class="grow"><b>${tk.name}</b><small style="display:block;color:var(--muted)">🕒 ${tk.time}</small></div></div>`).join('') || `<p style="color:var(--muted);text-align:center">—</p>`}</div>`;
     }
 
     function render() {
@@ -1002,10 +1192,10 @@
 
       if (!state.familyCode) {
         root.innerHTML = `<div class="auth-wrap anim-up">
-          <div style="text-align:center;margin-bottom:16px">
-            <img src="icon.png" style="width:72px;height:72px;border-radius:18px;box-shadow:var(--glass-shadow)" />
+          <div style="text-align:center;margin-bottom:18px">
+            <img src="icon.png" style="width:76px;height:76px;border-radius:20px;box-shadow:var(--glass-shadow)" />
             <h1 style="color:var(--primary);margin-top:8px">Contigo</h1>
-            <p style="font-size:0.85rem;color:var(--muted)">${t('tagline')}</p>
+            <p style="font-size:0.86rem;color:var(--muted)">${t('tagline')}</p>
           </div>
           <div class="card">
             <div class="auth-tabs">
@@ -1030,7 +1220,7 @@
               </form>
             `}
           </div>
-          <div class="wm-footer">✨ Powered by Samy Aziz</div>
+          <div style="text-align:center;margin-top:14px"><div class="glass-watermark">✨ Powered by Samy Aziz</div></div>
         </div>`;
         return;
       }
@@ -1038,6 +1228,7 @@
       const fam = state.familyData || { sosActive: false, medicalId: {} };
       const unreadCount = state.notifs.filter(n => !n.read).length;
       const doneCount = state.tasks.filter(tk => tk.taken).length;
+      const pct = state.tasks.length ? Math.round((doneCount / state.tasks.length) * 100) : 0;
       const nextTask = state.tasks.find(tk => !tk.taken && (!tk.date || tk.date === todayStr() || tk.repeatDaily));
       const mapUrl = fam.sosCoords ? `https://www.google.com/maps?q=${fam.sosCoords.lat},${fam.sosCoords.lng}` : '';
 
@@ -1069,7 +1260,6 @@
           ` : ''}
         </section>`;
 
-        // Next Dose Card
         body += `<div class="card next-dose-card anim-up">
           <small style="color:var(--primary);font-weight:800;display:block;margin-bottom:6px">⏰ ${t('nextDose')}</small>
           ${nextTask ? `
@@ -1082,12 +1272,12 @@
 
         body += `<section class="${state.role === 'admin' ? 'grid-3' : 'grid-2'} anim-up">
           ${state.role === 'admin' ? `<div class="stat-card"><small>${t('members')}</small><h3>${state.members.length}</h3></div>` : ''}
-          <div class="stat-card"><small>${t('completed')}</small><h3 style="color:var(--success)">${doneCount}/${state.tasks.length}</h3></div>
+          <div class="stat-card"><small>${t('completed')}</small><h3 style="color:var(--success)">${doneCount}/${state.tasks.length}</h3><div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div></div>
           <div class="stat-card"><small>${t('famCode')}</small><h3 style="color:var(--primary);font-size:1.1rem">${state.familyCode}</h3></div>
         </section>`;
       } else if (state.page === 'tasks') {
         body += `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>💊 ${t('navTasks')}</h2>${state.role==='admin'?`<button class="btn btn-primary" onclick="openModal('task')">${t('addTask')}</button>`:''}</div>
-          <div class="card">${state.tasks.map(tk => `<div class="list-item">
+          <div class="card anim-up">${state.tasks.map(tk => `<div class="list-item">
             <div style="font-size:24px">${tk.taken ? '✅' : (TASK_ICONS[tk.type] || '💊')}</div>
             <div class="grow"><b>${tk.name}</b> ${tk.repeatDaily?`<span class="health-pill">🔁</span>`:''}<small style="display:block;color:var(--muted)">🕒 ${tk.time} | 👤 ${tk.assignedTo==='all'?t('allFamily'):tk.assignedTo}</small></div>
             ${!tk.taken ? `<button class="btn btn-success" onclick="markTaskDone('${tk.id}','${tk.name}','${tk.type||'med'}')">${t('markDone')}</button>` : `<button class="btn btn-outline" style="padding:6px 10px" onclick="undoTaskDone('${tk.id}')">↩️</button>`}
@@ -1097,7 +1287,7 @@
         body += `<h2 style="margin-bottom:12px">📅 ${t('navCal')}</h2>${renderCalendarHTML()}`;
       } else if (state.page === 'members' && state.role === 'admin') {
         body += `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>👥 ${t('navMembers')}</h2><button class="btn btn-primary" onclick="openModal('member')">${t('addMember')}</button></div>
-          <div class="card">${state.members.map(m => `<div class="list-item">
+          <div class="card anim-up">${state.members.map(m => `<div class="list-item">
             <div class="avatar">${m.role==='senior'?'👴':'🧒'}</div>
             <div class="grow"><b>${m.name}</b><small style="display:block;color:var(--muted)">${m.email || ''}</small>
               ${m.lastSeen ? `<small style="display:block;color:var(--primary);font-weight:700">🕒 ${t('lastSeen')}: ${new Date(m.lastSeen).toLocaleString()}</small>` : ''}
@@ -1108,14 +1298,14 @@
           </div>`).join('') || `<p style="text-align:center;color:var(--muted)">—</p>`}</div>`;
       } else if (state.page === 'contacts') {
         body += `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>📞 ${t('navContacts')}</h2>${state.role==='admin'?`<button class="btn btn-primary" onclick="openModal('contact')">${t('addContact')}</button>`:''}</div>
-          <div class="grid-2">${state.contacts.map(c => {
+          <div class="grid-2 anim-up">${state.contacts.map(c => {
             const p = String(c.phone || '').replace(/[^\d+]/g, '');
             return `<div class="card" style="text-align:center"><h3>${c.name}</h3><p style="color:var(--muted);font-size:0.8rem;margin:4px 0 10px">${c.relation}<br><span dir="ltr">${c.phone}</span></p>
               <div class="row" style="justify-content:center"><a class="btn btn-primary" href="tel:${p}">📞</a><a class="btn btn-whatsapp" target="_blank" href="https://wa.me/${p.replace('+','')}">💬</a>${state.role==='admin'?`<button class="btn btn-outline" onclick="moveToTrash('contacts','${c.id}')">🗑️</button>`:''}</div></div>`;
           }).join('') || `<p style="text-align:center;color:var(--muted)">—</p>`}</div>`;
       } else if (state.page === 'emergency') {
         const med = fam.medicalId || {};
-        body += `<div class="card" style="text-align:center">
+        body += `<div class="card anim-up" style="text-align:center">
           <div style="font-size:44px">🚨</div><h2 style="color:var(--danger);margin:6px 0">${t('sosTitle')}</h2>
           <button class="sos-big" onclick="triggerSOS()">${t('sosBtn')}</button>
           ${state.gpsStatus ? `<p><b>📍 ${state.gpsStatus}</b></p>` : ''}
@@ -1125,7 +1315,7 @@
             <button class="btn btn-soft" onclick="openNearby('pharmacy')">💊 ${t('nearPharmacy')}</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card anim-up">
           <div class="row" style="justify-content:space-between;margin-bottom:10px">
             <h3 style="color:var(--primary)">🩺 ${t('medicalId')}</h3>
             <div class="row"><button class="btn btn-whatsapp" onclick="shareMedicalWA()">💬</button><button class="btn btn-soft" onclick="openModal('medical')">${t('editMedical')}</button></div>
@@ -1135,18 +1325,18 @@
           ${med.notes ? `<p style="margin-top:4px;font-size:0.85rem;color:var(--muted)"><b>📝</b> ${med.notes}</p>` : ''}
         </div>`;
       } else if (state.page === 'trash' && state.role === 'admin') {
-        body += `<h2 style="margin-bottom:12px">🗑️ ${t('navTrash')}</h2><div class="card">${state.trash.map(item => `<div class="list-item"><div class="grow"><b>${item.data?.name || item.originalId}</b><small style="display:block;color:var(--muted)">${new Date(item.deletedAt).toLocaleString()}</small></div><button class="btn btn-success" onclick="restoreFromTrash('${item.id}')">♻️</button><button class="btn btn-danger" onclick="deleteForever('${item.id}')">✕</button></div>`).join('') || `<p style="text-align:center;color:var(--muted)">${t('emptyTrash')}</p>`}</div>`;
+        body += `<h2 style="margin-bottom:12px">🗑️ ${t('navTrash')}</h2><div class="card anim-up">${state.trash.map(item => `<div class="list-item"><div class="grow"><b>${item.data?.name || item.originalId}</b><small style="display:block;color:var(--muted)">${new Date(item.deletedAt).toLocaleString()}</small></div><button class="btn btn-success" onclick="restoreFromTrash('${item.id}')">♻️</button><button class="btn btn-danger" onclick="deleteForever('${item.id}')">✕</button></div>`).join('') || `<p style="text-align:center;color:var(--muted)">${t('emptyTrash')}</p>`}</div>`;
       } else if (state.page === 'account') {
         body += `<h2 style="margin-bottom:12px">👤 ${t('navAccount')}</h2>
-          <div class="card"><div class="info-row"><span>${t('nameLabel')}</span><b>${state.memberName}</b></div><div class="info-row"><span>${t('email')}</span><b dir="ltr">${state.userEmail}</b></div><div class="info-row"><span>${t('famCode')}</span><b style="color:var(--primary)">${state.familyCode}</b></div><div class="info-row"><span>${t('roleLabel')}</span><b>${state.role}</b></div></div>
-          <div class="card"><h3 style="margin-bottom:8px;color:var(--primary)">🔑 ${t('updatePass')}</h3><form onsubmit="handleChangePassword(event)"><label>${t('newPass')}<div class="pwd-wrap"><input id="newPassInp" name="newPass" type="password" required minlength="6" dir="ltr" /><button type="button" class="pwd-eye" onclick="togglePwd('newPassInp', this)">👁️</button></div></label><button class="btn btn-primary btn-full" type="submit">${t('updatePass')}</button></form></div>
-          <div class="card"><h3 style="margin-bottom:8px;color:var(--primary)">📧 ${t('updateEmail')}</h3><form onsubmit="handleChangeEmail(event)"><label>${t('newEmail')}<input name="newEmail" type="email" required dir="ltr" /></label><button class="btn btn-soft btn-full" type="submit">${t('updateEmail')}</button></form></div>`;
+          <div class="card anim-up"><div class="info-row"><span>${t('nameLabel')}</span><b>${state.memberName}</b></div><div class="info-row"><span>${t('email')}</span><b dir="ltr">${state.userEmail}</b></div><div class="info-row"><span>${t('famCode')}</span><b style="color:var(--primary)">${state.familyCode}</b></div><div class="info-row"><span>${t('roleLabel')}</span><b>${state.role}</b></div></div>
+          <div class="card anim-up"><h3 style="margin-bottom:8px;color:var(--primary)">🔑 ${t('updatePass')}</h3><form onsubmit="handleChangePassword(event)"><label>${t('newPass')}<div class="pwd-wrap"><input id="newPassInp" name="newPass" type="password" required minlength="6" dir="ltr" /><button type="button" class="pwd-eye" onclick="togglePwd('newPassInp', this)">👁️</button></div></label><button class="btn btn-primary btn-full" type="submit">${t('updatePass')}</button></form></div>
+          <div class="card anim-up"><h3 style="margin-bottom:8px;color:var(--primary)">📧 ${t('updateEmail')}</h3><form onsubmit="handleChangeEmail(event)"><label>${t('newEmail')}<input name="newEmail" type="email" required dir="ltr" /></label><button class="btn btn-soft btn-full" type="submit">${t('updateEmail')}</button></form></div>`;
       }
 
       root.innerHTML = `
         <header class="topbar">
           <div class="row" style="gap:10px"><button class="icon-btn" onclick="toggleSidebar()">☰</button><button class="brand" onclick="go('home')"><img src="icon.png" alt="Contigo" /><b>Contigo</b></button></div>
-          <button class="icon-btn" onclick="toggleNotifs()">🔔${unreadCount?`<span class="badge-dot">${unreadCount}</span>`:''}</button>
+          <button id="notifBellBtn" class="icon-btn" onclick="toggleNotifs(event)">🔔${unreadCount?`<span class="badge-dot">${unreadCount}</span>`:''}</button>
         </header>
 
         <div class="drawer-backdrop ${state.sidebarOpen?'open':''}" onclick="toggleSidebar()"></div>
@@ -1163,19 +1353,24 @@
             <select onchange="setLang(this.value)" style="padding:6px 8px;font-size:0.82rem"><option value="es" ${state.lang==='es'?'selected':''}>🇪🇸 Español</option><option value="ar" ${state.lang==='ar'?'selected':''}>🇪🇬 العربية</option><option value="en" ${state.lang==='en'?'selected':''}>🇬🇧 English</option><option value="it" ${state.lang==='it'?'selected':''}>🇮🇹 Italiano</option></select>
           </div>
           <div class="fam-code-pill">${state.familyCode}</div>
-          <div class="sidebar-footer"><button class="btn btn-outline btn-full" onclick="logout()">🚪 ${t('logout')}</button></div>
+          <div class="sidebar-footer">
+            <div class="glass-watermark">✨ Powered by Samy Aziz</div>
+            <button class="btn btn-outline btn-full" onclick="logout()">🚪 ${t('logout')}</button>
+          </div>
         </aside>
 
-        <main class="main-container">${body}<div class="wm-footer">✨ Powered by Samy Aziz</div></main>
+        <main class="main-container">${body}</main>
 
-        <nav class="bottom-nav">
-          <button class="bnav-btn ${state.page==='home'?'active':''}" onclick="go('home')"><span>🏠</span><span>${t('navHome')}</span></button>
-          <button class="bnav-btn ${state.page==='tasks'?'active':''}" onclick="go('tasks')"><span>💊</span><span>${t('navTasks')}</span></button>
-          ${state.role === 'admin'
-            ? `<button class="bnav-btn ${state.page==='members'?'active':''}" onclick="go('members')"><span>👥</span><span>${t('navMembers')}</span></button>`
-            : `<button class="bnav-btn ${state.page==='calendar'?'active':''}" onclick="go('calendar')"><span>📅</span><span>${t('navCal')}</span></button>`}
-          <button class="bnav-btn sos-tab ${state.page==='emergency'?'active':''}" onclick="go('emergency')"><span>🚨</span><span>SOS</span></button>
-        </nav>`;
+        <div class="bottom-nav-wrap">
+          <nav class="bottom-nav">
+            <button class="bnav-btn ${state.page==='home'?'active':''}" onclick="go('home')"><span>🏠</span><span>${t('navHome')}</span></button>
+            <button class="bnav-btn ${state.page==='tasks'?'active':''}" onclick="go('tasks')"><span>💊</span><span>${t('navTasks')}</span></button>
+            ${state.role === 'admin'
+              ? `<button class="bnav-btn ${state.page==='members'?'active':''}" onclick="go('members')"><span>👥</span><span>${t('navMembers')}</span></button>`
+              : `<button class="bnav-btn ${state.page==='calendar'?'active':''}" onclick="go('calendar')"><span>📅</span><span>${t('navCal')}</span></button>`}
+            <button class="bnav-btn sos-tab ${state.page==='emergency'?'active':''}" onclick="go('emergency')"><span>🚨</span><span>SOS</span></button>
+          </nav>
+        </div>`;
     }
   </script>
 </body>
